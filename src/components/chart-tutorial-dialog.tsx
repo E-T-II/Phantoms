@@ -51,7 +51,7 @@ export function ChartTutorialButton({
               <X aria-hidden />
             </Dialog.Close>
           </div>
-          <Dialog.Description className="sr-only">{tx("An animated walkthrough of the chart lines you enter on the Zones step: the curve high and low, and the demand and supply zones.")}</Dialog.Description>
+          <Dialog.Description className="sr-only">{tx("An animated walkthrough of the chart lines you enter on the Zones step: the range high and low, and the demand and supply zones.")}</Dialog.Description>
           <ChartTutorial
             curveHigh={curveHigh}
             curveLow={curveLow}

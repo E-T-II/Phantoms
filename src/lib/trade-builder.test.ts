@@ -159,7 +159,7 @@ describe("given totalScore", () => {
   test("given the six odds enhancers: should add them up", () => {
     expect(
       totalScore({
-        curve: 4,
+        curve: 2,
         trend: 4,
         profitZone: 4,
         strength: 4,

@@ -63,7 +63,7 @@ describe("given ChartTutorial", () => {
     }
   });
 
-  test("displays the entered curve values and curve factor", () => {
+  test("displays the entered range values and range factor", () => {
     const { container, getByText } = render(
       <ChartTutorial
         curveHigh="338.19"
@@ -77,7 +77,7 @@ describe("given ChartTutorial", () => {
     expect(container.querySelector('text')?.textContent).toBe("338.19");
   });
 
-  test("truncates the curve factor instead of rounding it", () => {
+  test("truncates the range factor instead of rounding it", () => {
     const { getByText } = render(
       <ChartTutorial curveHigh="300" curveLow="198.852" />,
     );
@@ -85,7 +85,7 @@ describe("given ChartTutorial", () => {
     expect(getByText("$33.71")).toBeInTheDocument();
   });
 
-  test("positions the curve boundaries from the curve factor", () => {
+  test("positions the range boundaries from the range factor", () => {
     const { container } = render(
       <ChartTutorial curveHigh="338.19" curveLow="286.73" />,
     );

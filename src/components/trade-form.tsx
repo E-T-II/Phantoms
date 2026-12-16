@@ -73,7 +73,7 @@ interface TradeFormProps {
 
 export const STEPS = [
   { title: "Pre-steps", blurb: "Your account and the stock's volatility" },
-  { title: "Curve", blurb: "Set the curve on your high time frame" },
+  { title: "Range", blurb: "Set the range on your high time frame" },
   { title: "Trend", blurb: "Check the trend on your intermediary time frame" },
   { title: "Zones", blurb: "Mark the supply and demand zones on your low time frame" },
   { title: "O.E. Scorecard", blurb: "Score the zone structure" },
@@ -454,18 +454,18 @@ export function TradeForm({
         freshness: form.freshness,
       })
     : null;
-  const entryScoreTooLow = entryZoneTotal !== null && entryZoneTotal < 7;
+  const entryScoreTooLow = entryZoneTotal !== null && entryZoneTotal < 14;
   const xltScoreProblems = (() => {
     if (!isLast || !xlt || hasZoneErrors) return [];
     const problems: string[] = [];
-    if (form.strength !== "" && Number(form.strength) < 2) {
-      problems.push("Strength must score 2/2 on the scorecard.");
+    if (form.strength !== "" && Number(form.strength) < 4) {
+      problems.push("Strength must score 4/4 on the scorecard.");
     }
-    if (form.time !== "" && Number(form.time) < 0.5) {
-      problems.push("Time must score at least 0.5 on the scorecard.");
+    if (form.time !== "" && Number(form.time) < 2) {
+      problems.push("Time must score 2/2 on the scorecard.");
     }
     if (form.freshness !== "" && Number(form.freshness) < 2) {
-      problems.push("Freshness must score 2/2 on the scorecard.");
+      problems.push("Purity must score 2/2 on the scorecard.");
     }
     const computedScores = computeZoneScores(form, form.direction);
     if (
@@ -488,7 +488,7 @@ export function TradeForm({
   // Name the step(s) that actually hold the error, so the last-step notice
   // points where the highlighted field really is.
   const errorSteps = [
-    curveStepError ? "Curve" : null,
+    curveStepError ? "Range" : null,
     zoneStepError ? "Zones" : null,
   ]
     .filter(Boolean)
@@ -735,14 +735,14 @@ export function TradeForm({
             <div className="grid gap-4 sm:grid-cols-2">
               <PriceField
                 id="curveHigh"
-                label={tx("Curve high ($)")}
+                label={tx("Range high ($)")}
                 hint={tx("HTF supply zone distal line")}
                 value={form.curveHigh}
                 onChange={(curveHigh) => updateForm({ curveHigh })}
               />
               <PriceField
                 id="curveLow"
-                label={tx("Curve low ($)")}
+                label={tx("Range low ($)")}
                 hint={tx("HTF demand zone distal line")}
                 value={form.curveLow}
                 onChange={(curveLow) => updateForm({ curveLow })}

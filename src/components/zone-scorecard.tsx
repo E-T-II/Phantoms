@@ -238,7 +238,7 @@ export function ZoneScorecard({
         <div className="col-span-3 mt-1 border-t pt-3 text-xs font-medium text-muted-foreground">{tx("Auto-scored odds enhancers")}</div>
         {([
           ["trend", "Trend", 4],
-          ["curve", "Range", 4],
+          ["curve", "Range", 2],
           ["profitZone", "Profit zone", 4],
         ] as const).map(([key, label, max]) => (
           <Fragment key={key}>

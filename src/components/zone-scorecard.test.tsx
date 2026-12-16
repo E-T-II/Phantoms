@@ -165,7 +165,7 @@ test.each([
   const user = userEvent.setup();
   render(<ZoneScorecard form={form} direction={direction} opposing={opposing} ratings={{ strength: "4", time: "2", freshness: "2" }} onChange={() => {}} />);
 
-  for (const [label, best] of [["Trend", 4], ["Range", 4], ["Profit zone", 4], ["Total score", null]] as const) {
+  for (const [label, best] of [["Trend", 4], ["Range", 2], ["Profit zone", 4], ["Total score", null]] as const) {
     const score = Number(screen.getByLabelText(label === "Total score" ? "Total odds-enhancer score" : `${label} score`).textContent);
     const expected = best === null
       ? score >= 17 ? "Proximal" : score >= 14 ? "Confirmation" : "No trade"

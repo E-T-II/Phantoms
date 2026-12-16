@@ -111,8 +111,8 @@ const references: Record<ComputedEnhancer, {
   },
   curve: {
     label: "Range",
-    options: ["Best = 4", "Good = 2", "Poor = 0"],
-    summary: "Best = 4 when the zone is in the favorable third of the range (low for demand, high for supply), Good = 2 at equilibrium, Poor = 0 in the unfavorable third.",
+    options: ["Best = 2", "Good = 1", "Poor = 0"],
+    summary: "Best = 2 when the zone is in the favorable third of the range (low for demand, high for supply), Good = 1 at equilibrium, Poor = 0 in the unfavorable third.",
     description: "Where this zone sits within the range high and low you entered.",
     photo: photos.curve,
   },

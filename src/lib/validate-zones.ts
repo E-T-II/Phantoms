@@ -50,11 +50,11 @@ export function validateZones(form: FormState): ZoneErrors {
   const supplyHigh = toNumber(form.supplyHigh);
   const supplyLow = toNumber(form.supplyLow);
 
-  // Curve high is entered first, so the error lands on curve low — the field
+  // Range high is entered first, so the error lands on range low — the field
   // being edited when the pair goes invalid — the same way the zone errors flag
   // the second edge rather than the one the user already left.
   if (curveLow !== null && curveHigh !== null && curveHigh <= curveLow) {
-    errors.curveLow = "Curve low must be below curve high.";
+    errors.curveLow = "Range low must be below range high.";
   }
 
   // Each zone needs real height. (Demand distal is the low edge, demand
@@ -79,22 +79,22 @@ export function validateZones(form: FormState): ZoneErrors {
     errors.demandHigh = "The supply zone must sit above the demand zone.";
   }
 
-  // Both zones must sit inside the curve. Otherwise locateOnCurve clamps an
+  // Both zones must sit inside the range. Otherwise locateOnCurve clamps an
   // out-of-range price to an extreme third and scores it as if it were valid.
   // All four edges are checked directly so the error lands on the field the
   // user actually mistyped, rather than surfacing on the opposite zone.
   if (curveLow !== null && curveHigh !== null && curveHigh > curveLow) {
     if (demandLow !== null && !errors.demandLow && demandLow < curveLow) {
-      errors.demandLow = "The demand zone can't sit below the curve low.";
+      errors.demandLow = "The demand zone can't sit below the range low.";
     }
     if (demandHigh !== null && !errors.demandHigh && demandHigh > curveHigh) {
-      errors.demandHigh = "The demand zone can't sit above the curve high.";
+      errors.demandHigh = "The demand zone can't sit above the range high.";
     }
     if (supplyLow !== null && !errors.supplyLow && supplyLow < curveLow) {
-      errors.supplyLow = "The supply zone can't sit below the curve low.";
+      errors.supplyLow = "The supply zone can't sit below the range low.";
     }
     if (supplyHigh !== null && !errors.supplyHigh && supplyHigh > curveHigh) {
-      errors.supplyHigh = "The supply zone can't sit above the curve high.";
+      errors.supplyHigh = "The supply zone can't sit above the range high.";
     }
   }
 

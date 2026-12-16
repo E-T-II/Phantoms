@@ -77,7 +77,7 @@ test("a real validation error is translated while the trade's values remain unto
   render(<LanguageProvider><TradeForm form={{ ...initialState, curveLow: "120", curveHigh: "100" }}
     onChange={vi.fn()} step={1} onBack={vi.fn()} onNext={vi.fn()} showAdvanced={false}
     onToggleAdvanced={vi.fn()} autoOpenTradeRisk={false} onToggleAutoOpenTradeRisk={vi.fn()} /></LanguageProvider>);
-  expect(screen.getByText(translateText("es", "Curve low must be below curve high."))).toBeInTheDocument();
+  expect(screen.getByText(translateText("es", "Range low must be below range high."))).toBeInTheDocument();
 });
 
 test.each(LANGUAGES)("$name is applied to real form labels, instructions, and validation", ({ code }) => {
@@ -91,7 +91,7 @@ test.each(LANGUAGES)("$name is applied to real form labels, instructions, and va
   render(<LanguageProvider><TradeForm form={{ ...initialState, curveLow: "120", curveHigh: "100" }}
     onChange={vi.fn()} step={1} onBack={vi.fn()} onNext={vi.fn()} showAdvanced={false}
     onToggleAdvanced={vi.fn()} autoOpenTradeRisk={false} onToggleAutoOpenTradeRisk={vi.fn()} /></LanguageProvider>);
-  expect(screen.getByText(translateText(code, "Curve low must be below curve high."))).toBeInTheDocument();
+  expect(screen.getByText(translateText(code, "Range low must be below range high."))).toBeInTheDocument();
 });
 
 test("Arabic and Hebrew use right-to-left layout, and returning to English restores left-to-right", async () => {

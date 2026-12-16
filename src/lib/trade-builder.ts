@@ -67,23 +67,23 @@ export function locateOnCurve(
 }
 
 /**
- * Scorecard factor #1, RANGE (max 4 points).
+ * Scorecard factor #1, RANGE (max 2 points).
  *
  * Buying long while price is down in wholesale (cheap) is high-odds;
  * doing it up in retail (expensive) is not. Short is the mirror image.
- *   Long:  wholesale = 4, equilibrium = 2, retail = 0
- *   Short: retail = 4, equilibrium = 2, wholesale = 0
+ *   Long:  wholesale = 2, equilibrium = 1, retail = 0
+ *   Short: retail = 2, equilibrium = 1, wholesale = 0
  */
 export function curveScore(zone: CurveZone, direction: Direction): number {
   if (direction === "long") {
-    if (zone === "wholesale") return 4;
-    if (zone === "equilibrium") return 2;
+    if (zone === "wholesale") return 2;
+    if (zone === "equilibrium") return 1;
     return 0; // retail, buying expensive
   }
 
   // short: everything flips
-  if (zone === "retail") return 4;
-  if (zone === "equilibrium") return 2;
+  if (zone === "retail") return 2;
+  if (zone === "equilibrium") return 1;
   return 0; // wholesale
 }
 

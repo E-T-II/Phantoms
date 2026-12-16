@@ -71,7 +71,7 @@ export function ChartTutorial({
           viewBox="0 0 430 270"
           className="block h-auto w-full text-foreground"
           role="img"
-          aria-label={tx("A price chart split into wholesale, equilibrium and retail thirds, pointing out the curve high and low and the demand and supply zones. The supply zone's top edge is Supply distal and its bottom is Supply proximal; the demand zone's top edge is Demand proximal and its bottom is Demand distal.")}
+          aria-label={tx("A price chart split into wholesale, equilibrium and retail thirds, pointing out the range high and low and the demand and supply zones. The supply zone's top edge is Supply distal and its bottom is Supply proximal; the demand zone's top edge is Demand proximal and its bottom is Demand distal.")}
         >
           <text x="60" y="28" textAnchor="end" fontSize="11" className="fill-muted-foreground">{tx(highLabel)}</text>
           <text x="60" y="252" textAnchor="end" fontSize="11" className="fill-muted-foreground">{tx(lowLabel)}</text>
@@ -88,13 +88,13 @@ export function ChartTutorial({
             <line x1="70" y1="24" x2="250" y2="24" className="stroke-red-700" strokeWidth="3" />
             <circle cx="250" cy="24" r="3" className="fill-red-700" />
             <line x1="250" y1="24" x2="266" y2="24" className="stroke-border" />
-            <text x="272" y="28" fontSize="12.5" className="fill-foreground">{tx("Curve high")}</text>
+            <text x="272" y="28" fontSize="12.5" className="fill-foreground">{tx("Range high")}</text>
           </g>
           <g style={cue(3.0)}>
             <line x1="70" y1="248" x2="250" y2="248" className="stroke-emerald-700" strokeWidth="3" />
             <circle cx="250" cy="248" r="3" className="fill-emerald-700" />
             <line x1="250" y1="248" x2="266" y2="248" className="stroke-border" />
-            <text x="272" y="252" fontSize="12.5" className="fill-foreground">{tx("Curve low")}</text>
+            <text x="272" y="252" fontSize="12.5" className="fill-foreground">{tx("Range low")}</text>
           </g>
           <g style={cue(0.3)}>
             <rect x="70" y="24" width="180" height="14.9" className="fill-red-500/15 stroke-red-600" />
@@ -113,15 +113,15 @@ export function ChartTutorial({
 
       <div className="grid grid-cols-3 gap-1 rounded-lg border bg-muted/30 px-2 py-2 text-xs sm:px-3 sm:text-sm">
         <div>
-          <span className="text-muted-foreground">{tx("Curve high")}</span>
+          <span className="text-muted-foreground">{tx("Range high")}</span>
           <div className="font-mono tabular-nums">${tx(highLabel)}</div>
         </div>
         <div>
-          <span className="text-muted-foreground">{tx("Curve low")}</span>
+          <span className="text-muted-foreground">{tx("Range low")}</span>
           <div className="font-mono tabular-nums">${tx(lowLabel)}</div>
         </div>
         <div>
-          <span className="text-muted-foreground">{tx("Curve factor")}</span>
+          <span className="text-muted-foreground">{tx("Range factor")}</span>
           <div className="font-mono tabular-nums">
             {tx(curveFactorLabel)}
           </div>

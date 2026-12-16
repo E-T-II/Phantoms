@@ -172,13 +172,13 @@ export function Scorecard({ result }: { result: TradeResult }) {
       key="curve"
       label={tx("Range")}
       points={s.curve}
-      max={4}
-      positive={s.curve === 4}
+      max={2}
+      positive={s.curve === 2}
       negative={s.curve === 0}
       detail={
-        s.curve === 4
+        s.curve === 2
           ? `${s.curveZone} (good side)`
-          : s.curve === 2
+          : s.curve === 1
             ? `${s.curveZone} (mid range)`
             : `${s.curveZone} (wrong side)`
       }
