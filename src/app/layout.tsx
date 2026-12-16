@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     "Score a trade with the odds enhancer scorecard and get your entry, stop, target and position size based on the Engineered Risk Trading Strategy.",
   icons: {
     icon: [
-      { url: "/genoTrades.ico", sizes: "any", type: "image/x-icon" },
-      { url: "/genoTrades.png", sizes: "512x512", type: "image/png" },
+      { url: "/TradePhantomsLogo.ico", sizes: "any", type: "image/x-icon" },
+      { url: "/TradePhantomsLogo.png", sizes: "768x768", type: "image/png" },
     ],
-    apple: "/genoTrades.png",
+    apple: "/TradePhantomsLogo.png",
   },
   openGraph: {
     title: "Trade Builder",
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
       "Score a trade with the odds enhancer scorecard and get your entry, stop, target and position size based on the Engineered Risk Trading Strategy.",
     images: [
       {
-        url: "/genoTrades.png",
-        width: 500,
-        height: 500,
+        url: "/TradePhantomsLogo.png",
+        width: 768,
+        height: 768,
         alt: "Trade Builder preview",
       },
     ],
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: "Trade Builder",
     description:
       "Score a trade with the odds enhancer scorecard and get your entry, stop, target and position size based on the Engineered Risk Trading Strategy.",
-    images: ["/genoTrades.png"],
+    images: ["/TradePhantomsLogo.png"],
   },
 };
 

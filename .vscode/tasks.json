@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install TradePhantoms favicon",
+			"type": "shell",
+			"command": "cp /Users/etii/Downloads/TradePhantomsLogo.ico public/TradePhantomsLogo.ico && rm -f public/PhantomsLogo.ico",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
