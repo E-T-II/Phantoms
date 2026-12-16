@@ -726,12 +726,7 @@ function TradeBuilderContent() {
           the stepper centered. */}
       <header className="flex flex-wrap items-center justify-between gap-2 px-3 py-4 sm:px-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-10 lg:px-8">
         <span
-          className="flex items-center gap-2 whitespace-nowrap text-sm uppercase"
-          style={{
-            fontFamily: 'Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", sans-serif',
-            fontWeight: 900,
-            letterSpacing: "-0.035em",
-          }}
+          className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight"
         >
           <Blocks className="size-5 shrink-0 text-primary" aria-hidden />
           {tx("Trade Phantoms")}
