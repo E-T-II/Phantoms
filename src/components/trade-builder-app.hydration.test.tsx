@@ -100,7 +100,7 @@ test("the education-only line links to the strategy PDF without replacing the bu
 test.each(["long", "short"] as const)("switching a %s entry swaps ratings, updates Step 4, persists, and uses the new Entry for trade outputs", async (direction) => {
   const setup = {
     ...savedForm, direction, trend: "sideways" as const,
-    strength: "1", time: "0.5", freshness: "1",
+    strength: "1", time: "0.5", freshness: "2",
     opposingStrength: "2", opposingTime: "1", opposingFreshness: "2",
   };
   window.localStorage.setItem(KEY, JSON.stringify(setup));
@@ -118,7 +118,7 @@ test.each(["long", "short"] as const)("switching a %s entry swaps ratings, updat
   expect(entry).toHaveClass(switchedDirection === "long" ? "border-t-emerald-500" : "border-t-red-500");
   expect(target).toHaveClass(switchedDirection === "long" ? "border-t-red-500" : "border-t-emerald-500");
   for (const [label, entryValue, targetValue] of [
-    ["Strength", "2", "1"], ["Time", "1", "0.5"], ["Freshness", "2", "1"],
+    ["Strength", "2", "1"], ["Time", "1", "0.5"], ["Purity", "4", "2"],
   ]) {
     expect(within(entry).getByRole("button", { name: label })).toHaveTextContent(entryValue);
     expect(within(target).getByRole("button", { name: label })).toHaveTextContent(targetValue);
@@ -126,7 +126,7 @@ test.each(["long", "short"] as const)("switching a %s entry swaps ratings, updat
   const switched = normalizeForm({
     ...setup, direction: switchedDirection,
     strength: "2", time: "1", freshness: "2",
-    opposingStrength: "1", opposingTime: "0.5", opposingFreshness: "1",
+    opposingStrength: "2", opposingTime: "1", opposingFreshness: "2",
   });
   expect(JSON.parse(window.localStorage.getItem(KEY)!)).toMatchObject(switched);
   const expected = buildTrade(toInputs(switched)!);
@@ -183,14 +183,14 @@ test("opposing-zone ratings persist without changing the original scorecard, ord
   for (const [factor, choice] of [
     ["Strength", "Good strength, 1 points"],
     ["Time", "Good time, 0.5 points"],
-    ["Freshness", "Poor freshness, 0 points"],
+    ["Purity", "Poor purity, 0 points"],
   ]) {
     await user.click(within(opposing).getByRole("button", { name: factor }));
     await user.click(within(opposing).getByRole("button", { name: choice }));
   }
   expect(within(original).getByRole("button", { name: "Strength" })).toHaveTextContent("2");
   expect(within(original).getByRole("button", { name: "Time" })).toHaveTextContent("1");
-  expect(within(original).getByRole("button", { name: "Freshness" })).toHaveTextContent("2");
+  expect(within(original).getByRole("button", { name: "Purity" })).toHaveTextContent("2");
   await user.click(screen.getByRole("button", { name: /see my trade/i }));
   expect(screen.queryByRole("region", { name: "Target zone scorecard" })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Copy results" })).not.toBeInTheDocument();
@@ -209,7 +209,7 @@ test("opposing-zone ratings persist without changing the original scorecard, ord
   print.mockRestore();
   expect(logged.form).toMatchObject({
     strength: "2", time: "1", freshness: "2",
-    opposingStrength: "1", opposingTime: "0.5", opposingFreshness: "0",
+    opposingStrength: "2", opposingTime: "1", opposingFreshness: "0",
   });
   expect(JSON.parse(window.localStorage.getItem(KEY)!)).toMatchObject(logged.form);
 

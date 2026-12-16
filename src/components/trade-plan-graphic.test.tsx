@@ -3,6 +3,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { TRADE_PLAN_GRAPHIC_MESSAGES, TradePlanGraphic, type TradePlanGraphicId } from "./trade-plan-graphic";
+import { RANGE_GUIDANCE } from "@/lib/copy";
 
 const translation = vi.hoisted(() => ({
   rtl: false,
@@ -30,13 +31,15 @@ test.each(graphics)("%s retains its image proportions and translates every label
   translation.rtl = true;
   translation.text.mockImplementation((message) => `ترجمة ${message}`);
   const { container } = render(<TradePlanGraphic id={id} title="Worksheet graphic" />);
-  const graphic = screen.getByRole("img", { name: "ترجمة Worksheet graphic" });
+  const graphic = screen.getByRole("img", { name: id === "decisionMatrix"
+    ? `ترجمة Worksheet graphic. ترجمة ${RANGE_GUIDANCE}` : "ترجمة Worksheet graphic" });
   expect(graphic).toHaveAttribute("viewBox", `0 0 ${width} ${height}`);
   expect(graphic).toHaveClass("w-1/2", "h-auto");
   expect(graphic).toHaveAttribute("direction", "ltr");
   expect(graphic).toHaveStyle({ aspectRatio: `${width} / ${height}` });
   for (const [message] of translation.text.mock.calls) {
-    if (message !== "Worksheet graphic") {
+    if (message !== "Worksheet graphic" && message !== RANGE_GUIDANCE &&
+      !["≥ 75%", "> 25%, < 75%", "≤ 25%"].includes(message)) {
       expect(TRADE_PLAN_GRAPHIC_MESSAGES).toContain(message);
     }
   }
@@ -47,6 +50,14 @@ test.each(graphics)("%s retains its image proportions and translates every label
       expect(label).toHaveStyle({ unicodeBidi: "plaintext" });
     }
   }
+});
+
+test("the worksheet matrix labels the inclusive quarter-range bands", () => {
+  const { container } = render(<TradePlanGraphic id="decisionMatrix" title="Matrix" />);
+  expect(container).toHaveTextContent("≥ 75%");
+  expect(container).toHaveTextContent("> 25%, < 75%");
+  expect(container).toHaveTextContent("≤ 25%");
+  expect(screen.getByRole("img")).toHaveAccessibleName(`Matrix. ${RANGE_GUIDANCE}`);
 });
 
 test("the matrix preserves all 18 decisions and the four XLT scenarios", () => {

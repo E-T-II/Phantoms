@@ -35,7 +35,7 @@ export function FreshnessReference({
             <svg
                 viewBox="0 0 580 250"
                 role="img"
-                aria-label={tx("Purity reference for a {0}: Best equals 2 when the zone is not pierced, Good equals 1 when price pierced 50 percent or less, and Poor equals 0 when price pierced greater than 50 percent.", [tx(short ? "Supply Sell Setup (Short)" : "Demand Buy Setup (Long)")])}
+                aria-label={tx("Purity reference for a {0}: Best equals 4 when the zone is not pierced, Good equals 2 when price pierced 50 percent or less, and Poor equals 0 when price pierced greater than 50 percent.", [tx(short ? "Supply Sell Setup (Short)" : "Demand Buy Setup (Long)")])}
                 className="mx-auto block h-auto w-full text-slate-100 [shape-rendering:geometricPrecision]"
             >
                 <rect width="580" height="250" fill="#252b40" />
@@ -44,10 +44,10 @@ export function FreshnessReference({
                 <IllustrationText maxWidth={70} x="18" y="108" fill={short ? "#ff0000" : "#4ade80"} fontSize="16">{tx(short ? "Supply" : "Demand")}</IllustrationText>
                 <IllustrationText maxWidth={70} x="18" y="123" fill={short ? "#ff0000" : "#4ade80"} fontSize="16">{tx(short ? "Sell Setup" : "Buy Setup")}</IllustrationText>
                 <IllustrationText maxWidth={70} x="18" y="138" fill={short ? "#ff0000" : "#4ade80"} fontSize="16">{tx(short ? "(Short)" : "(Long)")}</IllustrationText>
-                <FreshnessPanel direction={direction} x={95} width={138} title="Best" score="2" value={2} caption="Zone not Pierced" selected={selected === 2} onSelect={onSelect} />
-                <FreshnessPanel direction={direction} x={253} width={142} title="Good" score="1" value={1} caption="Pierced 50% or Less" selected={selected === 1} onSelect={onSelect} />
+                <FreshnessPanel direction={direction} x={95} width={138} title="Best" score="4" value={4} caption="Zone not Pierced" selected={selected === 4} onSelect={onSelect} />
+                <FreshnessPanel direction={direction} x={253} width={142} title="Good" score="2" value={2} caption="Pierced 50% or Less" selected={selected === 2} onSelect={onSelect} />
                 <FreshnessPanel direction={direction} x={415} width={145} title="Poor" score="0" value={0} caption="Pierced Greater Than 50%" selected={selected === 0} onSelect={onSelect} />
-                <IllustrationText maxWidth={544} x="290" y="226" textAnchor="middle" fill="#f8fafc" fontSize="16" fontWeight="600">{tx("Scoring Freshness is based on how far,")}</IllustrationText>
+                <IllustrationText maxWidth={544} x="290" y="226" textAnchor="middle" fill="#f8fafc" fontSize="16" fontWeight="600">{tx("Scoring Purity is based on how far,")}</IllustrationText>
                 <IllustrationText maxWidth={544} x="290" y="243" textAnchor="middle" fill="#f8fafc" fontSize="16" fontWeight="600">{tx("if at all, price has pierced the zone.")}</IllustrationText>
             </svg>
         </figure>
@@ -89,7 +89,7 @@ function FreshnessPanel({
         <g
             role={onSelect ? "button" : undefined}
             tabIndex={onSelect ? 0 : undefined}
-            aria-label={onSelect ? tx("{0} freshness, {1} points", [tx(title), score]) : undefined}
+            aria-label={onSelect ? tx("{0} purity, {1} points", [tx(title), score]) : undefined}
             onClick={onSelect ? () => onSelect(value) : undefined}
             onKeyDown={onSelect ? (event) => {
                 if (event.key === "Enter" || event.key === " ") {

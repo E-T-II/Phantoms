@@ -39,7 +39,7 @@ import {
   serializeXltChecked,
   xltScenario,
 } from "@/lib/xlt-criteria";
-import { Disclaimer } from "@/lib/copy";
+import { Disclaimer, RANGE_GUIDANCE } from "@/lib/copy";
 import { clampNumericString } from "@/lib/utils";
 import { validateZones } from "@/lib/validate-zones";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -464,8 +464,8 @@ export function TradeForm({
     if (form.time !== "" && Number(form.time) < 2) {
       problems.push("Time must score 2/2 on the scorecard.");
     }
-    if (form.freshness !== "" && Number(form.freshness) < 2) {
-      problems.push("Purity must score 2/2 on the scorecard.");
+    if (form.freshness !== "" && Number(form.freshness) < 4) {
+      problems.push("Purity must score 4/4 on the scorecard.");
     }
     const computedScores = computeZoneScores(form, form.direction);
     if (
@@ -732,6 +732,7 @@ export function TradeForm({
 
         {step === 1 ? (
           <div className="space-y-4">
+            <p className="text-sm text-muted-foreground">{tx(RANGE_GUIDANCE)}</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <PriceField
                 id="curveHigh"

@@ -1,4 +1,4 @@
-# Worked example — a long from wholesale
+# Worked example — a long from equilibrium
 
 > **Status:** outline
 
@@ -19,14 +19,14 @@ One setup carried end to end, so the reader sees every number produced in order.
 
 ## Must cover, in order
 
-- [ ] **Step 1** — curve thirds: wholesale 100–110, equilibrium 110–120,
-      retail 120–130.
+- [ ] **Step 1** — range bands: wholesale at or below 107.50, equilibrium
+      strictly between 107.50 and 122.50, retail at or above 122.50.
 - [ ] **Step 2** — uptrend.
-- [ ] **Step 3** — the four lines; entry proximal 108 sits in wholesale.
-- [ ] **Decision Matrix** — demand, low on the curve, uptrend = rule **r**,
+- [ ] **Step 3** — the four lines; entry proximal 108 sits in equilibrium.
+- [ ] **Decision Matrix** — demand, equilibrium, uptrend = rule **l**,
       buy long, unconditional.
 - [ ] **Step 4** — score it:
-      - Curve: wholesale on a long → 1
+      - Range: equilibrium on a long → 1
       - Trend: long in an uptrend → 2
       - Profit zone: (124 − 108) ÷ (108 − 106) = 8:1 → 2
       - Strength / Time / Freshness: judged from the chart

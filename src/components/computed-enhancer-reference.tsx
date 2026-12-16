@@ -25,6 +25,8 @@ import { Button } from "@/components/ui/button";
 import { entryType, type Direction } from "@/lib/trade-builder";
 import { useLanguage } from "@/components/language-provider";
 import { OddsIllustrationOverlay } from "@/components/odds-illustration-overlay";
+import { IllustrationText } from "@/components/illustration-text";
+import { RANGE_GUIDANCE } from "@/lib/copy";
 
 export type ComputedEnhancer = "trend" | "curve" | "profitZone" | "total" | "totalSupply";
 
@@ -112,7 +114,7 @@ const references: Record<ComputedEnhancer, {
   curve: {
     label: "Range",
     options: ["Best = 2", "Good = 1", "Poor = 0"],
-    summary: "Best = 2 when the zone is in the favorable third of the range (low for demand, high for supply), Good = 1 at equilibrium, Poor = 0 in the unfavorable third.",
+    summary: "Best = 2 in wholesale for demand or retail for supply, Good = 1 at equilibrium, Poor = 0 at the opposite end of the range.",
     description: "Where this zone sits within the range high and low you entered.",
     photo: photos.curve,
   },
@@ -147,7 +149,7 @@ export function selectedOptionIndex(enhancer: ComputedEnhancer, score: number | 
   if (enhancer === "total" || enhancer === "totalSupply") {
     return { proximal: 0, confirmation: 1, "no-trade": 2 }[entryType(score)];
   }
-  const best = enhancer === "curve" ? 1 : 2;
+  const best = 2;
   if (score >= best) return 0;
   return score > 0 ? 1 : 2;
 }
@@ -197,6 +199,13 @@ export function ComputedEnhancerReference({
           </div>
           <Dialog.Description className="sr-only">{tx("{0} Informational only. Scores are calculated automatically.", [tx(description)])}</Dialog.Description>
           <figure>
+            {enhancer === "curve" ? (
+              <>
+                <RangeReference direction={direction} selected={selected}
+                  label={tx("{0} reference for a {1}: {2}", [tx(label), tx(zone), tx(summary)])} />
+                <figcaption className="mt-3 text-xs text-muted-foreground">{tx(RANGE_GUIDANCE)}</figcaption>
+              </>
+            ) : (
             <div className="relative">
               <Image
                 src={image.src}
@@ -211,10 +220,62 @@ export function ComputedEnhancerReference({
                 <SelectionOverlay photo={image} index={selected} option={options[selected]} recolorHeading={language === "en"} />
               )}
             </div>
+            )}
           </figure>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
+  );
+}
+
+function RangeReference({ direction, selected, label }: {
+  direction: Direction;
+  selected: number | null;
+  label: string;
+}) {
+  const { text: tx } = useLanguage();
+  const short = direction === "short";
+  return (
+    <svg viewBox="0 0 770 250" role="img" aria-label={label} direction="ltr"
+      data-selected-option={selected === null ? undefined : ["Best = 2", "Good = 1", "Poor = 0"][selected]}
+      className="block h-auto w-full rounded-lg bg-[#282b3f]" data-range-reference>
+      <IllustrationText x={385} y={24} maxWidth={730} textAnchor="middle" fill="#f8fafc" fontSize={16}>
+        {tx(short ? "Supply Sell Setup (Short)" : "Demand Buy Setup (Long)")}
+      </IllustrationText>
+      {(["Best = 2", "Good = 1", "Poor = 0"] as const).map((option, index) => {
+        const x = 35 + index * 250;
+        const band = short ? index : 2 - index;
+        const markerY = [94, 136, 178][band];
+        return (
+          <g key={option}>
+            {selected === index ? (
+              <rect x={x - 12} y={40} width={225} height={180} rx={4} fill="none"
+                stroke={ORANGE} strokeWidth={2} strokeDasharray="6 4" />
+            ) : null}
+            <IllustrationText x={x + 95} y={62} maxWidth={200} textAnchor="middle"
+              fill={selected === index ? ORANGE : "#f8fafc"} fontSize={15}>
+              {tx(selected === index ? "✓ " : "")}{tx(option)}
+            </IllustrationText>
+            <rect x={x} y={80} width={165} height={28} fill="#50363c" />
+            <rect x={x} y={108} width={165} height={56} fill="#3e4050" />
+            <rect x={x} y={164} width={165} height={28} fill="#3e3156" />
+            {([
+              ["retail", 98], ["equilibrium", 140], ["wholesale", 182],
+            ] as const).map(([name, y]) => (
+              <IllustrationText key={name} x={x + 5} y={y} maxWidth={100}
+                fill="#f8fafc" fontSize={11}>{tx(name)}</IllustrationText>
+            ))}
+            <line x1={x} y1={108} x2={x + 165} y2={108} stroke="#f8fafc" strokeDasharray="3 3" />
+            <line x1={x} y1={164} x2={x + 165} y2={164} stroke="#f8fafc" strokeDasharray="3 3" />
+            <IllustrationText x={x + 170} y={112} maxWidth={40} fill="#f8fafc" fontSize={11}>{tx("75%")}</IllustrationText>
+            <IllustrationText x={x + 170} y={168} maxWidth={40} fill="#f8fafc" fontSize={11}>{tx("25%")}</IllustrationText>
+            <rect x={x + 108} y={markerY - 8} width={52} height={16} rx={4} fill={short ? "#b82c32" : "#05a859"} />
+            <IllustrationText x={x + 134} y={markerY + 4} maxWidth={46} textAnchor="middle"
+              fill="#f8fafc" fontSize={9}>{tx(short ? "Supply" : "Demand")}</IllustrationText>
+          </g>
+        );
+      })}
+    </svg>
   );
 }
 

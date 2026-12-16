@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="ttl desc" style="color:#1f2937;font-family:system-ui,-apple-system,sans-serif">
   <title id="ttl">Trade Builder price map with real numbers</title>
-  <desc id="desc">A vertical price chart from 100 to 130. Wholesale is 100 to 110, equilibrium 110 to 120, retail 120 to 130. A demand zone (proximal 108, distal 106) is where you buy, stop at 105.92, and a target of 120 sits below the supply zone (distal 126, proximal 124).</desc>
+  <desc id="desc">A vertical price chart from 100 to 130. Wholesale includes 107.50 and below (25%), equilibrium is strictly between 107.50 and 122.50, and retail includes 122.50 and above (75%). The demand proximal at 108 is in equilibrium. Its distal is 106, the stop is 105.92, and a target of 120 sits below the supply zone (distal 126, proximal 124).</desc>
 
   <rect x="0" y="0" width="800" height="480" fill="#ffffff"/>
 
@@ -19,18 +19,20 @@
     <line x1="68" y1="50" x2="76" y2="50" stroke="currentColor" opacity="0.5"/><text x="62" y="54">130</text>
   </g>
 
-  <!-- curve thirds -->
-  <rect x="120" y="50" width="330" height="127" fill="rgba(239,68,68,0.15)"/>
-  <rect x="120" y="177" width="330" height="126" fill="rgba(234,179,8,0.13)"/>
-  <rect x="120" y="304" width="330" height="126" fill="rgba(34,197,94,0.18)"/>
+  <!-- range bands -->
+  <rect x="120" y="50" width="330" height="95" fill="rgba(239,68,68,0.15)"/>
+  <rect x="120" y="145" width="330" height="190" fill="rgba(234,179,8,0.13)"/>
+  <rect x="120" y="335" width="330" height="95" fill="rgba(34,197,94,0.18)"/>
+  <line x1="120" y1="145" x2="450" y2="145" stroke="currentColor" stroke-dasharray="3 3" opacity="0.5"/>
+  <line x1="120" y1="335" x2="450" y2="335" stroke="currentColor" stroke-dasharray="3 3" opacity="0.5"/>
   <rect x="120" y="50" width="330" height="380" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
 
   <text x="132" y="106" font-size="13" fill="currentColor" font-weight="600">Retail</text>
-  <text x="132" y="123" font-size="11" fill="currentColor" opacity="0.7">120 to 130, expensive</text>
+  <text x="132" y="123" font-size="11" fill="currentColor" opacity="0.7">122.50 and above (75%+)</text>
   <text x="132" y="234" font-size="13" fill="currentColor" font-weight="600">Equilibrium</text>
-  <text x="132" y="251" font-size="11" fill="currentColor" opacity="0.7">110 to 120, middle</text>
+  <text x="132" y="251" font-size="11" fill="currentColor" opacity="0.7">Above 107.50 and below 122.50</text>
   <text x="132" y="392" font-size="13" fill="currentColor" font-weight="600">Wholesale</text>
-  <text x="132" y="409" font-size="11" fill="currentColor" opacity="0.7">100 to 110, cheap</text>
+  <text x="132" y="409" font-size="11" fill="currentColor" opacity="0.7">107.50 and below (25% or less)</text>
 
   <!-- supply zone (retail); this long's target -->
   <rect x="175" y="101" width="230" height="25" fill="rgba(34,197,94,0.14)" stroke="rgba(34,197,94,0.7)" stroke-width="1" stroke-dasharray="4 3"/>
@@ -44,7 +46,7 @@
   <text x="460" y="174" font-size="12.5" fill="#16a34a" font-weight="600">Target = 120</text>
   <text x="460" y="188" font-size="10.5" fill="currentColor" opacity="0.7">75% of the way up (below the zone)</text>
 
-  <!-- demand zone (wholesale); this long's entry -->
+  <!-- demand zone (proximal in equilibrium); this long's entry -->
   <rect x="175" y="329" width="230" height="25" fill="rgba(59,130,246,0.22)" stroke="rgba(59,130,246,0.9)" stroke-width="1"/>
   <line x1="175" y1="329" x2="405" y2="329" stroke="rgba(59,130,246,1)" stroke-width="2"/>
   <circle cx="175" cy="329" r="4.5" fill="rgba(59,130,246,1)"/>

@@ -29,6 +29,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
 import { useCurrency } from "@/components/currency-provider";
 import { CurrencyNote } from "@/components/currency-note";
+import { RANGE_GUIDANCE } from "@/lib/copy";
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 const percent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
@@ -149,6 +150,7 @@ export function TradePlanExport({
           <CurrencyNote />
         </header>
 
+        <p>{tx(RANGE_GUIDANCE)}</p>
         <div className="trade-plan-columns">
           <div>
             <Section title={tx("Trade setup (inputs)")}>
@@ -161,7 +163,7 @@ export function TradePlanExport({
               <PlanRow label={tx("Daily ATR")} value={usd.format(inputs.atr)} />
               <PlanRow label={tx("Stop buffer")} value={`${result.math.stopBufferPct}% of ATR (${usd.format(result.math.stopBufferDollar)})`} />
               <PlanRow label={tx("HTF curve range")} value={`Supply: ${usd.format(inputs.curveHigh)} · Demand: ${usd.format(inputs.curveLow)}`} />
-              <PlanRow label={tx("Entry curve position")} value={curveLabel(result.scorecard.curveZone)} />
+              <PlanRow label={tx("Entry range position")} value={curveLabel(result.scorecard.curveZone)} />
               <PlanRow label={tx("{0} zone (proximal / distal)", [tx(zoneType)])} value={`${usd.format(inputs.entryProximal)} / ${usd.format(inputs.entryDistal)}`} />
               <PlanRow label={tx("{0} zone (proximal / distal)", [tx(targetZoneType)])} value={`${usd.format(inputs.targetProximal)} / ${usd.format(inputs.targetDistal)}`} />
               <PlanRow label={tx("Target method")} value={`${tx(inputs.targetMode)} · ${tx(bufferDescription(result))}`} />
@@ -181,12 +183,12 @@ export function TradePlanExport({
 
           <div>
             <Section title={tx("Odds-enhancer score")}>
-              <PlanRow label={tx("Curve")} value={`${result.scorecard.curve} / 1 (${tx(result.scorecard.curveZone)})`} />
+              <PlanRow label={tx("Range")} value={`${result.scorecard.curve} / 2 (${tx(result.scorecard.curveZone)})`} />
               <PlanRow label={tx("Trend")} value={`${result.scorecard.trend} / 2 (${tx(inputs.trend)})`} />
               <PlanRow label={tx("Profit zone")} value={`${result.scorecard.profitZone} / 2 (${number.format(result.scorecard.profitZoneRatio)}:1)`} />
               <PlanRow label={tx("Strength")} value={`${result.scorecard.strength} / 2`} />
               <PlanRow label={tx("Time")} value={`${result.scorecard.time} / 1`} />
-              <PlanRow label={tx("Freshness")} value={`${result.scorecard.freshness} / 2`} />
+              <PlanRow label={tx("Purity")} value={`${result.scorecard.freshness} / 4`} />
               <PlanRow label={tx("Total score")} value={`${number.format(result.scorecard.total)} / 10`} />
               <PlanRow label={tx("Entry classification")} value={result.entryType === "no-trade" ? "No trade" : tx("{0} entry", [tx(result.entryType)])} />
             </Section>

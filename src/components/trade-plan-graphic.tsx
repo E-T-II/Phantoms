@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { useLanguage } from "@/components/language-provider";
+import { RANGE_GUIDANCE } from "@/lib/copy";
 
 export const TRADE_PLAN_GRAPHIC_MESSAGES = [
   "Occasional Steps", "Recurrent Steps", "Annually/Quarterly/Monthly",
@@ -15,6 +16,7 @@ export const TRADE_PLAN_GRAPHIC_MESSAGES = [
   "No Trade", "Zone", "Supply", "Demand", "DownTrend", "UpTrend",
   "CURVE High", "CURVE Equilibrium", "CURVE Low", "Short", "Short*", "Long",
   "Long*", "No Action", "XLT", "* Offering Exceptional Profit Margin",
+  "retail", "equilibrium", "wholesale",
 ] as const;
 
 type Message = (typeof TRADE_PLAN_GRAPHIC_MESSAGES)[number];
@@ -252,8 +254,10 @@ function BlueprintFlowChart({ prefix }: { prefix: string }) {
 }
 
 function DecisionMatrix({ prefix }: { prefix: string }) {
+  const { text: tx } = useLanguage();
   const columns: Message[] = ["DownTrend", "Sideways", "UpTrend", "DownTrend", "Sideways", "UpTrend"];
-  const rows: Message[] = ["CURVE High", "CURVE Equilibrium", "CURVE Low"];
+  const rows: Message[] = ["retail", "equilibrium", "wholesale"];
+  const percentages = ["≥ 75%", "> 25%, < 75%", "≤ 25%"];
   const cells: { message: Message; xlt?: boolean }[][] = [
     [{ message: "Short" }, { message: "Short" }, { message: "Short", xlt: true }, { message: "No Action" }, { message: "No Action" }, { message: "Long*", xlt: true }],
     [{ message: "Short" }, { message: "Short" }, { message: "No Action" }, { message: "No Action" }, { message: "Long" }, { message: "Long" }],
@@ -311,6 +315,8 @@ function DecisionMatrix({ prefix }: { prefix: string }) {
               <Badge message="HTF" x={25} y={y - 17} />
               <Label message={message} x={151} y={y} width={122} size={29} lines={3}
                 fill={r === 0 ? red : r === 2 ? green : "#080808"} />
+              <text x={151} y={y + 55} textAnchor="middle" direction="ltr"
+                style={{ unicodeBidi: "plaintext" }} fontSize={19} fill="#080808">{tx(percentages[r])}</text>
             </g>
           );
         })}
@@ -333,7 +339,7 @@ export function TradePlanGraphic({ id, title }: { id: TradePlanGraphicId; title:
   const prefix = `trade-plan-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const [width, height] = dimensions[id];
   return (
-    <svg role="img" aria-label={tx(title)} viewBox={`0 0 ${width} ${height}`}
+    <svg role="img" aria-label={id === "decisionMatrix" ? `${tx(title)}. ${tx(RANGE_GUIDANCE)}` : tx(title)} viewBox={`0 0 ${width} ${height}`}
       width={width} height={height} className="block h-auto w-1/2 shrink-0"
       direction="ltr" style={{ aspectRatio: `${width} / ${height}`, fontFamily: "Arial, sans-serif" }}>
       <defs>

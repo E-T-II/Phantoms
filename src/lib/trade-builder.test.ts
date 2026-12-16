@@ -57,10 +57,9 @@ describe("given trendScore", () => {
 });
 
 describe("given locateOnCurve", () => {
-  // range 100 -> 130, so thirds are: wholesale 100-110, equilibrium 110-120, retail 120-130
   test("given a cheap price: should place it in wholesale", () => {
     expect(locateOnCurve(105, 100, 130)).toBe("wholesale");
-    expect(locateOnCurve(108, 100, 130)).toBe("wholesale");
+    expect(locateOnCurve(107, 100, 130)).toBe("wholesale");
   });
 
   test("given a mid price: should place it in equilibrium", () => {
@@ -71,9 +70,57 @@ describe("given locateOnCurve", () => {
     expect(locateOnCurve(125, 100, 130)).toBe("retail");
   });
 
-  test("given a price on a boundary line: should count it as the higher zone", () => {
-    expect(locateOnCurve(110, 100, 130)).toBe("equilibrium");
-    expect(locateOnCurve(120, 100, 130)).toBe("retail");
+  test.each([
+    [107.499999, "wholesale"],
+    [107.5, "wholesale"],
+    [107.500001, "equilibrium"],
+    [108, "equilibrium"],
+    [110, "equilibrium"],
+    [120, "equilibrium"],
+    [122, "equilibrium"],
+    [122.499999, "equilibrium"],
+    [122.5, "retail"],
+    [122.500001, "retail"],
+    [100, "wholesale"],
+    [130, "retail"],
+    [99, "wholesale"],
+    [131, "retail"],
+  ] as const)("classifies %s using inclusive 25%% and 75%% boundaries as %s", (price, expected) => {
+    expect(locateOnCurve(price, 100, 130)).toBe(expected);
+  });
+
+  test("keeps fractional-cent boundaries unrounded", () => {
+    expect(locateOnCurve(299.595, 286.73, 338.19)).toBe("wholesale");
+    expect(locateOnCurve(325.325, 286.73, 338.19)).toBe("retail");
+    expect(locateOnCurve(299.59, 286.73, 338.19)).toBe("wholesale");
+    expect(locateOnCurve(299.60, 286.73, 338.19)).toBe("equilibrium");
+    expect(locateOnCurve(325.32, 286.73, 338.19)).toBe("equilibrium");
+    expect(locateOnCurve(325.33, 286.73, 338.19)).toBe("retail");
+  });
+
+  test("includes exact decimal boundaries despite binary floating-point noise", () => {
+    expect(locateOnCurve(0.33, 0.12, 0.96)).toBe("wholesale");
+    expect(locateOnCurve(0.75, 0.12, 0.96)).toBe("retail");
+    expect(locateOnCurve(0.330001, 0.12, 0.96)).toBe("equilibrium");
+    expect(locateOnCurve(0.749999, 0.12, 0.96)).toBe("equilibrium");
+  });
+
+  test.each(["long", "short"] as const)("uses the reclassified equilibrium region for the %s trade's score and matrix verdict", (direction) => {
+    const result = buildTrade({
+      ...longTrade,
+      direction,
+      trend: direction === "long" ? "downtrend" : "uptrend",
+      entryProximal: direction === "long" ? 108 : 122,
+      entryDistal: direction === "long" ? 106 : 124,
+      targetProximal: direction === "long" ? 124 : 108,
+      targetDistal: direction === "long" ? 126 : 106,
+      strength: 4, time: 2, freshness: 4,
+    });
+    expect(result.scorecard.curveZone).toBe("equilibrium");
+    expect(result.scorecard.curve).toBe(1);
+    expect(result.scorecard.requiredProfitZoneRatio).toBeNull();
+    expect(result.objective).toBe("no-trade");
+    expect(result.order).toBeNull();
   });
 });
 
@@ -174,7 +221,7 @@ describe("given totalScore", () => {
         profitZone: 2,
         strength: 2,
         time: 1,
-        freshness: 1,
+        freshness: 2,
       }),
     ).toBe(10);
   });
@@ -588,7 +635,7 @@ const longTrade: TradeInputs = {
   targetDistal: 126,
   strength: 1,
   time: 0.5,
-  freshness: 1,
+  freshness: 2,
 };
 
 describe("given buildTrade for a long confirmation entry with the 50% cap", () => {

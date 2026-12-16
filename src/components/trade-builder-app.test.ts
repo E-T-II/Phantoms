@@ -58,7 +58,7 @@ const form = (overrides: Partial<FormState> = {}): FormState => ({
   supplyLow: "124",
   strength: "1",
   time: "0.5",
-  freshness: "1",
+  freshness: "2",
   opposingStrength: "",
   opposingTime: "",
   opposingFreshness: "",

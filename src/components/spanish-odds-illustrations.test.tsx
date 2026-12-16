@@ -30,9 +30,9 @@ function geometry(svg: SVGSVGElement) {
 }
 
 for (const [name, Reference, scores] of [
-  ["Strength", StrengthReference, [2, 1, 0]],
-  ["Time", TimeReference, [1, 0.5, 0]],
-  ["Freshness", FreshnessReference, [2, 1, 0]],
+  ["Strength", StrengthReference, [4, 2, 0]],
+  ["Time", TimeReference, [2, 1, 0]],
+  ["Purity", FreshnessReference, [4, 2, 0]],
 ] as const) {
   test.each(["long", "short"] as const)(`Spanish ${name} preserves every English candle, panel, line, and selection coordinate (%s)`, async (direction) => {
     const user = userEvent.setup();
@@ -63,7 +63,6 @@ for (const [name, Reference, scores] of [
 
 test.each([
   ["trend", "Trend", 2], ["trend", "Trend", 1], ["trend", "Trend", 0],
-  ["curve", "Curve", 1], ["curve", "Curve", 0.5], ["curve", "Curve", 0],
   ["profitZone", "Profit zone", 2], ["profitZone", "Profit zone", 1], ["profitZone", "Profit zone", 0],
   ["total", "Total score", 10], ["total", "Total score", 7.5], ["total", "Total score", 6],
   ["totalSupply", "Total score", 10], ["totalSupply", "Total score", 7.5], ["totalSupply", "Total score", 6],

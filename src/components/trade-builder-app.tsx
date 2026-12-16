@@ -307,11 +307,11 @@ export function loadStoredForm(): Partial<FormState> | null {
 export function normalizeForm(stored: Partial<FormState>): FormState {
   const merged = { ...initialState, ...stored };
   merged.strength = snapStep(merged.strength, 2, JUDGED_MAX.strength);
-  merged.freshness = snapStep(merged.freshness, 1, JUDGED_MAX.freshness);
+  merged.freshness = snapStep(merged.freshness, 2, JUDGED_MAX.freshness);
   merged.time = snapStep(merged.time, 1, JUDGED_MAX.time);
   merged.opposingStrength = snapStep(merged.opposingStrength, 2, JUDGED_MAX.strength);
   merged.opposingTime = snapStep(merged.opposingTime, 1, JUDGED_MAX.time);
-  merged.opposingFreshness = snapStep(merged.opposingFreshness, 1, JUDGED_MAX.freshness);
+  merged.opposingFreshness = snapStep(merged.opposingFreshness, 2, JUDGED_MAX.freshness);
   merged.riskTolerance = clampNumericString(merged.riskTolerance, 0, 2);
   merged.targetBuffer = clampNumericString(
     merged.targetBuffer,

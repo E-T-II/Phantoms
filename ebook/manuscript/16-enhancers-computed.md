@@ -13,13 +13,16 @@ Long: uptrend 2, sideways 1, downtrend 0. Short: the mirror.
 - [ ] Why with-trend earns full marks and counter-trend earns nothing.
 - [ ] Why sideways is half rather than excluded.
 
-## Curve — 1 / 0.5 / 0
+## Range — 2 / 1 / 0
 
-Long: wholesale 1, equilibrium 0.5, retail 0. Short: the mirror.
+Long: wholesale 2, equilibrium 1, retail 0. Short: the mirror.
+Wholesale includes 25% and below; retail includes 75% and above; equilibrium
+is everything strictly between those boundaries.
 
 - [ ] Scored on where the **entry proximal** sits, not the whole zone.
-- [ ] Worked: entry at 108 on a 100–130 curve is wholesale → 1 point. The same
-      entry at 122 is retail → 0.
+- [ ] Worked: entry at 107.50 on a 100–130 range is wholesale → 2 points for a
+      long. Entries at 108 and 122 are equilibrium → 1. At 122.50 it is retail
+      → 0 for a long.
 - [ ] Buy cheap, sell dear, expressed as a score.
 
 ## Profit zone — 2 / 1 / 0

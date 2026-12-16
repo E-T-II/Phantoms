@@ -24,7 +24,7 @@ interface RatingChipsProps {
   /** null means unanswered: no chip is highlighted, unlike a deliberate 0. */
   value: number | null;
   max: number;
-  /** Spacing between options. Strength/freshness step by 1 (0,1,2); time by 0.5. */
+  /** Spacing between options. Strength step by 1; purity/freshness step by 2; time by 0.5. */
   step?: number;
   onChange: (value: number) => void;
   lowLabel?: string;

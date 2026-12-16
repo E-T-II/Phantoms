@@ -115,7 +115,7 @@ Step 4 of 5 (O.E. Scorecard) keeps the entry-zone odds enhancer scorecard on the
 
 For XLT setups, Step 4 provides a scenario-specific checklist button that opens a popup of chart observations the scorecard cannot assess. Checklist progress is preserved when the popup is closed and reopened. All items must be checked before viewing the trade. Step 3 (Zones) does not require this checklist. Changing curve, trend, direction, or zone prices clears the checks.
 
-The circled **i** beside Trend, Curve, and Profit zone on both Step 4 scorecards opens a reference screenshot showing the Best, Good, and Poor scoring criteria. Both scorecards also have a circled **i** beside Total score, showing the proximal, confirmation, and no-trade entry examples. All four references use a Demand / Buy / Long or Supply / Sell / Short photo matching the card's zone, whether it is the entry or target zone, and update when the trade direction changes. The photos ship without their original orange markers; instead, the card draws an orange dashed box, an orange checkmark, and an orange heading on the option that matches the zone's calculated score (the Total score card follows the 8.5 / 7 entry-type thresholds). Nothing is highlighted until that score can be calculated. These cards are informational only: they do not accept selections or change scores. Close them with the close button, Escape, or by clicking outside the card.
+The circled **i** beside Trend, Range, and Profit zone on both Step 4 scorecards opens a reference showing the Best, Good, and Poor scoring criteria. The Range reference is a localized vector diagram with 25% / 50% / 25% band heights, not the older equal-thirds screenshot. Its markers show demand or supply in the appropriate bands, and its selection follows the calculated range score: 2, 1, or 0. Both scorecards also have a circled **i** beside Total score, showing the proximal, confirmation, and no-trade entry examples. The other references retain their Demand / Buy / Long or Supply / Sell / Short photos matching the card's zone. These cards are informational only: they do not accept selections or change scores. Close them with the close button, Escape, or by clicking outside the card.
 
 The scorecard's translated Score and Max headings extend left as needed to stay on one line without moving the number boxes or score columns. On very narrow screens, the Odds Enhancer heading uses smaller text.
 
@@ -134,7 +134,7 @@ pre-steps:
 input  ticker symbol, asset daily ATR and account balance
 
 Six-Step Process Flowchart: trade builder takes basic input the user identifies from the chart using trade methodology in six steps
-  1) Set the Curve on the HTF: identify high time frame supply and demand zones using the five step zoning process and using the distal lines, divides the area into thirds to define the curve; retail, equalibrium, and wholesale price ranges.
+  1) Set the Range on the HTF: identify high time frame supply and demand zones using the five-step zoning process, using the supply distal line as the high and the demand distal line as the low. Measure percentages upward from the low: **wholesale is 25% or below**, **retail is 75% or above**, and **equilibrium is strictly above 25% and below 75%**. The exact 25% boundary belongs to wholesale; the exact 75% boundary belongs to retail. For a range of 100 to 130, the boundaries are 107.50 and 122.50. Classification, matrix/XLT selection, both scorecards, and the tutorial use the same unrounded boundaries; the displayed Range factor is one quarter of the range, rounded only for display. Saved input field names and user-entered prices are unchanged.
   2) Check the Trend on the Intermediary Time Frame (ITF): the user identifies the trend; Uptrend, Sideways trend, or Downtrend.
   3) Identify Zones on the Low Time Frame (LTF) using the five-step zoning process: user inputs the proximal and distal lines of the supply and demand zones.
 
@@ -239,7 +239,7 @@ Six-Step Process Flowchart: trade builder takes basic input the user identifies 
 
      b) Time		1, 0.5, or 0 points	(how much time did price spend at the zone? user must determine from chart).
 
-     c) Freshness	2, 1, or 0	points	(has price returned to the zone? user must determine from chart).
+     c) Purity	4, 2, or 0	points	(has price returned to the zone? user must determine from chart).
 
      d) Trend		2, 1, or 0 	points	(scored automatically based on identified trend and trade objective. buying long in an uptrend, 2 points. buying long in a sideways trend, 1 point. buying long in a downtrend, 0 points. reverse for selling short).
      

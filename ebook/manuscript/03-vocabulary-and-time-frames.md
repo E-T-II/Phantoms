@@ -29,8 +29,9 @@ drift from them.
 ### The curve
 
 - [ ] **Curve high** and **curve low**, taken from HTF distal lines.
-- [ ] The range split into equal thirds: **retail** (expensive), **equilibrium**
-      (middle), **wholesale** (cheap).
+- [ ] Measure upward from the range low: **wholesale** (cheap) is 25% or below,
+      **equilibrium** is strictly between 25% and 75%, and **retail**
+      (expensive) is 75% or above.
 - [ ] Buy cheap, sell dear — long wants wholesale, short wants retail.
 
 ### Other terms used throughout
@@ -43,7 +44,6 @@ drift from them.
 
 ## Notes
 
-A boundary case worth stating explicitly: a price sitting exactly on a curve
-third's line counts as the **higher** zone. The implementation uses a strict
-`<` (`locateOnCurve` in `src/lib/trade-builder.ts`), so the book should say so
-rather than leave it ambiguous.
+A boundary case worth stating explicitly: exactly 25% belongs to wholesale,
+and exactly 75% belongs to retail. `rangeBoundaries` and `locateOnCurve` in
+`src/lib/trade-builder.ts` use unrounded boundaries.

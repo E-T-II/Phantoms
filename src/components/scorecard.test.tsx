@@ -59,7 +59,7 @@ const longTrade: TradeInputs = {
   targetDistal: 126,
   strength: 1,
   time: 0.5,
-  freshness: 1,
+  freshness: 2,
 };
 
 describe("given Scorecard", () => {

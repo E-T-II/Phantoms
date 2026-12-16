@@ -19,6 +19,9 @@
 
 import { useLanguage } from "@/components/language-provider";
 
+export const RANGE_GUIDANCE =
+  "Wholesale: 25% or below. Equilibrium: above 25% and below 75%. Retail: 75% or above.";
+
 // Shared so the wording stays in sync across the footer and the wizard.
 const disclaimerPrefix = "For education only, not financial advice. Based on the ";
 const strategyTitle = "Engineered Risk Trading Strategy";

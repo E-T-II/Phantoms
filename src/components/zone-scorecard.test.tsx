@@ -49,7 +49,7 @@ test("graphical selectors support unanswered, zero and half-point ratings and up
   for (const [factor, choice] of [
     ["Strength", "Best strength, 2 points"],
     ["Time", "Good time, 0.5 points"],
-    ["Freshness", "Poor freshness, 0 points"],
+    ["Purity", "Poor purity, 0 points"],
   ]) {
     await user.click(screen.getByRole("button", { name: factor }));
     expect(screen.getByRole("img", { name: new RegExp(`${factor} reference for a Supply`) })).toBeInTheDocument();
@@ -57,7 +57,7 @@ test("graphical selectors support unanswered, zero and half-point ratings and up
     expect(screen.getByRole("button", { name: factor })).toHaveAttribute("aria-expanded", "false");
   }
   expect(screen.getByLabelText("Total odds-enhancer score")).toHaveTextContent("4.5");
-  expect(screen.getByRole("button", { name: "Freshness" })).toHaveTextContent("0");
+  expect(screen.getByRole("button", { name: "Purity" })).toHaveTextContent("0");
   expect(screen.getByRole("button", { name: "Time" })).toHaveTextContent("0.5");
 
   await user.click(screen.getByRole("button", { name: "Strength" }));
@@ -66,10 +66,10 @@ test("graphical selectors support unanswered, zero and half-point ratings and up
 });
 
 test.each([
-  { direction: "short" as const, trend: "0", curve: "1", profit: "1", zone: "Supply" },
+  { direction: "short" as const, trend: "0", curve: "2", profit: "1", zone: "Supply" },
   { direction: "long" as const, trend: "2", curve: "1", profit: "2", zone: "Demand" },
 ])("automatically scores the $zone zone using its own direction and width", ({ direction, trend, curve, profit, zone }) => {
-  render(<ZoneScorecard form={form} direction={direction} opposing ratings={{ strength: "1", time: "0.5", freshness: "1" }} onChange={() => {}} />);
+  render(<ZoneScorecard form={form} direction={direction} opposing ratings={{ strength: "1", time: "0.5", freshness: "2" }} onChange={() => {}} />);
   const card = within(screen.getByRole("region", { name: "Target zone scorecard" }));
   expect(card.getByText(new RegExp(`${zone} zone`))).toBeInTheDocument();
   expect(card.getByText(direction === "long" ? "Demand · Buy" : "Supply · Sell")).toBeInTheDocument();
@@ -77,7 +77,7 @@ test.each([
     direction === "long" ? "border-t-emerald-500" : "border-t-red-500",
   );
   expect(card.getByLabelText("Trend score")).toHaveTextContent(trend);
-  expect(card.getByLabelText("Curve score")).toHaveTextContent(curve);
+  expect(card.getByLabelText("Range score")).toHaveTextContent(curve);
   expect(card.getByLabelText("Profit zone score")).toHaveTextContent(profit);
 });
 
@@ -91,17 +91,21 @@ test.each([
   const onChange = vi.fn();
   render(<ZoneScorecard form={form} direction={direction} opposing={opposing} ratings={{ strength: "2", time: "1", freshness: "2" }} onChange={onChange} />);
   const total = screen.getByLabelText("Total odds-enhancer score").textContent;
-  const scores = ["Trend", "Curve", "Profit zone"].map((label) => screen.getByLabelText(`${label} score`).textContent);
+  const scores = ["Trend", "Range", "Profit zone"].map((label) => screen.getByLabelText(`${label} score`).textContent);
 
-  for (const [index, label] of ["Trend", "Curve", "Profit zone"].entries()) {
+  for (const [index, label] of ["Trend", "Range", "Profit zone"].entries()) {
     const trigger = screen.getByRole("button", { name: `About ${label}` });
     await user.click(trigger);
     const dialog = await screen.findByRole("dialog", { name: `${label} reference` });
     const graphic = within(dialog).getByRole("img", { name: new RegExp(`${label} reference for a ${zone}`) });
-    expect(graphic).toHaveAttribute("src", `/odds-enhancers/${["trend", "curve", "profit-zone"][index]}${direction === "short" ? "-supply" : ""}.png`);
+    if (label === "Range") {
+      expect(graphic).toHaveAttribute("data-range-reference");
+      expect(dialog.querySelector("figcaption")).toHaveTextContent("Wholesale: 25% or below");
+    } else {
+      expect(graphic).toHaveAttribute("src", `/odds-enhancers/${["trend", "curve", "profit-zone"][index]}${direction === "short" ? "-supply" : ""}.png`);
+      expect(dialog.querySelector("figcaption")).toBeNull();
+    }
     expect(graphic).toHaveAccessibleName(/Best = .*Good = .*Poor = 0/);
-    expect(dialog.querySelector("figcaption")).toBeNull();
-    expect(dialog.querySelector("svg[role='img']")).toBeNull();
     expect(within(dialog).getAllByRole("button")).toHaveLength(1);
     expect(dialog).toHaveAccessibleDescription(/Informational only. Scores are calculated automatically/);
 

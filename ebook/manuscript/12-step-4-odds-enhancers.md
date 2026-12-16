@@ -11,7 +11,7 @@ computed from numbers already given.
 |---|---|---|
 | Strength | 2 / 1 / 0 | Judged from the chart |
 | Time | 1 / 0.5 / 0 | Judged from the chart |
-| Freshness | 2 / 1 / 0 | Judged from the chart |
+| Purity | 4 / 2 / 0 | Judged from the chart |
 | Trend | 2 / 1 / 0 | Computed from step 2 + objective |
 | Curve | 1 / 0.5 / 0 | Computed from step 1 + objective |
 | Profit zone | 2 / 1 / 0 | Computed from the two zones |

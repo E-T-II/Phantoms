@@ -42,7 +42,7 @@ const baseForm = (overrides: Partial<FormState> = {}): FormState => ({
   supplyLow: "124",
   strength: "1",
   time: "0.5",
-  freshness: "1",
+  freshness: "2",
   opposingStrength: "",
   opposingTime: "",
   opposingFreshness: "",
@@ -506,7 +506,7 @@ describe("given the direction control on the Zones step", () => {
       trend: "downtrend",
       strength: "1",
       time: "1",
-      freshness: "1",
+      freshness: "2",
       opposingStrength: "2",
       opposingTime: "1",
       opposingFreshness: "2",
@@ -516,7 +516,7 @@ describe("given the direction control on the Zones step", () => {
     await user.click(screen.getByRole("button", { name: "Close XLT checklist" }));
 
     expect(screen.getByText("Strength must score 2/2 on the scorecard.")).toBeInTheDocument();
-    expect(screen.getByText("Freshness must score 2/2 on the scorecard.")).toBeInTheDocument();
+    expect(screen.getByText("Purity must score 4/4 on the scorecard.")).toBeInTheDocument();
     expect(screen.queryByText(/opposing target zone.*at least 7/)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /xlt score requirements not met/i })).toBeDisabled();
   });
@@ -615,7 +615,7 @@ describe("given the odds-enhancer controls on the Score step", () => {
 
     // Raising Strength and Freshness to 2 brings the total above 7.
     const entry = within(screen.getByRole("region", { name: "Entry zone scorecard" }));
-    for (const [factor, choice] of [["Strength", "Best strength, 2 points"], ["Freshness", "Best freshness, 2 points"]]) {
+    for (const [factor, choice] of [["Strength", "Best strength, 2 points"], ["Purity", "Best purity, 4 points"]]) {
       await user.click(entry.getByRole("button", { name: factor }));
       await user.click(screen.getByRole("button", { name: choice }));
     }
@@ -637,7 +637,7 @@ describe("given the odds-enhancer controls on the Score step", () => {
     await user.click(screen.getByRole("button", { name: /^next$/i }));
     await user.click(screen.getByRole("button", { name: "Switch to sell short" }));
     const entry = within(screen.getByRole("region", { name: "Entry zone scorecard" }));
-    for (const factor of ["Strength", "Time", "Freshness"]) {
+    for (const factor of ["Strength", "Time", "Purity"]) {
       expect(entry.getByRole("button", { name: factor }).textContent).toBe("");
     }
     expect(entry.getByLabelText("Total odds-enhancer score")).toHaveTextContent("-");
@@ -732,10 +732,10 @@ describe("given the odds-enhancer controls on the Score step", () => {
     fireEvent.pointerDown(entry.getByText("Strength"));
     fireEvent.click(entry.getByText("Strength"));
     expect(screen.queryByText("How did price leave the zone?")).not.toBeInTheDocument();
-    expect(entry.getByRole("button", { name: "Freshness" })).toHaveTextContent("1");
-    fireEvent.click(entry.getByRole("button", { name: "Freshness" }));
+    expect(entry.getByRole("button", { name: "Purity" })).toHaveTextContent("2");
+    fireEvent.click(entry.getByRole("button", { name: "Purity" }));
     expect(screen.getByText("Has price returned to the zone?")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Poor freshness, 0 points" }));
+    fireEvent.click(screen.getByRole("button", { name: "Poor purity, 0 points" }));
     expect(screen.queryByText("Has price returned to the zone?")).not.toBeInTheDocument();
     expect(entry.getByRole("button", { name: "Time" })).toHaveTextContent("0.5");
   });

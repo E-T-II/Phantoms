@@ -80,7 +80,7 @@ export function validateZones(form: FormState): ZoneErrors {
   }
 
   // Both zones must sit inside the range. Otherwise locateOnCurve clamps an
-  // out-of-range price to an extreme third and scores it as if it were valid.
+  // out-of-range price to an extreme band and scores it as if it were valid.
   // All four edges are checked directly so the error lands on the field the
   // user actually mistyped, rather than surfacing on the opposite zone.
   if (curveLow !== null && curveHigh !== null && curveHigh > curveLow) {

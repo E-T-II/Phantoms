@@ -1,20 +1,25 @@
 # How the calculator reads a chart
 
-Notes on what the Trade Builder actually does with the numbers you type into the Zones step: Supply distal, Supply proximal, Demand proximal, and Demand distal (entered top-down, the way they read on the chart). The example below is a long trade on a stock whose curve runs from 100 to 130, a demand zone of 106 to 108, and a supply zone of 124 to 126. It assumes the setup scored 8.5 or higher, a proximal entry, so you buy right at Demand proximal (108).
+Notes on what the Trade Builder actually does with the numbers you type into the Zones step: Supply distal, Supply proximal, Demand proximal, and Demand distal (entered top-down, the way they read on the chart). The example below is a long trade on a stock whose range runs from 100 to 130, a demand zone of 106 to 108, and a supply zone of 124 to 126. It assumes the setup scored 17 or higher, a proximal entry, so you buy right at Demand proximal (108).
 
-![Vertical price chart from 100 to 130, split into wholesale, equilibrium and retail thirds, with a demand zone (proximal 108, distal 106) where you buy, a stop just below at 105.92, and a target of 120 below the supply zone (distal 126, proximal 124)](./price-map.svg)
+![Vertical price chart from 100 to 130, with wholesale through 107.50, equilibrium strictly between 107.50 and 122.50, and retail from 122.50. The demand proximal at 108 is in equilibrium, with a stop at 105.92 and a target at 120 below the supply zone.](./price-map.svg)
 
 ## Two steps
 
-It does two things, in order. First it scores the setup out of 10 to decide whether the trade is worth taking. If the score is high enough, it then works out the real order: entry, stop, target, and how many shares. If the score says no trade, it stops there and never builds an order. In the code that is `buildTrade`, which returns early with no order when the verdict is no trade.
+It does two things, in order. First it scores the setup out of 20 to decide whether the trade is worth taking. If the score is high enough, it then works out the real order: entry, stop, target, and how many shares. If the score says no trade, it stops there and never builds an order. In the code that is `buildTrade`, which returns early with no order when the verdict is no trade.
 
-## The curve
+## The range
 
-You give it a price range (here 100 at the bottom, 130 at the top) and it cuts that into three equal slices:
+You give it a price range (here 100 at the bottom, 130 at the top). Percentages are measured upward from the low:
 
-- Wholesale, 100 to 110. The cheap third.
-- Equilibrium, 110 to 120. The middle.
-- Retail, 120 to 130. The expensive third.
+- Wholesale: 25% or below, including 107.50.
+- Equilibrium: strictly above 25% and below 75%, or strictly between 107.50 and 122.50.
+- Retail: 75% or above, including 122.50.
+
+The range factor is one quarter of the width: `(130 - 100) / 4 = 7.50`.
+The shared boundaries are `low + factor` and `high - factor`. They are not
+rounded before classifying a price. At 108, the entry is now in equilibrium;
+at 122, it is still in equilibrium, not retail.
 
 The idea is buy cheap, sell dear. On a long you want to be buying down in wholesale. On a short it flips, you want to be selling up in retail.
 
@@ -37,9 +42,9 @@ Alongside the scorecard, the Decision Matrix decides whether there's an order to
 
 A demand zone always aims long; a supply zone always aims short. The matrix's job is to veto that based on the combination of curve position and trend — not just outright fighting the trend, but also some sideways setups from the wrong end of the curve, and some counter-trend setups even from the middle.
 
-For this example: a demand zone, sitting in wholesale, in an uptrend. That's rule **r** from the README's eighteen-cell table — demand, low on the curve, uptrend — and it trades unconditionally, no profit-zone condition attached. Compare that to rule **f**, the same demand zone but in retail instead of wholesale: that one only trades if the profit zone is 5:1 or better. Rule f is still trading with the trend (a long in an uptrend scores the full 2 trend points), but it's buying from the expensive third of the curve, and needs extra room to be worth it.
+For this example: a demand proximal at 108, sitting in equilibrium, in an uptrend. That's rule **l** from the README's eighteen-cell table — demand, equilibrium, uptrend — and it trades unconditionally, no profit-zone condition attached. Compare that to rule **f**, a demand entry in retail: that one only trades if the profit zone is 5:1 or better. Rule f is still trading with the trend (a long in an uptrend scores the full 4 trend points), but it's buying from the expensive upper quarter of the range, and needs extra room to be worth it.
 
-If the matrix vetoes the setup, the scorecard still gets built and shown — the veto only blocks the order. The order ticket just says the zone isn't a valid setup for the current trend and curve position, with the opposite direction possibly qualifying instead. That's one of several ways to end up with "no trade": the matrix veto, a score under 7, the zones too tight for the target to clear the entry, the position rounding down to zero shares (risk budget can't cover one share, or one share exceeds the 50% capital cap), a reward:risk that can't reach 3:1, or this trade pushing total open risk past 6% of the balance. The last two are hard rules — the strategy rejects the trade outright rather than flagging it.
+If the matrix vetoes the setup, the scorecard still gets built and shown — the veto only blocks the order. The order ticket just says the zone isn't a valid setup for the current trend and curve position, with the opposite direction possibly qualifying instead. That's one of several ways to end up with "no trade": the matrix veto, a score under 14, the zones too tight for the target to clear the entry, the position rounding down to zero shares (risk budget can't cover one share, or one share exceeds the 50% capital cap), a reward:risk that can't reach 3:1, or this trade pushing total open risk past 6% of the balance. The last two are hard rules — the strategy rejects the trade outright rather than flagging it.
 
 ## The numbers on the diagram
 
@@ -51,7 +56,7 @@ If the matrix vetoes the setup, the scorecard still gets built and shown — the
 
 ### Why this entry scores well
 
-108 (Demand proximal) sits in wholesale (100 to 110), the good side of the curve for a long, so it gets the full curve point. If the entry had been up at 122 it would be buying in retail and score nothing.
+108 (Demand proximal) sits in equilibrium, so it receives 1 of the 2 range points. A long entry at or below 107.50 would receive 2; an entry at or above 122.50 would receive 0. An entry at 122 is still equilibrium and receives 1.
 
 ### The stop
 
@@ -86,7 +91,7 @@ reward against risk = 12 / 2.08 = about 5.8 to 1
 
 Well above the 3 to 1 minimum the strategy asks for.
 
-If it had instead scored a confirmation entry (7 to just under 8.5), you would buy 10 cents higher at 108.10. That makes risk 2.18, reward 11.90, and reward against risk about 5.5 to 1.
+If it had instead scored a confirmation entry (14 to just under 17), you would buy 10 cents higher at 108.10. That makes risk 2.18, reward 11.90, and reward against risk about 5.5 to 1.
 
 ## Where the inputs come from
 
@@ -94,24 +99,24 @@ The calculator does not work out the zone lines. You read them off the chart and
 
 ## The full scorecard
 
-The order math above assumed the setup scored 8.5 or higher. Here's where that number actually comes from: six odds enhancers, added up out of 10.
+The order math above assumed the setup scored 17 or higher. Here's where that number actually comes from: six odds enhancers, added up out of 20.
 
 Three are scored automatically from what you've already entered:
 
-- **Curve — 1 point.** 108 sits in wholesale, the cheap third, and that's the good side of the curve for a long. Wholesale scores 1, equilibrium 0.5, retail 0 (mirrored for a short).
-- **Trend — 2 points.** This is a long in an uptrend, trading with the trend. Uptrend scores 2, sideways 1, downtrend 0 for a long (mirrored for a short).
-- **Profit zone — 2 points.** The demand zone's height (Demand proximal 108 - Demand distal 106 = 2) divides into the distance from Demand proximal to Supply proximal (124 - 108 = 16) eight times over, well past the 5:1 needed for the full 2 points. This is the same ratio the Decision Matrix checks for the marginal cells above.
+- **Range — 1 point.** 108 sits in equilibrium. Wholesale scores 2, equilibrium 1, retail 0 for a long (mirrored for a short).
+- **Trend — 4 points.** This is a long in an uptrend, trading with the trend. Uptrend scores 4, sideways 2, downtrend 0 for a long (mirrored for a short).
+- **Profit zone — 4 points.** The demand zone's height (Demand proximal 108 - Demand distal 106 = 2) divides into the distance from Demand proximal to Supply proximal (124 - 108 = 16) eight times over, well past the 5:1 needed for the full 4 points. This is the same ratio the Decision Matrix checks for the marginal cells above.
 
-The other three are your own read of the chart, typed in as the strength, time, and freshness ratings. The diagram has no candles to read these off, so for this worked example, assume the chart showed a strong rejection, some time in the zone (between "lingered" and "in and out"), and one prior retest:
+The other three are your own read of the chart, selected as the strength, time, and purity ratings. The diagram has no candles to read these off, so for this worked example assume best strength, best time, and a prior retest piercing no more than half of the zone:
 
-- **Strength — up to 2 points.** How sharply price left the zone. Scores 2, 1, or 0. Assumed here: a strong rejection, 2.
-- **Time — up to 1 point.** How little time price spent at the zone. Scores 1, 0.5, or 0. Assumed here: 0.5.
-- **Freshness — up to 2 points.** How untouched the zone is since it formed. Scores 2, 1, or 0. Assumed here: 1.
+- **Strength — up to 4 points.** How sharply price left the zone. Scores 4, 2, or 0. Assumed here: 4.
+- **Time — up to 2 points.** How little time price spent at the zone. Scores 2, 1, or 0. Assumed here: 2.
+- **Purity — up to 4 points.** How far price has pierced the zone since it formed. Scores 4, 2, or 0. Assumed here: 2.
 
 ```
-total = curve + trend + profit zone + strength + time + freshness
-      = 1     + 2     + 2           + 2        + 0.5  + 1
-      = 8.5
+total = range + trend + profit zone + strength + time + purity
+      = 1     + 4     + 4           + 4        + 2    + 2
+      = 17
 ```
 
-8.5 and up is a proximal entry — buy right at Demand proximal, which is the worked example above. 7 up to just under 8.5 is a confirmation entry, where you wait for price to drop into the zone and cross back out, with the order resting 10 cents outside Demand proximal — before the zone starts, so 108.10 for this long. Below 7, the strategy calls no trade regardless of what the Decision Matrix said.
+17 and up is a proximal entry — buy right at Demand proximal, which is the worked example above. 14 up to just under 17 is a confirmation entry, where you wait for price to drop into the zone and cross back out, with the order resting 10 cents outside Demand proximal — before the zone starts, so 108.10 for this long. Below 14, the strategy calls no trade regardless of what the Decision Matrix said.

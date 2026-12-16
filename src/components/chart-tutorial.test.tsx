@@ -17,9 +17,11 @@
 
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 
 import { ChartTutorial } from "@/components/chart-tutorial";
+import { DecisionMatrixDialog } from "@/components/decision-matrix-dialog";
 
 function stubMatchMedia(matches: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
@@ -48,6 +50,19 @@ describe("given ChartTutorial", () => {
     expect(container.textContent).not.toContain("your target");
   });
 
+  test.each([
+    ["108", "122", [0, 2, 0]],
+    ["107.5", "122.5", [1, 0, 1]],
+  ] as const)("quarter-range matrix highlights demand %s and supply %s in the correct bands", async (demand, supply, expected) => {
+    const user = userEvent.setup();
+    render(<DecisionMatrixDialog curveLow="100" curveHigh="130"
+      demandProximal={demand} supplyProximal={supply} trend="uptrend" />);
+    await user.click(screen.getByRole("button", { name: "See the Decision Matrix" }));
+    const dialog = screen.getByRole("dialog");
+    expect([...dialog.querySelectorAll("tbody tr")].map((row) =>
+      row.querySelectorAll("td.animate-pulse-ring").length)).toEqual([...expected]);
+  });
+
   test("exposes the four edge fields in the SVG's accessible name", () => {
     // role="img" means assistive tech reads only the label, not the inner text,
     // so the distal/proximal edge mapping has to live in the aria-label.
@@ -73,27 +88,41 @@ describe("given ChartTutorial", () => {
 
     expect(getByText("$338.19")).toBeInTheDocument();
     expect(getByText("$286.73")).toBeInTheDocument();
-    expect(getByText("$17.15")).toBeInTheDocument();
+    expect(getByText("$12.87")).toBeInTheDocument();
     expect(container.querySelector('text')?.textContent).toBe("338.19");
   });
 
-  test("truncates the range factor instead of rounding it", () => {
+  test("displays the quarter-range factor without using its rounded value for boundaries", () => {
     const { getByText } = render(
       <ChartTutorial curveHigh="300" curveLow="198.852" />,
     );
 
-    expect(getByText("$33.71")).toBeInTheDocument();
+    expect(getByText("$25.29")).toBeInTheDocument();
   });
 
-  test("positions the range boundaries from the range factor", () => {
+  test("positions the range boundaries at 25% and 75% without rounding prices", () => {
     const { container } = render(
       <ChartTutorial curveHigh="338.19" curveLow="286.73" />,
     );
     const boundaryLabels = [...container.querySelectorAll("text")]
       .map((text) => text.textContent)
-      .filter((text) => text === "321.04" || text === "303.88");
+      .filter((text) => text === "325.325" || text === "299.595");
 
-    expect(boundaryLabels).toEqual(["321.04", "303.88"]);
+    expect(boundaryLabels).toEqual(["325.325", "299.595"]);
+    const lines = [...container.querySelectorAll('line[stroke-dasharray="3 3"]')];
+    expect(lines.map((line) => line.getAttribute("y1"))).toEqual(["80", "192"]);
+  });
+
+  test("shows the same quarter boundaries for the example and explains inclusivity", () => {
+    const { getByRole, container } = render(<ChartTutorial />);
+    const label = getByRole("img").getAttribute("aria-label") ?? "";
+    expect(label).toContain("Wholesale: 25% or below");
+    expect(label).toContain("above 25% and below 75%");
+    expect(label).toContain("Retail: 75% or above");
+    const labels = [...container.querySelectorAll("text")].map((node) => node.textContent);
+    expect(labels).toContain("107.5");
+    expect(labels).toContain("122.5");
+    expect(getByRole("img")).toHaveAttribute("direction", "ltr");
   });
 
   test("under reduced motion: shows no animated cues and hides Replay", () => {

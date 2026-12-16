@@ -47,22 +47,29 @@ export function trendScore(trend: Trend, direction: Direction): number {
 /** Where a price sits in the big higher-timeframe range. */
 export type CurveZone = "wholesale" | "equilibrium" | "retail";
 
+/** Exact price boundaries, measured upward from the range low. */
+export function rangeBoundaries(low: number, high: number) {
+  const quarter = (high - low) / 4;
+  // Remove binary float noise without rounding the boundaries to cents.
+  return {
+    quarter,
+    wholesaleHigh: Number((low + quarter).toPrecision(15)),
+    retailLow: Number((high - quarter).toPrecision(15)),
+  };
+}
+
 /**
- * Split the range from low to high into three equal slices and report which
- * one `price` falls in. A price sitting exactly on a boundary line counts
- * as the higher zone (we use `<`, not `<=`).
- *
- * For low=100, high=130: wholesale is 100 to 110, equilibrium 110 to 120,
- * retail 120 to 130.
+ * Wholesale includes 25% and below; retail includes 75% and above.
+ * Everything strictly between those boundaries is equilibrium.
  */
 export function locateOnCurve(
   price: number,
   low: number,
   high: number,
 ): CurveZone {
-  const third = (high - low) / 3;
-  if (price < low + third) return "wholesale";
-  if (price < low + 2 * third) return "equilibrium";
+  const { wholesaleHigh, retailLow } = rangeBoundaries(low, high);
+  if (price <= wholesaleHigh) return "wholesale";
+  if (price < retailLow) return "equilibrium";
   return "retail";
 }
 
@@ -212,7 +219,7 @@ function matrixProfitZoneRequirement(verdict: MatrixVerdict): number | null {
 }
 
 /** The user-judged factors and their maximums. */
-export const JUDGED_MAX = { strength: 4, time: 2, freshness: 2 } as const;
+export const JUDGED_MAX = { strength: 4, time: 2, freshness: 4 } as const;
 
 /** Sum the six odds enhancers into the total score out of 20. */
 export function totalScore(factors: {

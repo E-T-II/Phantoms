@@ -175,9 +175,9 @@ encountering imbalance favoring the other side.
 
 ### Entry location — proximal line at the curve extreme
 
-The entry and the LTF zone's **proximal line must sit in the extreme third of
-the curve** — the wholesale range for the short, the retail range for the
-long. A zone that straddles the boundary still counts as an XLT entry as long
+The entry and the LTF zone's **proximal line must sit in the extreme quarter of
+the range** — at or below 25% (wholesale) for the short, at or above 75%
+(retail) for the long. A zone that straddles the boundary still counts as an XLT entry as long
 as the proximal line is inside the extreme range. (The app already locates
 the cell from the entry proximal, so it applies this rule automatically.)
 

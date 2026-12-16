@@ -12,6 +12,7 @@ import { oddsIllustrations } from "@/lib/odds-illustrations";
 import { oddsIllustrationTranslations, translateIllustration } from "@/lib/odds-illustration-translations";
 import { translateText } from "@/lib/translations";
 import { IllustrationText } from "@/components/illustration-text";
+import { RANGE_GUIDANCE } from "@/lib/copy";
 
 afterEach(() => window.localStorage.clear());
 
@@ -85,9 +86,9 @@ test.each(LANGUAGES)("$name highlights the two Best time basing candles for the 
   expect(panels[2].querySelector('rect[x="150"][y="82"][width="27"][height="32"]')).toBeNull();
 });
 
-test.each(LANGUAGES.filter(({ code }) => code !== "en"))("$name overlays all eight images without moving the selection border or checkmark", async ({ code }) => {
+test.each(LANGUAGES.filter(({ code }) => code !== "en"))("$name overlays the photo references without moving the selection border or checkmark", async ({ code }) => {
   const user = userEvent.setup();
-  for (const enhancer of ["trend", "curve", "profitZone", "total"] as ComputedEnhancer[]) {
+  for (const enhancer of ["trend", "profitZone", "total"] as ComputedEnhancer[]) {
     for (const direction of ["long", "short"] as const) {
       window.localStorage.setItem(LANGUAGE_STORAGE_KEY, "en");
       const english = render(<LanguageProvider><ComputedEnhancerReference enhancer={enhancer} direction={direction} score={1} /></LanguageProvider>);
@@ -113,6 +114,35 @@ test.each(LANGUAGES.filter(({ code }) => code !== "en"))("$name overlays all eig
       localized.unmount();
     }
   }
+});
+
+test.each(LANGUAGES)("$name shows quarter-range geometry without mirroring either direction", async ({ code }) => {
+  const user = userEvent.setup();
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+  for (const direction of ["long", "short"] as const) {
+    const reference = render(<LanguageProvider><ComputedEnhancerReference enhancer="curve" direction={direction} score={1} /></LanguageProvider>);
+    await user.click(screen.getByRole("button"));
+    const dialog = screen.getByRole("dialog");
+    const svg = dialog.querySelector("svg[data-range-reference]")!;
+    expect(svg).toHaveAttribute("direction", "ltr");
+    expect(svg).toHaveAttribute("data-selected-option", "Good = 1");
+    expect([...svg.querySelectorAll('rect[fill="#50363c"]')].map((node) => node.getAttribute("height"))).toEqual(["28", "28", "28"]);
+    expect([...svg.querySelectorAll('rect[fill="#3e4050"]')].map((node) => node.getAttribute("height"))).toEqual(["56", "56", "56"]);
+    expect([...svg.querySelectorAll('rect[fill="#3e3156"]')].map((node) => node.getAttribute("height"))).toEqual(["28", "28", "28"]);
+    expect(svg).toHaveTextContent(translateText(code, "equilibrium"));
+    expect(dialog.querySelector("figcaption")).toHaveTextContent(translateText(code, RANGE_GUIDANCE));
+    expect(dialog.querySelector("img")).toBeNull();
+    reference.unmount();
+  }
+});
+
+test.each([2, 1, 0])("the range reference highlights the %s-point panel", async (score) => {
+  const user = userEvent.setup();
+  render(<LanguageProvider><ComputedEnhancerReference enhancer="curve" direction="long" score={score} /></LanguageProvider>);
+  await user.click(screen.getByRole("button"));
+  const svg = screen.getByRole("dialog").querySelector("svg[data-range-reference]")!;
+  expect(svg).toHaveAttribute("data-selected-option", score === 2 ? "Best = 2" : score === 1 ? "Good = 1" : "Poor = 0");
+  expect(svg.querySelectorAll('rect[stroke="#fb744c"]')).toHaveLength(1);
 });
 
 test("English vector text keeps its original attributes without translated fitting or direction overrides", () => {

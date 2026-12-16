@@ -18,6 +18,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { CurveZone, Trend, ZoneType } from "@/lib/trade-builder";
 import { useLanguage } from "@/components/language-provider";
+import { RANGE_GUIDANCE } from "@/lib/copy";
 
 const cellClasses =
     "border border-slate-300 bg-white px-2 py-2 text-center text-sm text-slate-900 first:font-semibold first:text-left dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100";
@@ -105,6 +106,7 @@ export function DecisionMatrix({ zoneType, curve, trend, highlights, embedded = 
         <>
             <style>{pulseStyles}</style>
             <CardContent className="overflow-x-auto">
+                <p className="mb-3 text-xs text-muted-foreground">{tx(RANGE_GUIDANCE)}</p>
                 <div className="w-full overflow-hidden rounded-2xl border border-slate-300 dark:border-slate-700">
                     <table className="w-full border-collapse table-fixed rounded-2xl">
                         <thead>
@@ -145,7 +147,8 @@ export function DecisionMatrix({ zoneType, curve, trend, highlights, embedded = 
                             <tr>
                                 <td className={accentCellClasses}>
                                     <div className="text-xs text-slate-500 dark:text-slate-400">{tx("HTF")}</div>
-                                    <div className="font-semibold text-rose-600 dark:text-rose-400">{tx("Curve High")}</div>
+                                    <div className="font-semibold text-rose-600 dark:text-rose-400">{tx("retail")}</div>
+                                    <div dir="ltr" className="text-xs">{tx("≥ 75%")}</div>
                                 </td>
                                 <td className={cell(cellClasses, isActive(0, 0))}><span className="font-semibold text-rose-700">{tx("Short")}</span></td>
                                 <td className={cell(cellClasses, isActive(0, 1))}><span className="font-semibold text-rose-700">{tx("Short")}</span></td>
@@ -163,7 +166,8 @@ export function DecisionMatrix({ zoneType, curve, trend, highlights, embedded = 
                             <tr>
                                 <td className={accentCellClasses}>
                                     <div className="text-xs text-slate-500 dark:text-slate-400">{tx("HTF")}</div>
-                                    <div className="font-semibold text-slate-900 dark:text-slate-100">{tx("Curve Middle")}</div>
+                                    <div className="font-semibold text-slate-900 dark:text-slate-100">{tx("equilibrium")}</div>
+                                    <div dir="ltr" className="text-xs">{tx("> 25%, < 75%")}</div>
                                 </td>
                                 <td className={cell(cellClasses, isActive(1, 0))}><span className="font-semibold text-rose-700">{tx("Short")}</span></td>
                                 <td className={cell(cellClasses, isActive(1, 1))}><span className="font-semibold text-rose-700">{tx("Short")}</span></td>
@@ -175,7 +179,8 @@ export function DecisionMatrix({ zoneType, curve, trend, highlights, embedded = 
                             <tr>
                                 <td className={accentCellClasses}>
                                     <div className="text-xs text-slate-500 dark:text-slate-400">{tx("HTF")}</div>
-                                    <div className="font-semibold text-emerald-700 dark:text-emerald-400">{tx("Curve Low")}</div>
+                                    <div className="font-semibold text-emerald-700 dark:text-emerald-400">{tx("wholesale")}</div>
+                                    <div dir="ltr" className="text-xs">{tx("≤ 25%")}</div>
                                 </td>
                                 <td className={cell(cellClasses, isActive(2, 0))}>
                                     <div className="flex flex-col items-center"><span className="font-semibold text-rose-700">{tx("Short")}<span className="text-xl">*</span></span></div>

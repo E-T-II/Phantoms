@@ -42,7 +42,7 @@ composable functions. `buildTrade` is the orchestrator that runs them in order:
 
 | README step | Engine piece |
 |---|---|
-| 1. Set the curve | `locateOnCurve()` splits `[curveLow, curveHigh]` into wholesale / equilibrium / retail thirds |
+| 1. Set the range | `rangeBoundaries()` calculates the unrounded 25% and 75% prices; `locateOnCurve()` classifies wholesale at or below 25%, retail at or above 75%, and equilibrium strictly between them |
 | 2. Trend | `trendScore()` |
 | 3. Decision Matrix → objective | `deriveZoneLines()` + `decisionMatrix()` |
 | 4. Score the odds enhancers | `curveScore`, `trendScore`, `profitZoneRatio`/`profitZoneScore`, plus the user-judged strength/time/freshness; summed by `totalScore()` → `entryType()` |

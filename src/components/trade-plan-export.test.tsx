@@ -26,6 +26,7 @@ import {
   buildTrade,
   type TradeInputs,
 } from "@/lib/trade-builder";
+import { RANGE_GUIDANCE } from "@/lib/copy";
 
 const form: FormState = {
   ticker: "NVDA",
@@ -45,7 +46,7 @@ const form: FormState = {
   supplyLow: "124",
   strength: "1",
   time: "0.5",
-  freshness: "1",
+  freshness: "2",
   opposingStrength: "",
   opposingTime: "",
   opposingFreshness: "",
@@ -70,7 +71,7 @@ const inputs: TradeInputs = {
   targetDistal: 126,
   strength: 1,
   time: 0.5,
-  freshness: 1,
+  freshness: 2,
   openTradeRisk: 0,
 };
 
@@ -79,6 +80,15 @@ afterEach(() => {
 });
 
 describe("given TradePlanExport", () => {
+  test("exports the quarter-range methodology and equilibrium entry score", () => {
+    const result = buildTrade({ ...inputs, strength: 4, time: 2, freshness: 4 });
+    render(<TradePlanExport form={form} inputs={inputs} result={result} />);
+    expect(screen.getByText(RANGE_GUIDANCE)).toBeInTheDocument();
+    expect(screen.getByText("Entry range position")).toBeInTheDocument();
+    expect(screen.getByText("Equilibrium")).toBeInTheDocument();
+    expect(screen.getByText("1 / 2 (equilibrium)")).toBeInTheDocument();
+  });
+
   test("given a qualifying setup: should print the assumptions, order, score, and risk checks", async () => {
     const user = userEvent.setup();
     const print = vi.spyOn(window, "print").mockImplementation(() => {});

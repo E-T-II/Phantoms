@@ -22,6 +22,8 @@ import { RotateCcw } from "lucide-react";
 import { usePrefersReducedMotion } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { rangeBoundaries, roundToCent } from "@/lib/trade-builder";
+import { RANGE_GUIDANCE } from "@/lib/copy";
 
 // The four things the user reads off their own chart, revealed in order.
 // Direction decides which zone is the entry and which is the target.
@@ -44,22 +46,18 @@ export function ChartTutorial({
 
   const high = Number(curveHigh);
   const low = Number(curveLow);
-  const hasCurve = Number.isFinite(high) && Number.isFinite(low) && high > low;
-  const curveFactor = hasCurve
-    ? Math.floor(((high - low) / 3) * 100) / 100
-    : null;
+  const hasCurve = curveHigh?.trim() !== "" && curveLow?.trim() !== "" &&
+    Number.isFinite(high) && Number.isFinite(low) && high > low;
+  const boundaries = rangeBoundaries(hasCurve ? low : 100, hasCurve ? high : 130);
   const highLabel = hasCurve ? high.toFixed(2) : "130.00";
   const lowLabel = hasCurve ? low.toFixed(2) : "100.00";
-  const upperBoundary = hasCurve && curveFactor !== null ? high - curveFactor : 120;
-  const lowerBoundary = hasCurve && curveFactor !== null ? low + curveFactor : 110;
-  const priceY = (price: number) => 248 - ((price - low) / (high - low)) * 224;
-  const upperBoundaryY = hasCurve ? priceY(upperBoundary) : 98.7;
-  const lowerBoundaryY = hasCurve ? priceY(lowerBoundary) : 173.3;
-  const truncatePrice = (price: number) => (Math.floor(price * 100) / 100).toFixed(2);
+  const upperBoundaryY = 24 + 224 * 0.25;
+  const lowerBoundaryY = 24 + 224 * 0.75;
+  const boundaryLabel = (price: number) => String(Number(price.toFixed(8)));
   const curveFactorLabel =
-    curveFactor === null
-      ? "Enter both prices"
-      : `$${curveFactor.toFixed(2)}`;
+    hasCurve
+      ? `$${roundToCent(boundaries.quarter).toFixed(2)}`
+      : "Enter both prices";
 
   return (
     <div className="space-y-3">
@@ -71,18 +69,19 @@ export function ChartTutorial({
           viewBox="0 0 430 270"
           className="block h-auto w-full text-foreground"
           role="img"
-          aria-label={tx("A price chart split into wholesale, equilibrium and retail thirds, pointing out the range high and low and the demand and supply zones. The supply zone's top edge is Supply distal and its bottom is Supply proximal; the demand zone's top edge is Demand proximal and its bottom is Demand distal.")}
+          direction="ltr"
+          aria-label={`${tx("Range")}. ${tx(RANGE_GUIDANCE)} ${tx("Supply")} ${tx("distal")}: ${tx("Top edge of the supply zone")}. ${tx("Supply")} ${tx("proximal")}: ${tx("Bottom edge of the supply zone")}. ${tx("Demand")} ${tx("proximal")}: ${tx("Top edge of the demand zone")}. ${tx("Demand")} ${tx("distal")}: ${tx("Bottom edge of the demand zone")}.`}
         >
           <text x="60" y="28" textAnchor="end" fontSize="11" className="fill-muted-foreground">{tx(highLabel)}</text>
           <text x="60" y="252" textAnchor="end" fontSize="11" className="fill-muted-foreground">{tx(lowLabel)}</text>
           <rect x="70" y="24" width="180" height="224" fill="none" className="stroke-border" />
           <line x1="70" y1={upperBoundaryY} x2="250" y2={upperBoundaryY} className="stroke-border" strokeDasharray="3 3" />
           <line x1="70" y1={lowerBoundaryY} x2="250" y2={lowerBoundaryY} className="stroke-border" strokeDasharray="3 3" />
-          <text x="60" y={upperBoundaryY + 4} textAnchor="end" fontSize="10" className="fill-muted-foreground">{tx(truncatePrice(upperBoundary))}</text>
-          <text x="60" y={lowerBoundaryY + 4} textAnchor="end" fontSize="10" className="fill-muted-foreground">{tx(truncatePrice(lowerBoundary))}</text>
-          <text x="78" y="68" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("retail")}</text>
+          <text x="60" y={upperBoundaryY + 4} textAnchor="end" fontSize="10" className="fill-muted-foreground">{tx(boundaryLabel(boundaries.retailLow))}</text>
+          <text x="60" y={lowerBoundaryY + 4} textAnchor="end" fontSize="10" className="fill-muted-foreground">{tx(boundaryLabel(boundaries.wholesaleHigh))}</text>
+          <text x="78" y="64" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("retail")}</text>
           <text x="78" y="139" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("equilibrium")}</text>
-          <text x="78" y="210" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("wholesale")}</text>
+          <text x="78" y="224" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("wholesale")}</text>
 
           <g style={cue(2.1)}>
             <line x1="70" y1="24" x2="250" y2="24" className="stroke-red-700" strokeWidth="3" />
@@ -121,12 +120,14 @@ export function ChartTutorial({
           <div className="font-mono tabular-nums">${tx(lowLabel)}</div>
         </div>
         <div>
-          <span className="text-muted-foreground">{tx("Range factor")}</span>
+          <span className="text-muted-foreground">{tx("Range factor")} {tx("(25%)")}</span>
           <div className="font-mono tabular-nums">
             {tx(curveFactorLabel)}
           </div>
         </div>
       </div>
+
+      <p className="text-xs text-muted-foreground">{tx(RANGE_GUIDANCE)}</p>
 
       {!reduced ? (
         <div className="flex justify-end">

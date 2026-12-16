@@ -6,11 +6,23 @@ import { LANGUAGES } from "@/lib/languages";
 import source from "@/lib/locales/en.json";
 import catalogs from "@/lib/locales";
 import { hasInterfaceTranslation, translate, translateText } from "@/lib/translations";
+import { RANGE_GUIDANCE } from "@/lib/copy";
 
 const placeholders = (message: string) => [...message.matchAll(/\{\d+\}/g)].map(([value]) => value).sort();
 const numbers = (message: string) => message.replace(/\{\d+\}/g, "").match(/\d+(?:\.\d+)?/g) ?? [];
 const allCatalogs: Record<string, Record<string, string>> = { en: source, ...catalogs };
 
+test.each(LANGUAGES)("$name translates the inclusive quarter-range methodology", ({ code }) => {
+  for (const message of [
+    RANGE_GUIDANCE,
+    "Best = 2 in wholesale for demand or retail for supply, Good = 1 at equilibrium, Poor = 0 at the opposite end of the range.",
+  ]) {
+    expect(Object.hasOwn(allCatalogs[code], message)).toBe(true);
+    const translated = translateText(code, message);
+    expect(numbers(translated)).toEqual(numbers(message));
+    if (code !== "en") expect(translated).not.toBe(message);
+  }
+});
 test.each(LANGUAGES)("$name has every message, with intact interpolation and numerical trading rules", ({ code }) => {
   expect(hasInterfaceTranslation(code)).toBe(true);
   const catalog = allCatalogs[code];

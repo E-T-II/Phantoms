@@ -32,7 +32,7 @@ and **the trend**.
 
 ## Must cover
 
-- [ ] How to read the table: find your zone, your curve third, your trend.
+- [ ] How to read the table: find your zone, your range band, your trend.
 - [ ] A demand zone always *aims* long; a supply zone always *aims* short. The
       matrix's only job is to veto that aim.
 - [ ] The four kinds of cell: unconditional trade, conditional on 3:1,
