@@ -48,7 +48,7 @@ export function TradeLogExport({ entries }: { entries: PrintEntry[] }) {
       {printError ? <p role="alert" className="max-w-64 text-xs text-destructive">{tx(printError)}</p> : null}
       <article className="trade-log-print" aria-label={tx("Printable trade log")}>
         <header>
-          <h1>{tx("Trade Builder — Trade journal")}</h1>
+          <h1>{tx("Trade Phantoms — Trade journal")}</h1>
           <p>{tx("Generated {0} | USD", [tx(new Date().toLocaleDateString("en-US"))])}</p>
           <p>
             {tx(entries.length)} {tx("logged trades |")} {entries.filter((entry) => entry.isOpen).length} {tx("open |")}{" "}{tx(completed.length)} {tx("completed with P&L | Net P&L")} {total}

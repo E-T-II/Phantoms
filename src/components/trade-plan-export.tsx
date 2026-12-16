@@ -143,7 +143,7 @@ export function TradePlanExport({
 
       <article className="trade-plan-print" aria-label={tx("Printable trade plan")}>
         <header className="trade-plan-header">
-          <p>{tx("Trade Builder")}</p>
+          <p>{tx("Trade Phantoms")}</p>
           <h1>{tx("{0} plan", [form.ticker || tx("Trade")])}</h1>
           <p>{tx("Prepared {0} · Review only — verify market conditions and all order details before placing a trade.", [tx(new Date().toLocaleString())])}</p>
           <CurrencyNote />

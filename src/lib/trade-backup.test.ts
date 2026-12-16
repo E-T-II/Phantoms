@@ -92,7 +92,7 @@ describe("backup validation", () => {
 
   test.each([
     ["not JSON", /valid JSON/],
-    ['{"format":"other"}', /not a Trade Builder backup/],
+    ['{"format":"other"}', /not a Trade Phantoms backup/],
     [JSON.stringify({ ...payload(), version: 2 }), /version is not supported/],
     [JSON.stringify({ ...payload(), exportedAt: "not a date" }), /invalid form, date/],
     [JSON.stringify({ ...payload(), form: { ticker: "NVDA" } }), /invalid form, date/],

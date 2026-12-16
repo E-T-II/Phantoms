@@ -867,7 +867,7 @@ test("logging rules offer the requested options and retain both selections after
   const instructions = screen.getByText("Select the appropriate values for each field to complete your rules for establishing your plan for logging your trades.");
   expect(instructions.tagName).toBe("EM");
   expect(instructions).toHaveClass("text-xs");
-  expect(options("Trade log destination")).toEqual(["My trade logs using the Trade Builder", "My personal trade log"]);
+  expect(options("Trade log destination")).toEqual(["My trade logs using Trade Phantoms", "My personal trade log"]);
   expect(options("Trade logging schedule")).toEqual(["Immediately", "Twice a day", "At the end of the day", "At the end of the week"]);
   expect(screen.getByLabelText("Trade log destination")).toHaveValue("");
   expect(screen.getByLabelText("Trade logging schedule")).toHaveValue("");

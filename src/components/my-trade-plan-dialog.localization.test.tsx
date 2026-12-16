@@ -218,12 +218,12 @@ test("logging selections keep canonical values when changing languages", async (
   await user.click(screen.getByRole("button", { name: "Create my trade plan" }));
   fireEvent.click(screen.getByRole("combobox", { name: "Jump to page" }));
   fireEvent.click(await screen.findByRole("option", { name: /^20 —/ }));
-  await user.selectOptions(screen.getByLabelText("Trade log destination"), "My trade logs using the Trade Builder");
+  await user.selectOptions(screen.getByLabelText("Trade log destination"), "My trade logs using Trade Phantoms");
   await user.selectOptions(screen.getByLabelText("Trade logging schedule"), "Immediately");
   const saved = window.localStorage.getItem(MY_TRADE_PLAN_STORAGE_KEY);
   for (const language of ["es", "ar", "he", "en"] as const) {
     changeLanguage(language);
-    expect(screen.getByLabelText(translateText(language, "Trade log destination"))).toHaveValue("My trade logs using the Trade Builder");
+    expect(screen.getByLabelText(translateText(language, "Trade log destination"))).toHaveValue("My trade logs using Trade Phantoms");
     expect(screen.getByLabelText(translateText(language, "Trade logging schedule"))).toHaveValue("Immediately");
     expect(window.localStorage.getItem(MY_TRADE_PLAN_STORAGE_KEY)).toBe(saved);
   }

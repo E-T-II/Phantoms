@@ -73,9 +73,14 @@ export function SplashIntro() {
         />
         <div className="flex flex-col">
           <span
-            className="text-3xl font-semibold tracking-tight"
-            style={{ animation: "intro-rise 800ms ease-out 200ms both" }}
-          >{tx("Trade Builder")}</span>
+            className="text-3xl uppercase"
+            style={{
+              fontFamily: 'Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", sans-serif',
+              fontWeight: 900,
+              letterSpacing: "-0.035em",
+              animation: "intro-rise 800ms ease-out 200ms both",
+            }}
+          >{tx("Trade Phantoms")}</span>
           <span
             className="mt-1 text-sm text-muted-foreground"
             style={{ animation: "intro-rise 800ms ease-out 420ms both" }}

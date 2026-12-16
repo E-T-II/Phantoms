@@ -126,10 +126,10 @@ export function parseTradeBackup(text: string): TradeBackup {
   try {
     value = JSON.parse(text);
   } catch {
-    throw new Error("This file is not valid JSON. Choose a Trade Builder backup (.json).");
+    throw new Error("This file is not valid JSON. Choose a Trade Phantoms backup (.json).");
   }
   if (!isRecord(value) || value.format !== "tradebuilder-backup") {
-    throw new Error("This is not a Trade Builder backup.");
+    throw new Error("This is not a Trade Phantoms backup.");
   }
   if (value.version !== 1) {
     throw new Error("This backup version is not supported. No data was changed.");

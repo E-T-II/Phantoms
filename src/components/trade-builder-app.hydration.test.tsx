@@ -66,7 +66,7 @@ test("My Trade Plan appears above the ticker field instead of in the header", ()
 test.each(LANGUAGES)("$name translates the shared app header", ({ code }) => {
   window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
   const { container } = render(<TradeBuilderApp />);
-  expect(container.querySelector("header")).toHaveTextContent(translateText(code, "Trade Builder"));
+  expect(container.querySelector("header")).toHaveTextContent(translateText(code, "Trade Phantoms"));
   if (code !== "en") expect(container.querySelector("header")).not.toHaveTextContent("Trade Builder");
 });
 
@@ -77,7 +77,7 @@ test("language preference is available in the app header without changing the se
   await user.click(screen.getByRole("button", { name: "Language preference" }));
   await user.selectOptions(screen.getByRole("combobox"), "ar");
   await user.click(screen.getByRole("button", { name: translate("ar", "closeLanguage") }));
-  expect(screen.getByText(translateText("ar", "Trade Builder")).closest("header")).not.toBeNull();
+  expect(screen.getByText(translateText("ar", "Trade Phantoms")).closest("header")).not.toBeNull();
   expect(screen.getByLabelText(translateText("ar", "Ticker symbol"))).toHaveValue("NVDA");
   expect(window.localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe("ar");
   await user.click(screen.getByRole("button", { name: translateText("ar", "Reset") }));

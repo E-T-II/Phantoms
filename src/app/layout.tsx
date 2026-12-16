@@ -23,7 +23,7 @@ import { TranslationReviewNotice } from "@/components/translation-review-notice"
 import { CurrencyProvider } from "@/components/currency-provider";
 
 export const metadata: Metadata = {
-  title: "Trade Builder",
+  title: "Trade Phantoms",
   description:
     "Score a trade with the odds enhancer scorecard and get your entry, stop, target and position size based on the Engineered Risk Trading Strategy.",
   icons: {
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     apple: "/TradePhantomsLogo.png",
   },
   openGraph: {
-    title: "Trade Builder",
+    title: "Trade Phantoms",
     description:
       "Score a trade with the odds enhancer scorecard and get your entry, stop, target and position size based on the Engineered Risk Trading Strategy.",
     images: [
@@ -42,13 +42,13 @@ export const metadata: Metadata = {
         url: "/TradePhantomsLogo.png",
         width: 768,
         height: 768,
-        alt: "Trade Builder preview",
+        alt: "Trade Phantoms preview",
       },
     ],
   },
   twitter: {
     card: "summary",
-    title: "Trade Builder",
+    title: "Trade Phantoms",
     description:
       "Score a trade with the odds enhancer scorecard and get your entry, stop, target and position size based on the Engineered Risk Trading Strategy.",
     images: ["/TradePhantomsLogo.png"],

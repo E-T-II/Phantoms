@@ -81,7 +81,7 @@ export const SCHEDULE_MARKETS = ["Stocks", "ETFs", "Futures", "Forex", "Options"
 export const SCHEDULE_PURPOSES = ["Income", "Wealth"] as const;
 export const SCHEDULE_TIMES = Array.from({ length: 48 }, (_, index) =>
   `${String(Math.floor(index / 2)).padStart(2, "0")}:${index % 2 ? "30" : "00"}`);
-export const TRADE_LOG_DESTINATIONS = ["My trade logs using the Trade Builder", "My personal trade log"] as const;
+export const TRADE_LOG_DESTINATIONS = ["My trade logs using Trade Phantoms", "My personal trade log"] as const;
 export const TRADE_LOG_SCHEDULES = ["Immediately", "Twice a day", "At the end of the day", "At the end of the week"] as const;
 export const REPORT_SOURCES = [
   "Econoday.com", "ForexFactory.com", "EarningsWhispers.com", "SeekingAlpha.com",
