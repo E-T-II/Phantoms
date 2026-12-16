@@ -131,7 +131,7 @@ test.each([false, true])("shows the matching read-only Total score photo as zone
   const dialog = await screen.findByRole("dialog", { name: "Total score reference" });
   expect(within(dialog).getByRole("img", { name: /Total score reference for a Demand Buy Setup/ }))
     .toHaveAttribute("src", "/odds-enhancers/total-score.png");
-  expect(dialog).toHaveAccessibleDescription(/8.5 or more.*7 to 8.*below 7.*Informational only/);
+  expect(dialog).toHaveAccessibleDescription(/17 or more.*14 to 16.*below 14.*Informational only/);
   expect(within(dialog).getAllByRole("button")).toHaveLength(1);
   expect(dialog.querySelector("figcaption")).toBeNull();
   await user.keyboard("{Escape}");
@@ -146,7 +146,7 @@ test.each([false, true])("shows the matching read-only Total score photo as zone
   const supplyDialog = await screen.findByRole("dialog", { name: "Total score reference" });
   expect(within(supplyDialog).getByRole("img", { name: /Total score reference for a Supply Sell Setup/ }))
     .toHaveAttribute("src", "/odds-enhancers/total-score-supply.png");
-  expect(supplyDialog).toHaveAccessibleDescription(/8.5 or more.*7 to 8.*below 7.*Informational only/);
+  expect(supplyDialog).toHaveAccessibleDescription(/17 or more.*14 to 16.*below 14.*Informational only/);
   expect(within(supplyDialog).getAllByRole("button")).toHaveLength(1);
   expect(supplyDialog.querySelector("figcaption")).toBeNull();
   await user.click(within(supplyDialog).getByRole("button", { name: "Close Total score reference" }));
@@ -163,12 +163,12 @@ test.each([
   { direction: "short" as const, opposing: true },
 ])("highlights the option matching each computed score ($direction, opposing: $opposing)", async ({ direction, opposing }) => {
   const user = userEvent.setup();
-  render(<ZoneScorecard form={form} direction={direction} opposing={opposing} ratings={{ strength: "2", time: "1", freshness: "2" }} onChange={() => {}} />);
+  render(<ZoneScorecard form={form} direction={direction} opposing={opposing} ratings={{ strength: "4", time: "2", freshness: "2" }} onChange={() => {}} />);
 
-  for (const [label, best] of [["Trend", 2], ["Curve", 1], ["Profit zone", 2], ["Total score", null]] as const) {
+  for (const [label, best] of [["Trend", 4], ["Range", 4], ["Profit zone", 4], ["Total score", null]] as const) {
     const score = Number(screen.getByLabelText(label === "Total score" ? "Total odds-enhancer score" : `${label} score`).textContent);
     const expected = best === null
-      ? score >= 8.5 ? "Proximal" : score >= 7 ? "Confirmation" : "No trade"
+      ? score >= 17 ? "Proximal" : score >= 14 ? "Confirmation" : "No trade"
       : `${score >= best ? "Best" : score > 0 ? "Good" : "Poor"} = ${score}`;
     await user.click(screen.getByRole("button", { name: `About ${label}` }));
     const dialog = await screen.findByRole("dialog", { name: `${label} reference` });

@@ -35,7 +35,7 @@ export function StrengthReference({
             <svg
                 viewBox="0 0 634 250"
                 role="img"
-                aria-label={tx("Strength reference for a {0}: Best equals 2 for move out and breakout, Good equals 1 for move out only or breakout only, and Poor equals 0 for neither.", [tx(long ? "Demand Buy Setup (Long)" : "Supply Sell Setup (Short)")])}
+                aria-label={tx("Strength reference for a {0}: Best equals 4 for move out and breakout, Good equals 2 for move out only or breakout only, and Poor equals 0 for neither.", [tx(long ? "Demand Buy Setup (Long)" : "Supply Sell Setup (Short)")])}
                 className="mx-auto block h-auto w-full text-slate-100 [shape-rendering:geometricPrecision]"
             >
                 <rect width="634" height="250" fill="#252b40" />
@@ -45,8 +45,8 @@ export function StrengthReference({
                 <IllustrationText maxWidth={70} x="20" y="123" fill={long ? "#4ade80" : "#fb7185"} fontSize="16">{tx(long ? "Buy Setup" : "Sell Setup")}</IllustrationText>
                 <IllustrationText maxWidth={70} x="20" y="138" fill={long ? "#4ade80" : "#fb7185"} fontSize="16">{tx(long ? "(Long)" : "(Short)")}</IllustrationText>
 
-                <Panel x={95} title="Best" score="2" best direction={direction} selected={selected === 2} onSelect={onSelect} caption="Move out AND Breakout" />
-                <Panel x={253} title="Good" score="1" direction={direction} selected={selected === 1} onSelect={onSelect} caption="Move out ONLY OR Breakout ONLY" />
+                <Panel x={95} title="Best" score="4" best direction={direction} selected={selected === 4} onSelect={onSelect} caption="Move out AND Breakout" />
+                <Panel x={253} title="Good" score="2" direction={direction} selected={selected === 2} onSelect={onSelect} caption="Move out ONLY OR Breakout ONLY" />
                 <Panel x={512} title="Poor" score="0" direction={direction} selected={selected === 0} onSelect={onSelect} caption="Neither" />
 
                 <IllustrationText maxWidth={600} x="317" y="226" textAnchor="middle" fill="#f8fafc" fontSize="16" fontWeight="600">{tx("The stronger the Move out from the zone, with Breakout,")}</IllustrationText>

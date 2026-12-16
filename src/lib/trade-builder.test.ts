@@ -159,24 +159,24 @@ describe("given totalScore", () => {
   test("given the six odds enhancers: should add them up", () => {
     expect(
       totalScore({
-        curve: 1,
+        curve: 4,
+        trend: 4,
+        profitZone: 4,
+        strength: 4,
+        time: 2,
+        freshness: 2,
+      }),
+    ).toBe(20);
+    expect(
+      totalScore({
+        curve: 2,
         trend: 2,
         profitZone: 2,
         strength: 2,
         time: 1,
-        freshness: 2,
-      }),
-    ).toBe(10);
-    expect(
-      totalScore({
-        curve: 1,
-        trend: 2,
-        profitZone: 2,
-        strength: 1,
-        time: 0.5,
         freshness: 1,
       }),
-    ).toBe(7.5);
+    ).toBe(10);
   });
 });
 
@@ -258,21 +258,18 @@ describe("given decisionMatrix", () => {
 });
 
 describe("given entryType", () => {
-  test("given a score of 8.5 or more: should call a proximal entry", () => {
-    expect(entryType(8.5)).toBe("proximal");
-    expect(entryType(10)).toBe("proximal");
+  test("given a score of 17 or more: should call a proximal entry", () => {
+    expect(entryType(17)).toBe("proximal");
+    expect(entryType(20)).toBe("proximal");
   });
 
-  test("given a score from 7 up to 8.5: should call a confirmation entry", () => {
-    expect(entryType(7)).toBe("confirmation");
-    expect(entryType(8)).toBe("confirmation");
-    // 8.4 can't come off a real scorecard (0.5 steps), but the function
-    // still maps anything in this range to confirmation
-    expect(entryType(8.4)).toBe("confirmation");
+  test("given a score from 14 up to 17: should call a confirmation entry", () => {
+    expect(entryType(14)).toBe("confirmation");
+    expect(entryType(16)).toBe("confirmation");
   });
 
-  test("given a score below 7: should call no trade", () => {
-    expect(entryType(6.9)).toBe("no-trade");
+  test("given a score below 14: should call no trade", () => {
+    expect(entryType(13.9)).toBe("no-trade");
     expect(entryType(0)).toBe("no-trade");
   });
 });

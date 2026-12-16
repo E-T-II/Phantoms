@@ -33,14 +33,14 @@ export type Trend = "uptrend" | "sideways" | "downtrend";
  */
 export function trendScore(trend: Trend, direction: Direction): number {
   if (direction === "long") {
-    if (trend === "uptrend") return 2;
-    if (trend === "sideways") return 1;
+    if (trend === "uptrend") return 4;
+    if (trend === "sideways") return 2;
     return 0; // downtrend, fighting the current
   }
 
   // short: everything flips
-  if (trend === "downtrend") return 2;
-  if (trend === "sideways") return 1;
+  if (trend === "downtrend") return 4;
+  if (trend === "sideways") return 2;
   return 0; // uptrend
 }
 
@@ -67,23 +67,23 @@ export function locateOnCurve(
 }
 
 /**
- * Scorecard factor #1, CURVE (max 1 point).
+ * Scorecard factor #1, RANGE (max 4 points).
  *
  * Buying long while price is down in wholesale (cheap) is high-odds;
  * doing it up in retail (expensive) is not. Short is the mirror image.
- *   Long:  wholesale = 1, equilibrium = 0.5, retail = 0
- *   Short: retail = 1, equilibrium = 0.5, wholesale = 0
+ *   Long:  wholesale = 4, equilibrium = 2, retail = 0
+ *   Short: retail = 4, equilibrium = 2, wholesale = 0
  */
 export function curveScore(zone: CurveZone, direction: Direction): number {
   if (direction === "long") {
-    if (zone === "wholesale") return 1;
-    if (zone === "equilibrium") return 0.5;
+    if (zone === "wholesale") return 4;
+    if (zone === "equilibrium") return 2;
     return 0; // retail, buying expensive
   }
 
   // short: everything flips
-  if (zone === "retail") return 1;
-  if (zone === "equilibrium") return 0.5;
+  if (zone === "retail") return 4;
+  if (zone === "equilibrium") return 2;
   return 0; // wholesale
 }
 
@@ -132,10 +132,10 @@ export function meetsProfitRatio(ratio: number, threshold: number): boolean {
   return ratio >= threshold - 1e-9;
 }
 
-/** Profit zone points (max 2): >= 5:1 -> 2, >= 3:1 -> 1, below -> 0. */
+/** Profit zone points (max 4): >= 5:1 -> 4, >= 3:1 -> 2, below -> 0. */
 export function profitZoneScore(ratio: number): number {
-  if (meetsProfitRatio(ratio, 5)) return 2;
-  if (meetsProfitRatio(ratio, 3)) return 1;
+  if (meetsProfitRatio(ratio, 5)) return 4;
+  if (meetsProfitRatio(ratio, 3)) return 2;
   return 0;
 }
 
@@ -211,10 +211,10 @@ function matrixProfitZoneRequirement(verdict: MatrixVerdict): number | null {
   return null;
 }
 
-/** The user-judged factors and their maximums. Confirmed by Eugene. */
-export const JUDGED_MAX = { strength: 2, time: 1, freshness: 2 } as const;
+/** The user-judged factors and their maximums. */
+export const JUDGED_MAX = { strength: 4, time: 2, freshness: 2 } as const;
 
-/** Sum the six odds enhancers into the total score out of 10. */
+/** Sum the six odds enhancers into the total score out of 20. */
 export function totalScore(factors: {
   curve: number;
   trend: number;
@@ -234,16 +234,12 @@ export function totalScore(factors: {
 }
 
 /**
- * Score -> entry type: 8.5 and up is a proximal entry, 7 up to 8.5 is a
- * confirmation entry, below 7 is no trade. The README's 7-to-8 and 8.5-to-10
- * labels look like they skip 8 to 8.5, but a real scorecard can't land there:
- * every factor moves in 0.5 steps, so the total does too. (The function itself
- * takes any number; that 0.5 spacing comes from the scored inputs.) Confirmed
- * by Eugene.
+ * Score -> entry type on the 20-point scale: 17 and up is a proximal entry,
+ * 14 up to 17 is a confirmation entry, below 14 is no trade.
  */
 export function entryType(score: number): EntryType {
-  if (score >= 8.5) return "proximal";
-  if (score >= 7) return "confirmation";
+  if (score >= 17) return "proximal";
+  if (score >= 14) return "confirmation";
   return "no-trade";
 }
 

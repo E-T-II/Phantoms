@@ -90,16 +90,16 @@ describe("given Scorecard", () => {
     expect(screen.queryByText("No valid trade")).not.toBeInTheDocument();
   });
 
-  test("given a Scenario 2 long XLT setup scoring 8.5+: should show the scorecard's proximal entry", () => {
+  test("given a Scenario 2 long XLT setup scoring 17+: should show the scorecard's proximal entry", () => {
     const result = buildTrade({
       ...longTrade,
       curveLow: 90,
       curveHigh: 110,
-      strength: 2,
-      time: 1,
+      strength: 4,
+      time: 2,
       freshness: 2,
     });
-    expect(result.scorecard.total).toBeGreaterThanOrEqual(8.5);
+    expect(result.scorecard.total).toBeGreaterThanOrEqual(17);
     expect(result.entryType).toBe("proximal");
 
     render(<Scorecard result={result} />);

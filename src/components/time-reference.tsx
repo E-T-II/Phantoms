@@ -36,7 +36,7 @@ export function TimeReference({
             <svg
                 viewBox="0 0 634 250"
                 role="img"
-                aria-label={tx("Time reference for a {0}: Best equals 1 for one to three basing candles, Good equals 0.5 for four to six basing candles, and Poor equals 0 for more than six basing candles.", [tx(short ? "Supply Sell Setup (Short)" : "Demand Buy Setup (Long)")])}
+                aria-label={tx("Time reference for a {0}: Best equals 2 for one to three basing candles, Good equals 1 for four to six basing candles, and Poor equals 0 for more than six basing candles.", [tx(short ? "Supply Sell Setup (Short)" : "Demand Buy Setup (Long)")])}
                 className="mx-auto block h-auto w-full text-slate-100 [shape-rendering:geometricPrecision]"
             >
                 <rect width="634" height="250" fill="#252b40" />
@@ -45,8 +45,8 @@ export function TimeReference({
                 <IllustrationText maxWidth={70} x="20" y="108" fill={short ? "#ff0000" : "#4ade80"} fontSize="16">{tx(short ? "Supply" : "Demand")}</IllustrationText>
                 <IllustrationText maxWidth={70} x="20" y="123" fill={short ? "#ff0000" : "#4ade80"} fontSize="16">{tx(short ? "Sell Setup" : "Buy Setup")}</IllustrationText>
                 <IllustrationText maxWidth={70} x="20" y="138" fill={short ? "#ff0000" : "#4ade80"} fontSize="16">{tx(short ? "(Short)" : "(Long)")}</IllustrationText>
-                <TimePanel direction={direction} x={95} title="Best" score="1" value={1} caption="1–3 Basing Candles" selected={selected === 1} onSelect={onSelect} />
-                <TimePanel direction={direction} x={253} title="Good" score="0.5" value={0.5} caption="4–6 Basing Candles" selected={selected === 0.5} onSelect={onSelect} />
+                <TimePanel direction={direction} x={95} title="Best" score="2" value={2} caption="1–3 Basing Candles" selected={selected === 2} onSelect={onSelect} />
+                <TimePanel direction={direction} x={253} title="Good" score="1" value={1} caption="4–6 Basing Candles" selected={selected === 1} onSelect={onSelect} />
                 <TimePanel direction={direction} x={434} title="Poor" score="0" value={0} caption=">6 Basing Candles" selected={selected === 0} onSelect={onSelect} />
                 <IllustrationText maxWidth={600} x="317" y="226" textAnchor="middle" fill="#f8fafc" fontSize="16" fontWeight="600">{tx("The less time price spends at a zone,")}</IllustrationText>
                 <IllustrationText maxWidth={600} x="317" y="243" textAnchor="middle" fill="#f8fafc" fontSize="16" fontWeight="600">{tx("the more out-of-balance the supply or demand is at the zone")}</IllustrationText>

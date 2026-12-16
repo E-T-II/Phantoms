@@ -35,7 +35,7 @@ export function FreshnessReference({
             <svg
                 viewBox="0 0 580 250"
                 role="img"
-                aria-label={tx("Freshness reference for a {0}: Best equals 2 when the zone is not pierced, Good equals 1 when price pierced 50 percent or less, and Poor equals 0 when price pierced greater than 50 percent.", [tx(short ? "Supply Sell Setup (Short)" : "Demand Buy Setup (Long)")])}
+                aria-label={tx("Purity reference for a {0}: Best equals 2 when the zone is not pierced, Good equals 1 when price pierced 50 percent or less, and Poor equals 0 when price pierced greater than 50 percent.", [tx(short ? "Supply Sell Setup (Short)" : "Demand Buy Setup (Long)")])}
                 className="mx-auto block h-auto w-full text-slate-100 [shape-rendering:geometricPrecision]"
             >
                 <rect width="580" height="250" fill="#252b40" />

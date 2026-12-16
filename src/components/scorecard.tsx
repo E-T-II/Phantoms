@@ -143,26 +143,26 @@ export function Scorecard({ result }: { result: TradeResult }) {
   }, []);
 
   const animatedTotal = useCountUp(s.total, reduced ? 0 : 750);
-  const barWidth = Math.min(100, (animatedTotal / 10) * 100);
+  const barWidth = Math.min(100, (animatedTotal / 20) * 100);
 
 
   const rows = [
 
     <Row key="strength" label={tx("Strength")} points={s.strength} max={JUDGED_MAX.strength} />,
     <Row key="time" label={tx("Time")} points={s.time} max={JUDGED_MAX.time} />,
-    <Row key="freshness" label={tx("Freshness")} points={s.freshness} max={JUDGED_MAX.freshness} />,
+    <Row key="freshness" label={tx("Purity")} points={s.freshness} max={JUDGED_MAX.freshness} />,
 
     <Row
       key="trend"
       label={tx("Trend")}
       points={s.trend}
-      max={2}
-      positive={s.trend === 2}
+      max={4}
+      positive={s.trend === 4}
       negative={s.trend === 0}
       detail={
-        s.trend === 2
+        s.trend === 4
           ? "with the trend"
-          : s.trend === 1
+          : s.trend === 2
             ? "sideways (half credit)"
             : "against the trend"
       }
@@ -170,15 +170,15 @@ export function Scorecard({ result }: { result: TradeResult }) {
 
     <Row
       key="curve"
-      label={tx("Curve")}
+      label={tx("Range")}
       points={s.curve}
-      max={1}
-      positive={s.curve === 1}
+      max={4}
+      positive={s.curve === 4}
       negative={s.curve === 0}
       detail={
-        s.curve === 1
+        s.curve === 4
           ? `${s.curveZone} (good side)`
-          : s.curve === 0.5
+          : s.curve === 2
             ? `${s.curveZone} (mid range)`
             : `${s.curveZone} (wrong side)`
       }
@@ -188,8 +188,8 @@ export function Scorecard({ result }: { result: TradeResult }) {
       key="profit"
       label={tx("Profit zone")}
       points={s.profitZone}
-      max={2}
-      positive={s.profitZone === 2}
+      max={4}
+      positive={s.profitZone === 4}
       negative={s.profitZone === 0}
       detail={profitZoneDetail}
     />,
@@ -234,7 +234,7 @@ export function Scorecard({ result }: { result: TradeResult }) {
             <div className="flex items-center justify-between font-medium">
               <span>{tx("Total score")}</span>
               <span className="font-mono tabular-nums">
-                {tx(formatScore(animatedTotal))} / 10
+                {tx(formatScore(animatedTotal))} / 20
               </span>
             </div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
@@ -250,7 +250,7 @@ export function Scorecard({ result }: { result: TradeResult }) {
                 style={{ width: `${barWidth}%` }}
               />
             </div>
-            <p className="mt-1.5 text-xs text-muted-foreground">{tx("8.5+ proximal · 7 to 8 confirmation · below 7 no trade")}</p>
+            <p className="mt-1.5 text-xs text-muted-foreground">{tx("17+ proximal · 14 to 16 confirmation · below 14 no trade")}</p>
           </div>
         </Reveal>
       </CardContent>

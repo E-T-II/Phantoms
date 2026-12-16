@@ -306,11 +306,11 @@ export function loadStoredForm(): Partial<FormState> | null {
 // limits existed can't render out of sync with the clamped order math.
 export function normalizeForm(stored: Partial<FormState>): FormState {
   const merged = { ...initialState, ...stored };
-  merged.strength = snapStep(merged.strength, 1, JUDGED_MAX.strength);
+  merged.strength = snapStep(merged.strength, 2, JUDGED_MAX.strength);
   merged.freshness = snapStep(merged.freshness, 1, JUDGED_MAX.freshness);
-  merged.time = snapStep(merged.time, 0.5, JUDGED_MAX.time);
-  merged.opposingStrength = snapStep(merged.opposingStrength, 1, JUDGED_MAX.strength);
-  merged.opposingTime = snapStep(merged.opposingTime, 0.5, JUDGED_MAX.time);
+  merged.time = snapStep(merged.time, 1, JUDGED_MAX.time);
+  merged.opposingStrength = snapStep(merged.opposingStrength, 2, JUDGED_MAX.strength);
+  merged.opposingTime = snapStep(merged.opposingTime, 1, JUDGED_MAX.time);
   merged.opposingFreshness = snapStep(merged.opposingFreshness, 1, JUDGED_MAX.freshness);
   merged.riskTolerance = clampNumericString(merged.riskTolerance, 0, 2);
   merged.targetBuffer = clampNumericString(

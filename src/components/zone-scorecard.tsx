@@ -24,7 +24,7 @@ import { useLanguage } from "@/components/language-provider";
 const factors = {
   strength: { label: "Strength", Reference: StrengthReference },
   time: { label: "Time", Reference: TimeReference },
-  freshness: { label: "Freshness", Reference: FreshnessReference },
+  freshness: { label: "Purity", Reference: FreshnessReference },
 } as const;
 
 export interface ZoneRatings {
@@ -237,9 +237,9 @@ export function ZoneScorecard({
         })}
         <div className="col-span-3 mt-1 border-t pt-3 text-xs font-medium text-muted-foreground">{tx("Auto-scored odds enhancers")}</div>
         {([
-          ["trend", "Trend", 2],
-          ["curve", "Curve", 1],
-          ["profitZone", "Profit zone", 2],
+          ["trend", "Trend", 4],
+          ["curve", "Range", 4],
+          ["profitZone", "Profit zone", 4],
         ] as const).map(([key, label, max]) => (
           <Fragment key={key}>
             <span className="flex items-center gap-1 text-sm text-muted-foreground">
@@ -274,7 +274,7 @@ export function ZoneScorecard({
           <output className="text-center font-mono text-sm tabular-nums" aria-label={tx("Total odds-enhancer score")}>
             {tx(total ?? "-")}
           </output>
-          <span className="text-center font-mono text-sm tabular-nums">10</span>
+          <span className="text-center font-mono text-sm tabular-nums">20</span>
         </span>
       </div>
     </section>
