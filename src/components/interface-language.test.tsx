@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, expect, test, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { StrictMode } from "react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { LanguageProvider } from "@/components/language-provider";
 import { LanguageSelector } from "@/components/language-selector";
@@ -9,8 +10,9 @@ import { TradeBackupControls } from "@/components/trade-backup-controls";
 import { TradeLogExport } from "@/components/trade-log-export";
 import { PnlCalendar } from "@/components/pnl-calendar";
 import { DecisionMatrix } from "@/components/decision-matrix";
+import { SplashIntro } from "@/components/splash-intro";
 import { XltChecklistDialog } from "@/components/xlt-checklist-dialog";
-import { Disclaimer, DISCLAIMER } from "@/lib/copy";
+import { Disclaimer, DISCLAIMER, RANGE_GUIDANCE } from "@/lib/copy";
 import type { FormState } from "@/components/trade-builder-app";
 import { LANGUAGES, LANGUAGE_STORAGE_KEY } from "@/lib/languages";
 import { translate, translateText } from "@/lib/translations";
@@ -27,9 +29,43 @@ const initialState: FormState = {
 
 afterEach(() => {
   window.localStorage.clear();
+  window.sessionStorage.removeItem("tradebuilder-intro-shown");
   document.documentElement.lang = "en";
   document.documentElement.dir = "ltr";
+  vi.useRealTimers();
   vi.restoreAllMocks();
+});
+
+test("splash keeps its full duration in Strict Mode and plays only once per session", () => {
+  vi.useFakeTimers();
+  const first = render(<StrictMode><SplashIntro /></StrictMode>);
+  const splash = first.container.querySelector(".intro-splash");
+  expect(splash).toBeInTheDocument();
+  act(() => vi.advanceTimersByTime(2599));
+  expect(splash).toBeInTheDocument();
+  expect(splash).not.toHaveClass("opacity-0");
+  act(() => vi.advanceTimersByTime(1));
+  expect(splash).toHaveClass("opacity-0");
+  act(() => vi.advanceTimersByTime(699));
+  expect(splash).toBeInTheDocument();
+  act(() => vi.advanceTimersByTime(1));
+  expect(splash).not.toBeInTheDocument();
+  first.unmount();
+
+  const second = render(<StrictMode><SplashIntro /></StrictMode>);
+  act(() => vi.advanceTimersByTime(50));
+  expect(second.container.querySelector(".intro-splash")).toBeNull();
+});
+
+test.each(["en", "es", "ar", "he"] as const)("%s splash displays the theme-aware app logo", (code) => {
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+  const { container } = render(<LanguageProvider><SplashIntro /></LanguageProvider>);
+  const logo = container.querySelector(".intro-splash img");
+  expect(logo).toHaveAttribute("src", expect.stringContaining("TradePhantomsLogo.png"));
+  expect(logo).toHaveAttribute("alt", "");
+  expect(logo).toHaveClass("size-10", "invert", "dark:invert-0");
+  expect(logo).toHaveStyle({ animation: "intro-pop 800ms cubic-bezier(.2,.7,.3,1) both" });
+  expect(container).toHaveTextContent(translateText(code, "Trade Phantoms"));
 });
 
 test.each(["en", "es", "ar", "he"] as const)("%s displays updated XLT guidance in the checklist", async (code) => {
@@ -57,21 +93,22 @@ test("German decision matrix translates buy and sell positions while preserving 
   expect(highlighted[0]).toHaveTextContent("Verkaufsposition");
 });
 
-test.each(LANGUAGES)("$name displays the HTF range labels and unchanged thresholds", ({ code }) => {
+test.each(LANGUAGES)("$name displays HTF range labels without percentages in the matrix", ({ code }) => {
   window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
   const { container } = render(<LanguageProvider><DecisionMatrix embedded /></LanguageProvider>);
   const rows = [...container.querySelectorAll("tbody tr")];
-  for (const [index, label, threshold] of [
-    [0, "Range High", "≥ 75%"],
-    [1, "Range Middle", "> 25%, < 75%"],
-    [2, "Range Low", "≤ 25%"],
+  for (const [index, label] of [
+    [0, "Range High"],
+    [1, "Range Middle"],
+    [2, "Range Low"],
   ] as const) {
     const heading = rows[index].querySelector("td")!;
     expect(heading).toHaveTextContent(translateText(code, "HTF"));
     expect(heading).toHaveTextContent(translateText(code, label));
-    expect(heading).toHaveTextContent(translateText(code, threshold));
+    expect(heading).not.toHaveTextContent("%");
     if (code !== "en") expect(translateText(code, label)).not.toBe(label);
   }
+  expect(container).toHaveTextContent(translateText(code, RANGE_GUIDANCE));
 });
 
 test.each(LANGUAGES)("$name shows the external trend quiz only on the Trend step", ({ code }) => {

@@ -38,8 +38,7 @@ test.each(graphics)("%s retains its image proportions and translates every label
   expect(graphic).toHaveAttribute("direction", "ltr");
   expect(graphic).toHaveStyle({ aspectRatio: `${width} / ${height}` });
   for (const [message] of translation.text.mock.calls) {
-    if (message !== "Worksheet graphic" && message !== RANGE_GUIDANCE &&
-      !["≥ 75%", "> 25%, < 75%", "≤ 25%"].includes(message)) {
+    if (message !== "Worksheet graphic" && message !== RANGE_GUIDANCE) {
       expect(TRADE_PLAN_GRAPHIC_MESSAGES).toContain(message);
     }
   }
@@ -52,15 +51,13 @@ test.each(graphics)("%s retains its image proportions and translates every label
   }
 });
 
-test("the worksheet matrix labels the inclusive quarter-range bands", () => {
+test("the worksheet matrix labels range bands without percentages", () => {
   const { container } = render(<TradePlanGraphic id="decisionMatrix" title="Matrix" />);
   const labels = [...container.querySelectorAll("text")].map((node) => node.textContent);
   expect(labels).toContain("RangeHigh");
   expect(labels).toContain("RangeMiddle");
   expect(labels).toContain("RangeLow");
-  expect(container).toHaveTextContent("≥ 75%");
-  expect(container).toHaveTextContent("> 25%, < 75%");
-  expect(container).toHaveTextContent("≤ 25%");
+  expect(container).not.toHaveTextContent("%");
   expect(screen.getByRole("img")).toHaveAccessibleName(`Matrix. ${RANGE_GUIDANCE}`);
 });
 

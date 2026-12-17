@@ -5,6 +5,7 @@ import { LanguageProvider, useLanguageSettings } from "@/components/language-pro
 import { MyTradePlanPrint } from "@/components/my-trade-plan-print";
 import { PAGE_TITLES } from "@/components/my-trade-plan-dialog";
 import { createMyTradePlan, formatPlanSectionTitle, RISK_PART_TWO_RULES, RISK_RULES } from "@/lib/my-trade-plan";
+import { RANGE_GUIDANCE } from "@/lib/copy";
 import { translateText } from "@/lib/translations";
 
 afterEach(() => window.localStorage.clear());
@@ -172,7 +173,11 @@ test("the printable plan translates labels and diagrams, preserves user text, an
   expect(report).toHaveTextContent("My contact");
   expect(within(report).getByRole("heading", { level: 2, name: `YQ: ${translateText("ar", "My Trading Purpose")}` })).toBeInTheDocument();
   expect(report.querySelector("script")).toBeNull();
-  expect(within(report).getByRole("img", { name: translateText("ar", "Decision Matrix") })).toHaveAttribute("direction", "ltr");
+  const matrix = within(report).getByRole("img", {
+    name: `${translateText("ar", "Decision Matrix")}. ${translateText("ar", RANGE_GUIDANCE)}`,
+  });
+  expect(matrix).toHaveAttribute("direction", "ltr");
+  expect(matrix).not.toHaveTextContent("%");
   expect(within(report).getByRole("columnheader", { name: translateText("ar", "Primary Contact") })).toBeInTheDocument();
   expect(report.querySelector('[data-plan-page="23"] bdi')).toHaveAttribute("dir", "ltr");
   const pageStyle = report.querySelector("style")?.textContent;

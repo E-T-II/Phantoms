@@ -18,8 +18,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { Dialog } from "@base-ui/react/dialog";
-import { Blocks, ChevronDown, ChevronUp, NotebookPen, RotateCcw, Trash2, Upload, X } from "lucide-react";
+import { ChevronDown, ChevronUp, NotebookPen, RotateCcw, Trash2, Upload, X } from "lucide-react";
 import {
   buildTrade,
   deriveZoneLines,
@@ -728,7 +729,8 @@ function TradeBuilderContent() {
         <span
           className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight"
         >
-          <Blocks className="size-5 shrink-0 text-primary" aria-hidden />
+          <Image src="/TradePhantomsLogo.png" alt="" width={40} height={40}
+            className="size-10 shrink-0 invert dark:invert-0" />
           {tx("Trade Phantoms")}
         </span>
         <div className="hidden lg:block">

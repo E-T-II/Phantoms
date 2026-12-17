@@ -66,8 +66,13 @@ test("My Trade Plan appears above the ticker field instead of in the header", ()
 test.each(LANGUAGES)("$name translates the shared app header", ({ code }) => {
   window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
   const { container } = render(<TradeBuilderApp />);
-  expect(container.querySelector("header")).toHaveTextContent(translateText(code, "Trade Phantoms"));
-  if (code !== "en") expect(container.querySelector("header")).not.toHaveTextContent("Trade Builder");
+  const header = container.querySelector("header");
+  expect(header).toHaveTextContent(translateText(code, "Trade Phantoms"));
+  const logo = header?.querySelector("img");
+  expect(logo).toHaveAttribute("src", expect.stringContaining("TradePhantomsLogo.png"));
+  expect(logo).toHaveAttribute("alt", "");
+  expect(logo).toHaveClass("size-10", "invert", "dark:invert-0");
+  if (code !== "en") expect(header).not.toHaveTextContent("Trade Builder");
 });
 
 test("language preference is available in the app header without changing the setup or resetting the preference", async () => {
