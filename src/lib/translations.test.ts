@@ -6,11 +6,16 @@ import { LANGUAGES } from "@/lib/languages";
 import source from "@/lib/locales/en.json";
 import catalogs from "@/lib/locales";
 import { hasInterfaceTranslation, translate, translateText } from "@/lib/translations";
-import { RANGE_GUIDANCE } from "@/lib/copy";
+import { DISCLAIMER, RANGE_GUIDANCE } from "@/lib/copy";
 
 const placeholders = (message: string) => [...message.matchAll(/\{\d+\}/g)].map(([value]) => value).sort();
 const numbers = (message: string) => message.replace(/\{\d+\}/g, "").match(/\d+(?:\.\d+)?/g) ?? [];
 const allCatalogs: Record<string, Record<string, string>> = { en: source, ...catalogs };
+
+test.each(LANGUAGES)("$name translates the education-only disclaimer", ({ code }) => {
+  expect(Object.hasOwn(allCatalogs[code], DISCLAIMER)).toBe(true);
+  if (code !== "en") expect(translateText(code, DISCLAIMER)).not.toBe(DISCLAIMER);
+});
 
 test.each(LANGUAGES)("$name translates the inclusive quarter-range methodology", ({ code }) => {
   for (const message of [

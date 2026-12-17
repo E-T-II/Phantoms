@@ -12,8 +12,6 @@ Select **P&L Analysis** beside **Realized performance** to open the monthly cale
 
 Optional **actual opening date**, **actual opening price**, and **actual shares** remain available under **Advanced details** for your trading journal. These fields are retained in backups and the printable trade log. They do not change the Realized performance summary or the P&L calendar.
 
-The **Engineered Risk Trading Strategy** link in the education-only disclaimer opens the included strategy PDF in a new tab without leaving the current setup.
-
 ### My Trade Plan worksheet
 
 Click the footer's **Page N of 23** control to open a compact searchable page picker. Search by a translated title or an exact page number, then select a result to jump without losing edits. Page numbers have their own column, titles wrap, and the current page is highlighted. Use arrow keys and Enter to select, or Escape to close and return focus to the control. **Previous** and **Next** remain available.

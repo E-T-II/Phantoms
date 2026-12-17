@@ -22,27 +22,9 @@ import { useLanguage } from "@/components/language-provider";
 export const RANGE_GUIDANCE =
   "Wholesale: 25% or below. Equilibrium: above 25% and below 75%. Retail: 75% or above.";
 
-// Shared so the wording stays in sync across the footer and the wizard.
-const disclaimerPrefix = "For education only, not financial advice. Based on the ";
-const strategyTitle = "Engineered Risk Trading Strategy";
-export const DISCLAIMER =
-  `${disclaimerPrefix}${strategyTitle}.`;
+export const DISCLAIMER = "For education only, not financial advice.";
 
 export function Disclaimer() {
   const { text: tx } = useLanguage();
-  return (
-    <>
-      {tx(disclaimerPrefix)}
-      <a
-        href="/engineered-risk-trading-strategy.pdf"
-        target="_blank"
-        rel="noreferrer"
-        className="underline underline-offset-2 hover:text-foreground"
-      >
-        {tx(strategyTitle)}
-        <span className="sr-only">{tx("(PDF, opens in a new tab)")}</span>
-      </a>
-      .
-    </>
-  );
+  return <>{tx(DISCLAIMER)}</>;
 }

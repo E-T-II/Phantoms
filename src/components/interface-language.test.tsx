@@ -9,7 +9,7 @@ import { TradeBackupControls } from "@/components/trade-backup-controls";
 import { TradeLogExport } from "@/components/trade-log-export";
 import { PnlCalendar } from "@/components/pnl-calendar";
 import { DecisionMatrix } from "@/components/decision-matrix";
-import { Disclaimer } from "@/lib/copy";
+import { Disclaimer, DISCLAIMER } from "@/lib/copy";
 import type { FormState } from "@/components/trade-builder-app";
 import { LANGUAGES, LANGUAGE_STORAGE_KEY } from "@/lib/languages";
 import { translate, translateText } from "@/lib/translations";
@@ -121,11 +121,18 @@ test("switching languages translates the real form, instructions, footer, and ba
   expect(screen.getByText(translateText("es", "Your balance with your broker, used for all risk limits"))).toBeInTheDocument();
   expect(screen.getByLabelText(translateText("es", "Ticker symbol"))).toHaveValue("SHORT");
   expect(screen.getByLabelText(translateText("es", "Account balance ($)"))).toHaveValue("1,500");
-  expect(screen.getAllByRole("link", { name: new RegExp(translateText("es", "Engineered Risk Trading Strategy")) })).toHaveLength(2);
+  expect(screen.getAllByText(translateText("es", DISCLAIMER))).toHaveLength(2);
   expect(change).not.toHaveBeenCalled();
   await user.click(screen.getByRole("button", { name: translateText("es", "Backup and restore") }));
   expect(screen.getByRole("dialog")).toHaveAccessibleName(translateText("es", "Backup and restore"));
   expect(screen.getByText(translateText("es", "Restore backup"))).toBeInTheDocument();
+});
+
+test.each(LANGUAGES)("$name displays the education disclaimer without the strategy link", ({ code }) => {
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+  const { container } = render(<LanguageProvider><Disclaimer /></LanguageProvider>);
+  expect(container).toHaveTextContent(translateText(code, DISCLAIMER));
+  expect(container.querySelector("a")).not.toBeInTheDocument();
 });
 
 test("a real validation error is translated while the trade's values remain untouched", () => {

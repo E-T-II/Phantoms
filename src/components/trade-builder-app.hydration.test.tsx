@@ -85,16 +85,12 @@ test("language preference is available in the app header without changing the se
   expect(screen.getByLabelText(translateText("ar", "Ticker symbol"))).toHaveValue("");
 });
 
-test("the education-only line links to the strategy PDF without replacing the builder", () => {
+test("the education-only line omits the strategy attribution", () => {
   render(<TradeBuilderApp />);
 
-  const link = screen.getByRole("link", { name: /Engineered Risk Trading Strategy/ });
-  expect(link).toHaveAttribute("href", "/engineered-risk-trading-strategy.pdf");
-  expect(link).toHaveAttribute("target", "_blank");
-  expect(link).toHaveAttribute("rel", "noreferrer");
-  expect(link.parentElement).toHaveTextContent(
-    "For education only, not financial advice. Based on the Engineered Risk Trading Strategy",
-  );
+  expect(screen.getByText("For education only, not financial advice.")).toBeInTheDocument();
+  expect(screen.queryByText(/Based on the Engineered Risk Trading Strategy/)).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: /Engineered Risk Trading Strategy/ })).not.toBeInTheDocument();
 });
 
 test.each(["long", "short"] as const)("switching a %s entry swaps ratings, updates Step 4, persists, and uses the new Entry for trade outputs", async (direction) => {
