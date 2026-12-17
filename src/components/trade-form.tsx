@@ -760,28 +760,36 @@ export function TradeForm({
         ) : null}
 
         {step === 2 ? (
-          <Field id="trend" label={tx("Trend")} group>
-            <SegmentedControl
-              aria-labelledby="trend-label"
-              value={form.trend}
-              options={[
-                {
-                  value: "uptrend",
-                  label: "Uptrend",
-                  icon: TrendingUp,
-                  accent: "green",
-                },
-                { value: "sideways", label: "Sideways", icon: MoveRight },
-                {
-                  value: "downtrend",
-                  label: "Downtrend",
-                  icon: TrendingDown,
-                  accent: "red",
-                },
-              ]}
-              onChange={(trend) => updateForm({ trend })}
-            />
-          </Field>
+          <div className="space-y-4">
+            <Field id="trend" label={tx("Trend")} group>
+              <SegmentedControl
+                aria-labelledby="trend-label"
+                value={form.trend}
+                options={[
+                  {
+                    value: "uptrend",
+                    label: "Uptrend",
+                    icon: TrendingUp,
+                    accent: "green",
+                  },
+                  { value: "sideways", label: "Consolidation", icon: MoveRight },
+                  {
+                    value: "downtrend",
+                    label: "Downtrend",
+                    icon: TrendingDown,
+                    accent: "red",
+                  },
+                ]}
+                onChange={(trend) => updateForm({ trend })}
+              />
+            </Field>
+            <div className="flex justify-center">
+              <a href="https://suzel.com" target="_blank" rel="noopener noreferrer"
+                className="text-sm text-primary underline underline-offset-2 hover:text-foreground">
+                {tx("Trend Quiz")} <span className="sr-only">{tx("(opens in a new tab)")}</span>
+              </a>
+            </div>
+          </div>
         ) : null}
 
         {step === 3 ? (

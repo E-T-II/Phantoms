@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, test, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { LanguageProvider } from "@/components/language-provider";
 import { LanguageSelector } from "@/components/language-selector";
@@ -58,6 +58,45 @@ test.each(LANGUAGES)("$name displays the HTF range labels and unchanged threshol
     expect(heading).toHaveTextContent(translateText(code, threshold));
     if (code !== "en") expect(translateText(code, label)).not.toBe(label);
   }
+});
+
+test.each(LANGUAGES)("$name shows the external trend quiz only on the Trend step", ({ code }) => {
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+  const label = "Trend Quiz";
+  const name = `${translateText(code, label)} ${translateText(code, "(opens in a new tab)")}`;
+  const change = vi.fn();
+  const form = (step: number) => (
+    <LanguageProvider><TradeForm form={initialState} onChange={change} step={step}
+      onBack={vi.fn()} onNext={vi.fn()} showAdvanced={false} onToggleAdvanced={vi.fn()}
+      autoOpenTradeRisk={false} onToggleAutoOpenTradeRisk={vi.fn()} /></LanguageProvider>
+  );
+  const { rerender } = render(form(2));
+  const link = screen.getByRole("link", { name });
+  expect(link).toHaveAttribute("href", "https://suzel.com");
+  expect(link).toHaveAttribute("target", "_blank");
+  expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  if (code !== "en") expect(translateText(code, label)).not.toBe(label);
+  if (code === "ar" || code === "he") expect(document.documentElement.dir).toBe("rtl");
+  expect(change).not.toHaveBeenCalled();
+  rerender(form(1));
+  expect(screen.queryByRole("link", { name })).not.toBeInTheDocument();
+});
+
+test.each(LANGUAGES)("$name displays Consolidation while retaining the sideways value", ({ code }) => {
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+  const change = vi.fn();
+  const form = (trend: FormState["trend"]) => (
+    <LanguageProvider><TradeForm form={{ ...initialState, trend }} onChange={change} step={2}
+      onBack={vi.fn()} onNext={vi.fn()} showAdvanced={false} onToggleAdvanced={vi.fn()}
+      autoOpenTradeRisk={false} onToggleAutoOpenTradeRisk={vi.fn()} /></LanguageProvider>
+  );
+  const { rerender } = render(form("uptrend"));
+  const label = translateText(code, "Consolidation");
+  if (code === "es") expect(label).toBe("Consolidación");
+  fireEvent.click(screen.getByRole("radio", { name: label }));
+  expect(change).toHaveBeenCalledWith(expect.objectContaining({ trend: "sideways" }));
+  rerender(form("sideways"));
+  expect(screen.getByRole("radio", { name: label })).toHaveAttribute("aria-checked", "true");
 });
 
 test("switching languages translates the real form, instructions, footer, and backup dialog without altering inputs", async () => {

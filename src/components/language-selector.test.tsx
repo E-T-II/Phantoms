@@ -79,8 +79,8 @@ test("server rendering does not read the saved browser language", () => {
 
 test.each([
   [CurveVideoDialog, "Watch curve video", "Curve tutorial video", "7YBiZB5RIUc"],
-  [TrendVideoDialog, "Watch trend video", "Trend tutorial video", "FtsWTOQlnoA"],
-  [ZoningVideoDialog, "Watch zoning video", "Zoning tutorial video", "XLq6BR3MRTw"],
+  [TrendVideoDialog, "Watch trend video", "Trend tutorial video", "km9ieMWEUpc"],
+  [ZoningVideoDialog, "Watch zoning video", "Zoning tutorial video", "1exuVofs-tY"],
   [OddsEnhancerVideoDialog, "Watch odds enhancer video", "Scoring odds enhancer video", "xdg0jmcsGSE"],
 ] as const)("tutorial %s uses the saved language while retaining playback controls", async (Video, trigger, title, videoId) => {
   window.localStorage.setItem(LANGUAGE_STORAGE_KEY, "ja");

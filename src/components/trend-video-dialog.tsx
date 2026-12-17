@@ -25,7 +25,7 @@ import { stopEmbeddedYouTubeVideo, tutorialVideoUrl } from "@/lib/youtube";
 import { useLanguage } from "@/components/language-provider";
 import { TutorialLanguageHint } from "@/components/tutorial-language-hint";
 
-const YOUTUBE_TREND_VIDEO_ID = "FtsWTOQlnoA";
+const YOUTUBE_TREND_VIDEO_ID = "km9ieMWEUpc";
 
 export function TrendVideoDialog() {
     const { language, text: tx } = useLanguage();

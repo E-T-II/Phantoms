@@ -25,7 +25,7 @@ import { stopEmbeddedYouTubeVideo, tutorialVideoUrl } from "@/lib/youtube";
 import { useLanguage } from "@/components/language-provider";
 import { TutorialLanguageHint } from "@/components/tutorial-language-hint";
 
-const YOUTUBE_ZONING_VIDEO_ID = "XLq6BR3MRTw";
+const YOUTUBE_ZONING_VIDEO_ID = "1exuVofs-tY";
 
 export function ZoningVideoDialog() {
     const { language, text: tx } = useLanguage();
