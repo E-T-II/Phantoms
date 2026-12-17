@@ -68,11 +68,23 @@ test.each(LANGUAGES)("$name translates the shared app header", ({ code }) => {
   const { container } = render(<TradeBuilderApp />);
   const header = container.querySelector("header");
   expect(header).toHaveTextContent(translateText(code, "Trade Phantoms"));
+  const link = screen.getByRole("link", { name: translateText(code, "Trade Phantoms") });
+  expect(link).toHaveAttribute("href", "https://www.tradephantoms.com/");
+  expect(link.closest("header")).toBe(header);
   const logo = header?.querySelector("img");
   expect(logo).toHaveAttribute("src", expect.stringContaining("TradePhantomsLogo.png"));
   expect(logo).toHaveAttribute("alt", "");
   expect(logo).toHaveClass("size-10", "invert", "dark:invert-0");
+  expect(link).toContainElement(logo ?? null);
   if (code !== "en") expect(header).not.toHaveTextContent("Trade Builder");
+});
+
+test("the brand link remains available when navigating builder steps", async () => {
+  window.localStorage.setItem(KEY, JSON.stringify(savedForm));
+  const user = userEvent.setup();
+  render(<TradeBuilderApp />);
+  await user.click(screen.getByRole("button", { name: /^next$/i }));
+  expect(screen.getByRole("link", { name: "Trade Phantoms" })).toHaveAttribute("href", "https://www.tradephantoms.com/");
 });
 
 test("language preference is available in the app header without changing the setup or resetting the preference", async () => {

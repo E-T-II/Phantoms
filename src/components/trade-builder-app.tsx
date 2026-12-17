@@ -726,13 +726,14 @@ function TradeBuilderContent() {
           two-end flex keeps the icons flush right). Desktop: 3-column grid with
           the stepper centered. */}
       <header className="flex flex-wrap items-center justify-between gap-2 px-3 py-4 sm:px-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-10 lg:px-8">
-        <span
-          className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight"
+        <a
+          href="https://www.tradephantoms.com/"
+          className="flex w-fit items-center gap-2 rounded-md whitespace-nowrap text-sm font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <Image src="/TradePhantomsLogo.png" alt="" width={40} height={40}
             className="size-10 shrink-0 invert dark:invert-0" />
           {tx("Trade Phantoms")}
-        </span>
+        </a>
         <div className="hidden lg:block">
           <TopStepper step={step} reachable={inForm ? reachable : RESULTS_STEP} onJump={goToStep} />
         </div>
