@@ -49,12 +49,11 @@ export type CurveZone = "wholesale" | "equilibrium" | "retail";
 
 /** Exact price boundaries, measured upward from the range low. */
 export function rangeBoundaries(low: number, high: number) {
-  const quarter = (high - low) / 4;
+  const span = high - low;
   // Remove binary float noise without rounding the boundaries to cents.
   return {
-    quarter,
-    wholesaleHigh: Number((low + quarter).toPrecision(15)),
-    retailLow: Number((high - quarter).toPrecision(15)),
+    wholesaleHigh: Number((low + span * 0.25).toPrecision(15)),
+    retailLow: Number((high - span * 0.25).toPrecision(15)),
   };
 }
 

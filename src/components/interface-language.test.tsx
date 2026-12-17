@@ -43,6 +43,23 @@ test("German decision matrix translates buy and sell positions while preserving 
   expect(highlighted[0]).toHaveTextContent("Verkaufsposition");
 });
 
+test.each(LANGUAGES)("$name displays the HTF range labels and unchanged thresholds", ({ code }) => {
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+  const { container } = render(<LanguageProvider><DecisionMatrix embedded /></LanguageProvider>);
+  const rows = [...container.querySelectorAll("tbody tr")];
+  for (const [index, label, threshold] of [
+    [0, "Range High", "≥ 75%"],
+    [1, "Range Middle", "> 25%, < 75%"],
+    [2, "Range Low", "≤ 25%"],
+  ] as const) {
+    const heading = rows[index].querySelector("td")!;
+    expect(heading).toHaveTextContent(translateText(code, "HTF"));
+    expect(heading).toHaveTextContent(translateText(code, label));
+    expect(heading).toHaveTextContent(translateText(code, threshold));
+    if (code !== "en") expect(translateText(code, label)).not.toBe(label);
+  }
+});
+
 test("switching languages translates the real form, instructions, footer, and backup dialog without altering inputs", async () => {
   const user = userEvent.setup();
   const form = { ...initialState, ticker: "SHORT", accountBalance: "1500" };

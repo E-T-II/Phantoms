@@ -737,14 +737,14 @@ export function TradeForm({
               <PriceField
                 id="curveHigh"
                 label={tx("Range high ($)")}
-                hint={tx("HTF supply zone distal line")}
+                hint={tx("HTF supply zone proximal line")}
                 value={form.curveHigh}
                 onChange={(curveHigh) => updateForm({ curveHigh })}
               />
               <PriceField
                 id="curveLow"
                 label={tx("Range low ($)")}
-                hint={tx("HTF demand zone distal line")}
+                hint={tx("HTF demand zone proximal line")}
                 value={form.curveLow}
                 onChange={(curveLow) => updateForm({ curveLow })}
                 error={zoneErrors.curveLow}

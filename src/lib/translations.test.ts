@@ -16,6 +16,11 @@ test.each(LANGUAGES)("$name translates the inclusive quarter-range methodology",
   for (const message of [
     RANGE_GUIDANCE,
     "Best = 2 in wholesale for demand or retail for supply, Good = 1 at equilibrium, Poor = 0 at the opposite end of the range.",
+    "HTF supply zone proximal line",
+    "HTF demand zone proximal line",
+    "Demand proximal must be within the range.",
+    "Supply proximal must be within the range.",
+    "An animated walkthrough of the high-timeframe range and its supply and demand zones.",
   ]) {
     expect(Object.hasOwn(allCatalogs[code], message)).toBe(true);
     const translated = translateText(code, message);

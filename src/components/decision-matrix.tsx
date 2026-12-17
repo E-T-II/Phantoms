@@ -147,7 +147,7 @@ export function DecisionMatrix({ zoneType, curve, trend, highlights, embedded = 
                             <tr>
                                 <td className={accentCellClasses}>
                                     <div className="text-xs text-slate-500 dark:text-slate-400">{tx("HTF")}</div>
-                                    <div className="font-semibold text-rose-600 dark:text-rose-400">{tx("retail")}</div>
+                                    <div className="font-semibold text-rose-600 dark:text-rose-400">{tx("Range High")}</div>
                                     <div dir="ltr" className="text-xs">{tx("≥ 75%")}</div>
                                 </td>
                                 <td className={cell(cellClasses, isActive(0, 0))}><span className="font-semibold text-rose-700">{tx("Short")}</span></td>
@@ -166,7 +166,7 @@ export function DecisionMatrix({ zoneType, curve, trend, highlights, embedded = 
                             <tr>
                                 <td className={accentCellClasses}>
                                     <div className="text-xs text-slate-500 dark:text-slate-400">{tx("HTF")}</div>
-                                    <div className="font-semibold text-slate-900 dark:text-slate-100">{tx("equilibrium")}</div>
+                                    <div className="font-semibold text-slate-900 dark:text-slate-100">{tx("Range Middle")}</div>
                                     <div dir="ltr" className="text-xs">{tx("> 25%, < 75%")}</div>
                                 </td>
                                 <td className={cell(cellClasses, isActive(1, 0))}><span className="font-semibold text-rose-700">{tx("Short")}</span></td>
@@ -179,7 +179,7 @@ export function DecisionMatrix({ zoneType, curve, trend, highlights, embedded = 
                             <tr>
                                 <td className={accentCellClasses}>
                                     <div className="text-xs text-slate-500 dark:text-slate-400">{tx("HTF")}</div>
-                                    <div className="font-semibold text-emerald-700 dark:text-emerald-400">{tx("wholesale")}</div>
+                                    <div className="font-semibold text-emerald-700 dark:text-emerald-400">{tx("Range Low")}</div>
                                     <div dir="ltr" className="text-xs">{tx("≤ 25%")}</div>
                                 </td>
                                 <td className={cell(cellClasses, isActive(2, 0))}>

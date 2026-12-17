@@ -54,6 +54,10 @@ test.each(graphics)("%s retains its image proportions and translates every label
 
 test("the worksheet matrix labels the inclusive quarter-range bands", () => {
   const { container } = render(<TradePlanGraphic id="decisionMatrix" title="Matrix" />);
+  const labels = [...container.querySelectorAll("text")].map((node) => node.textContent);
+  expect(labels).toContain("RangeHigh");
+  expect(labels).toContain("RangeMiddle");
+  expect(labels).toContain("RangeLow");
   expect(container).toHaveTextContent("≥ 75%");
   expect(container).toHaveTextContent("> 25%, < 75%");
   expect(container).toHaveTextContent("≤ 25%");

@@ -1,5 +1,7 @@
 # TradeBuilder - Engineered Risk Strategy
 
+The development server (`npm run dev`) enables macOS malloc stack logging for diagnostics. Restart an already running server to apply it; logging can increase memory use and slow execution.
+
 Trade Builder helps traders engineer the trade before risking capital. It converts market structure, supply and demand, trend, zone quality and account risk into a rules-based trade plan—then calculates the stop, entry, target and position size or rejects the setup when it fails to meet the strategy’s requirements. The key distinction is that it is not a trade-prediction or brokerage-execution tool. It is a decision-support and rule-enforcement system designed to promote consistency, discipline and measurable risk.
 
 The builder starts with **Pre-steps** for account and volatility inputs; these are prerequisites, not a numbered strategy step. Numbering begins with **Curve (Step 1)**, followed by Trend (Step 2), Zones (Step 3), O.E. Scorecard (Step 4), and **S.E.T.S. (Step 5)**.
@@ -134,7 +136,7 @@ pre-steps:
 input  ticker symbol, asset daily ATR and account balance
 
 Six-Step Process Flowchart: trade builder takes basic input the user identifies from the chart using trade methodology in six steps
-  1) Set the Range on the HTF: identify high time frame supply and demand zones using the five-step zoning process, using the supply distal line as the high and the demand distal line as the low. Measure percentages upward from the low: **wholesale is 25% or below**, **retail is 75% or above**, and **equilibrium is strictly above 25% and below 75%**. The exact 25% boundary belongs to wholesale; the exact 75% boundary belongs to retail. For a range of 100 to 130, the boundaries are 107.50 and 122.50. Classification, matrix/XLT selection, both scorecards, and the tutorial use the same unrounded boundaries; the displayed Range factor is one quarter of the range, rounded only for display. Saved input field names and user-entered prices are unchanged.
+  1) Set the Range on the HTF: identify high time frame supply and demand zones using the five-step zoning process, using the supply proximal line as the high and the demand proximal line as the low. The lower-timeframe trade zones entered later are separate: their proximal lines must be within this range, but their distal lines may extend beyond it. Measure percentages upward from the low: **wholesale is 25% or below**, **retail is 75% or above**, and **equilibrium is strictly above 25% and below 75%**. The decision matrix labels these bands HTF Range Low, HTF Range High, and HTF Range Middle, respectively. The exact 25% boundary belongs to wholesale; the exact 75% boundary belongs to retail. For a range of 100 to 130, the boundaries are 107.50 and 122.50. Classification, matrix/XLT selection, both scorecards, and the tutorial use the same unrounded boundaries. Saved input field names and user-entered prices are unchanged.
   2) Check the Trend on the Intermediary Time Frame (ITF): the user identifies the trend; Uptrend, Sideways trend, or Downtrend.
   3) Identify Zones on the Low Time Frame (LTF) using the five-step zoning process: user inputs the proximal and distal lines of the supply and demand zones.
 

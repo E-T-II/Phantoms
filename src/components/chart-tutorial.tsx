@@ -22,7 +22,7 @@ import { RotateCcw } from "lucide-react";
 import { usePrefersReducedMotion } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
-import { rangeBoundaries, roundToCent } from "@/lib/trade-builder";
+import { rangeBoundaries } from "@/lib/trade-builder";
 import { RANGE_GUIDANCE } from "@/lib/copy";
 
 // The four things the user reads off their own chart, revealed in order.
@@ -51,14 +51,9 @@ export function ChartTutorial({
   const boundaries = rangeBoundaries(hasCurve ? low : 100, hasCurve ? high : 130);
   const highLabel = hasCurve ? high.toFixed(2) : "130.00";
   const lowLabel = hasCurve ? low.toFixed(2) : "100.00";
-  const upperBoundaryY = 24 + 224 * 0.25;
-  const lowerBoundaryY = 24 + 224 * 0.75;
+  const upperBoundaryY = 48 + 224 * 0.25;
+  const lowerBoundaryY = 48 + 224 * 0.75;
   const boundaryLabel = (price: number) => String(Number(price.toFixed(8)));
-  const curveFactorLabel =
-    hasCurve
-      ? `$${roundToCent(boundaries.quarter).toFixed(2)}`
-      : "Enter both prices";
-
   return (
     <div className="space-y-3">
       {/* Inline so Tailwind's CSS build can't prune the keyframe as unused. */}
@@ -66,51 +61,51 @@ export function ChartTutorial({
       <div className="w-full overflow-hidden">
         <svg
           key={runId}
-          viewBox="0 0 430 270"
+          viewBox="0 0 430 320"
           className="block h-auto w-full text-foreground"
           role="img"
           direction="ltr"
-          aria-label={`${tx("Range")}. ${tx(RANGE_GUIDANCE)} ${tx("Supply")} ${tx("distal")}: ${tx("Top edge of the supply zone")}. ${tx("Supply")} ${tx("proximal")}: ${tx("Bottom edge of the supply zone")}. ${tx("Demand")} ${tx("proximal")}: ${tx("Top edge of the demand zone")}. ${tx("Demand")} ${tx("distal")}: ${tx("Bottom edge of the demand zone")}.`}
+          aria-label={`${tx("Range")}. ${tx("Range high")}: ${tx("HTF supply zone proximal line")}. ${tx("Range low")}: ${tx("HTF demand zone proximal line")}. ${tx(RANGE_GUIDANCE)} ${tx("Supply")} ${tx("distal")}: ${tx("Top edge of the supply zone")}. ${tx("Supply")} ${tx("proximal")}: ${tx("Bottom edge of the supply zone")}. ${tx("Demand")} ${tx("proximal")}: ${tx("Top edge of the demand zone")}. ${tx("Demand")} ${tx("distal")}: ${tx("Bottom edge of the demand zone")}.`}
         >
-          <text x="60" y="28" textAnchor="end" fontSize="11" className="fill-muted-foreground">{tx(highLabel)}</text>
-          <text x="60" y="252" textAnchor="end" fontSize="11" className="fill-muted-foreground">{tx(lowLabel)}</text>
-          <rect x="70" y="24" width="180" height="224" fill="none" className="stroke-border" />
+          <text x="60" y="52" textAnchor="end" fontSize="11" className="fill-muted-foreground">{tx(highLabel)}</text>
+          <text x="60" y="276" textAnchor="end" fontSize="11" className="fill-muted-foreground">{tx(lowLabel)}</text>
+          <rect x="70" y="48" width="180" height="224" fill="none" className="stroke-border" />
           <line x1="70" y1={upperBoundaryY} x2="250" y2={upperBoundaryY} className="stroke-border" strokeDasharray="3 3" />
           <line x1="70" y1={lowerBoundaryY} x2="250" y2={lowerBoundaryY} className="stroke-border" strokeDasharray="3 3" />
           <text x="60" y={upperBoundaryY + 4} textAnchor="end" fontSize="10" className="fill-muted-foreground">{tx(boundaryLabel(boundaries.retailLow))}</text>
           <text x="60" y={lowerBoundaryY + 4} textAnchor="end" fontSize="10" className="fill-muted-foreground">{tx(boundaryLabel(boundaries.wholesaleHigh))}</text>
-          <text x="78" y="64" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("retail")}</text>
-          <text x="78" y="139" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("equilibrium")}</text>
-          <text x="78" y="224" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("wholesale")}</text>
+          <text x="78" y="88" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("retail")}</text>
+          <text x="78" y="163" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("equilibrium")}</text>
+          <text x="78" y="248" fontSize="10.5" fontStyle="italic" className="fill-muted-foreground">{tx("wholesale")}</text>
 
           <g style={cue(2.1)}>
-            <line x1="70" y1="24" x2="250" y2="24" className="stroke-red-700" strokeWidth="3" />
-            <circle cx="250" cy="24" r="3" className="fill-red-700" />
-            <line x1="250" y1="24" x2="266" y2="24" className="stroke-border" />
-            <text x="272" y="28" fontSize="12.5" className="fill-foreground">{tx("Range high")}</text>
+            <line x1="70" y1="48" x2="250" y2="48" className="stroke-red-700" strokeWidth="3" />
+            <circle cx="250" cy="48" r="3" className="fill-red-700" />
+            <line x1="250" y1="48" x2="266" y2="48" className="stroke-border" />
+            <text x="272" y="52" fontSize="12.5" className="fill-foreground">{tx("Range high")}</text>
           </g>
           <g style={cue(3.0)}>
-            <line x1="70" y1="248" x2="250" y2="248" className="stroke-emerald-700" strokeWidth="3" />
-            <circle cx="250" cy="248" r="3" className="fill-emerald-700" />
-            <line x1="250" y1="248" x2="266" y2="248" className="stroke-border" />
-            <text x="272" y="252" fontSize="12.5" className="fill-foreground">{tx("Range low")}</text>
+            <line x1="70" y1="272" x2="250" y2="272" className="stroke-emerald-700" strokeWidth="3" />
+            <circle cx="250" cy="272" r="3" className="fill-emerald-700" />
+            <line x1="250" y1="272" x2="266" y2="272" className="stroke-border" />
+            <text x="272" y="276" fontSize="12.5" className="fill-foreground">{tx("Range low")}</text>
           </g>
           <g style={cue(0.3)}>
-            <rect x="70" y="24" width="180" height="14.9" className="fill-red-500/15 stroke-red-600" />
-            <text x="160" y="20" textAnchor="middle" fontSize="10" className="fill-muted-foreground">{tx("distal")}</text>
-            <text x="160" y="50" textAnchor="middle" fontSize="10" className="fill-muted-foreground">{tx("proximal")}</text>
-            <text x="272" y="44" fontSize="12.5" className="fill-foreground">{tx("Supply zone")}</text>
+            <rect x="70" y="30" width="180" height="18" className="fill-red-500/15 stroke-red-600" />
+            <text x="160" y="25" textAnchor="middle" fontSize="10" className="fill-muted-foreground">{tx("distal")}</text>
+            <text x="160" y="62" textAnchor="middle" fontSize="10" className="fill-muted-foreground">{tx("proximal")}</text>
+            <text x="272" y="38" fontSize="12.5" className="fill-foreground">{tx("Supply zone")}</text>
           </g>
           <g style={cue(1.2)}>
-            <rect x="70" y="233.1" width="180" height="14.9" className="fill-emerald-500/18 stroke-emerald-600" />
-            <text x="160" y="229" textAnchor="middle" fontSize="10" className="fill-muted-foreground">{tx("proximal")}</text>
-            <text x="160" y="264" textAnchor="middle" fontSize="10" className="fill-muted-foreground">{tx("distal")}</text>
-            <text x="272" y="237" fontSize="12.5" className="fill-foreground">{tx("Demand zone")}</text>
+            <rect x="70" y="272" width="180" height="18" className="fill-emerald-500/18 stroke-emerald-600" />
+            <text x="160" y="267" textAnchor="middle" fontSize="10" className="fill-muted-foreground">{tx("proximal")}</text>
+            <text x="160" y="304" textAnchor="middle" fontSize="10" className="fill-muted-foreground">{tx("distal")}</text>
+            <text x="272" y="293" fontSize="12.5" className="fill-foreground">{tx("Demand zone")}</text>
           </g>
         </svg>
       </div>
 
-      <div className="grid grid-cols-3 gap-1 rounded-lg border bg-muted/30 px-2 py-2 text-xs sm:px-3 sm:text-sm">
+      <div className="grid grid-cols-2 gap-1 rounded-lg border bg-muted/30 px-2 py-2 text-xs sm:px-3 sm:text-sm">
         <div>
           <span className="text-muted-foreground">{tx("Range high")}</span>
           <div className="font-mono tabular-nums">${tx(highLabel)}</div>
@@ -118,12 +113,6 @@ export function ChartTutorial({
         <div>
           <span className="text-muted-foreground">{tx("Range low")}</span>
           <div className="font-mono tabular-nums">${tx(lowLabel)}</div>
-        </div>
-        <div>
-          <span className="text-muted-foreground">{tx("Range factor")} {tx("(25%)")}</span>
-          <div className="font-mono tabular-nums">
-            {tx(curveFactorLabel)}
-          </div>
         </div>
       </div>
 

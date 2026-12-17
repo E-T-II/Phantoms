@@ -22,6 +22,9 @@ import userEvent from "@testing-library/user-event";
 
 import { ChartTutorial } from "@/components/chart-tutorial";
 import { DecisionMatrixDialog } from "@/components/decision-matrix-dialog";
+import { LanguageProvider } from "@/components/language-provider";
+import { LANGUAGE_STORAGE_KEY } from "@/lib/languages";
+import { translateText } from "@/lib/translations";
 
 function stubMatchMedia(matches: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
@@ -36,7 +39,12 @@ function stubMatchMedia(matches: boolean) {
   }));
 }
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  window.localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+  document.documentElement.lang = "en";
+  document.documentElement.dir = "ltr";
+});
 
 describe("given ChartTutorial", () => {
   beforeEach(() => stubMatchMedia(false));
@@ -76,9 +84,32 @@ describe("given ChartTutorial", () => {
     ]) {
       expect(label).toContain(field);
     }
+    expect(label).toContain("Range high: HTF supply zone proximal line.");
+    expect(label).toContain("Range low: HTF demand zone proximal line.");
   });
 
-  test("displays the entered range values and range factor", () => {
+  test("places the range between the proximal edges of the HTF zones", () => {
+    const { container } = render(<ChartTutorial />);
+    const range = container.querySelector('rect[fill="none"]')!;
+    const supply = container.querySelector('rect[class*="fill-red-500/15"]')!;
+    const demand = container.querySelector('rect[class*="fill-emerald-500/18"]')!;
+    const rangeHigh = Number(range.getAttribute("y"));
+    const rangeLow = rangeHigh + Number(range.getAttribute("height"));
+    expect(Number(supply.getAttribute("y")) + Number(supply.getAttribute("height"))).toBe(rangeHigh);
+    expect(Number(demand.getAttribute("y"))).toBe(rangeLow);
+  });
+
+  test.each(["ar", "he"] as const)("localizes proximal range guidance in %s without mirroring the diagram", (language) => {
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    render(<LanguageProvider><ChartTutorial /></LanguageProvider>);
+    const diagram = screen.getByRole("img");
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(diagram).toHaveAttribute("direction", "ltr");
+    expect(diagram).toHaveAccessibleName(new RegExp(translateText(language, "HTF supply zone proximal line")));
+    expect(diagram).toHaveAccessibleName(new RegExp(translateText(language, "HTF demand zone proximal line")));
+  });
+
+  test("displays the entered range values without a range factor", () => {
     const { container, getByText } = render(
       <ChartTutorial
         curveHigh="338.19"
@@ -88,16 +119,9 @@ describe("given ChartTutorial", () => {
 
     expect(getByText("$338.19")).toBeInTheDocument();
     expect(getByText("$286.73")).toBeInTheDocument();
-    expect(getByText("$12.87")).toBeInTheDocument();
+    expect(container).not.toHaveTextContent("Range factor");
+    expect(container).not.toHaveTextContent("$12.87");
     expect(container.querySelector('text')?.textContent).toBe("338.19");
-  });
-
-  test("displays the quarter-range factor without using its rounded value for boundaries", () => {
-    const { getByText } = render(
-      <ChartTutorial curveHigh="300" curveLow="198.852" />,
-    );
-
-    expect(getByText("$25.29")).toBeInTheDocument();
   });
 
   test("positions the range boundaries at 25% and 75% without rounding prices", () => {
@@ -110,7 +134,7 @@ describe("given ChartTutorial", () => {
 
     expect(boundaryLabels).toEqual(["325.325", "299.595"]);
     const lines = [...container.querySelectorAll('line[stroke-dasharray="3 3"]')];
-    expect(lines.map((line) => line.getAttribute("y1"))).toEqual(["80", "192"]);
+    expect(lines.map((line) => line.getAttribute("y1"))).toEqual(["104", "216"]);
   });
 
   test("shows the same quarter boundaries for the example and explains inclusivity", () => {

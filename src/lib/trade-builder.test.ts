@@ -18,6 +18,7 @@
 import { describe, expect, test } from "vitest";
 import {
   trendScore,
+  rangeBoundaries,
   locateOnCurve,
   curveScore,
   profitZoneRatio,
@@ -57,6 +58,13 @@ describe("given trendScore", () => {
 });
 
 describe("given locateOnCurve", () => {
+  test("returns only the unrounded 25% and 75% boundaries", () => {
+    expect(rangeBoundaries(286.73, 338.19)).toEqual({
+      wholesaleHigh: 299.595,
+      retailLow: 325.325,
+    });
+  });
+
   test("given a cheap price: should place it in wholesale", () => {
     expect(locateOnCurve(105, 100, 130)).toBe("wholesale");
     expect(locateOnCurve(107, 100, 130)).toBe("wholesale");

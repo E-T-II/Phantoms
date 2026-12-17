@@ -349,6 +349,16 @@ describe("given the top-down input order", () => {
       .getAllByRole("textbox")
       .map((i) => i.getAttribute("id"));
     expect(labels).toEqual(["curveHigh", "curveLow"]);
+    expect(screen.getByText("HTF supply zone proximal line")).toBeInTheDocument();
+    expect(screen.getByText("HTF demand zone proximal line")).toBeInTheDocument();
+  });
+
+  test("accepts trade zones whose proximal edges are at the HTF range boundaries", () => {
+    render(<ZonesStep initial={baseForm({
+      curveLow: "100", curveHigh: "130",
+      demandLow: "98", demandHigh: "100", supplyLow: "130", supplyHigh: "132",
+    })} />);
+    expect(screen.getByRole("button", { name: /^next$/i })).toBeEnabled();
   });
 
   test("given the Zones step: should run supply distal down to demand distal, then direction", () => {

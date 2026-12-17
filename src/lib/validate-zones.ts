@@ -79,22 +79,16 @@ export function validateZones(form: FormState): ZoneErrors {
     errors.demandHigh = "The supply zone must sit above the demand zone.";
   }
 
-  // Both zones must sit inside the range. Otherwise locateOnCurve clamps an
-  // out-of-range price to an extreme band and scores it as if it were valid.
-  // All four edges are checked directly so the error lands on the field the
-  // user actually mistyped, rather than surfacing on the opposite zone.
+  // The range ends at the HTF proximal lines, so a lower-timeframe zone's
+  // distal edge may extend beyond it. Its scored proximal edge must be inside.
   if (curveLow !== null && curveHigh !== null && curveHigh > curveLow) {
-    if (demandLow !== null && !errors.demandLow && demandLow < curveLow) {
-      errors.demandLow = "The demand zone can't sit below the range low.";
+    if (demandHigh !== null && !errors.demandHigh &&
+      (demandHigh < curveLow || demandHigh > curveHigh)) {
+      errors.demandHigh = "Demand proximal must be within the range.";
     }
-    if (demandHigh !== null && !errors.demandHigh && demandHigh > curveHigh) {
-      errors.demandHigh = "The demand zone can't sit above the range high.";
-    }
-    if (supplyLow !== null && !errors.supplyLow && supplyLow < curveLow) {
-      errors.supplyLow = "The supply zone can't sit below the range low.";
-    }
-    if (supplyHigh !== null && !errors.supplyHigh && supplyHigh > curveHigh) {
-      errors.supplyHigh = "The supply zone can't sit above the range high.";
+    if (supplyLow !== null && !errors.supplyLow &&
+      (supplyLow < curveLow || supplyLow > curveHigh)) {
+      errors.supplyLow = "Supply proximal must be within the range.";
     }
   }
 

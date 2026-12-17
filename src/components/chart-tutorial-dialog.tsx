@@ -23,8 +23,7 @@ import { Button } from "@/components/ui/button";
 import { ChartTutorial } from "@/components/chart-tutorial";
 import { useLanguage } from "@/components/language-provider";
 
-// A play button that opens a short animated walkthrough of which chart lines
-// map to the Zones-step fields.
+// A play button that opens an animated walkthrough of the HTF range.
 export function ChartTutorialButton({
   curveHigh,
   curveLow,
@@ -51,7 +50,7 @@ export function ChartTutorialButton({
               <X aria-hidden />
             </Dialog.Close>
           </div>
-          <Dialog.Description className="sr-only">{tx("An animated walkthrough of the chart lines you enter on the Zones step: the range high and low, and the demand and supply zones.")}</Dialog.Description>
+          <Dialog.Description className="sr-only">{tx("An animated walkthrough of the high-timeframe range and its supply and demand zones.")}</Dialog.Description>
           <ChartTutorial
             curveHigh={curveHigh}
             curveLow={curveLow}

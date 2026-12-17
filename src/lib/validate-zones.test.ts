@@ -95,42 +95,28 @@ describe("validateZones()", () => {
     expect(actual).toEqual(expected);
   });
 
-  test("given a demand zone below the range low: should flag demand low", () => {
-    const actual = validateZones(form({ demandLow: "99" }));
-    const expected = {
-      demandLow: "The demand zone can't sit below the range low.",
-    };
-    expect(actual).toEqual(expected);
+  test("allows distal edges outside the range when proximal edges are at its boundaries", () => {
+    expect(validateZones(form({
+      demandLow: "98", demandHigh: "100", supplyLow: "130", supplyHigh: "132",
+    }))).toEqual({});
   });
 
-  test("given a supply zone above the range high: should flag supply high", () => {
-    const actual = validateZones(form({ supplyHigh: "131" }));
-    const expected = {
-      supplyHigh: "The supply zone can't sit above the range high.",
-    };
-    expect(actual).toEqual(expected);
-  });
-
-  test("given a demand high above the range high: should flag demand high directly, not just the supply", () => {
-    // Supply pushed above demand too, so the overlap check (also on demand
-    // high now) doesn't pre-empt this curve-height check on the same field.
+  test("flags demand proximal outside the range", () => {
     const actual = validateZones(
       form({ demandHigh: "131", supplyLow: "135", supplyHigh: "137" }),
     );
-    expect(actual.demandHigh).toBe(
-      "The demand zone can't sit above the range high.",
-    );
+    expect(actual.demandHigh).toBe("Demand proximal must be within the range.");
+    expect(validateZones(form({ demandLow: "98", demandHigh: "99" })).demandHigh)
+      .toBe("Demand proximal must be within the range.");
   });
 
-  test("given a supply low below the range low: should flag supply low directly", () => {
-    // Whole structure below the curve floor so the "above demand" check doesn't
-    // pre-empt the supply-low field.
+  test("flags supply proximal outside the range", () => {
     const actual = validateZones(
       form({ demandLow: "90", demandHigh: "92", supplyLow: "95" }),
     );
-    expect(actual.supplyLow).toBe(
-      "The supply zone can't sit below the range low.",
-    );
+    expect(actual.supplyLow).toBe("Supply proximal must be within the range.");
+    expect(validateZones(form({ supplyLow: "131", supplyHigh: "132" })).supplyLow)
+      .toBe("Supply proximal must be within the range.");
   });
 
   test("given an empty field: should not flag its zone", () => {

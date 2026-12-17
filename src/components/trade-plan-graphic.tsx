@@ -16,7 +16,7 @@ export const TRADE_PLAN_GRAPHIC_MESSAGES = [
   "No Trade", "Zone", "Supply", "Demand", "DownTrend", "UpTrend",
   "CURVE High", "CURVE Equilibrium", "CURVE Low", "Short", "Short*", "Long",
   "Long*", "No Action", "XLT", "* Offering Exceptional Profit Margin",
-  "retail", "equilibrium", "wholesale",
+  "Range High", "Range Middle", "Range Low",
 ] as const;
 
 type Message = (typeof TRADE_PLAN_GRAPHIC_MESSAGES)[number];
@@ -256,7 +256,7 @@ function BlueprintFlowChart({ prefix }: { prefix: string }) {
 function DecisionMatrix({ prefix }: { prefix: string }) {
   const { text: tx } = useLanguage();
   const columns: Message[] = ["DownTrend", "Sideways", "UpTrend", "DownTrend", "Sideways", "UpTrend"];
-  const rows: Message[] = ["retail", "equilibrium", "wholesale"];
+  const rows: Message[] = ["Range High", "Range Middle", "Range Low"];
   const percentages = ["≥ 75%", "> 25%, < 75%", "≤ 25%"];
   const cells: { message: Message; xlt?: boolean }[][] = [
     [{ message: "Short" }, { message: "Short" }, { message: "Short", xlt: true }, { message: "No Action" }, { message: "No Action" }, { message: "Long*", xlt: true }],
