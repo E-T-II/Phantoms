@@ -65,7 +65,7 @@ export function ChartTutorial({
           className="block h-auto w-full text-foreground"
           role="img"
           direction="ltr"
-          aria-label={`${tx("Range")}. ${tx("Range high")}: ${tx("HTF supply zone proximal line")}. ${tx("Range low")}: ${tx("HTF demand zone proximal line")}. ${tx(RANGE_GUIDANCE)} ${tx("Supply")} ${tx("distal")}: ${tx("Top edge of the supply zone")}. ${tx("Supply")} ${tx("proximal")}: ${tx("Bottom edge of the supply zone")}. ${tx("Demand")} ${tx("proximal")}: ${tx("Top edge of the demand zone")}. ${tx("Demand")} ${tx("distal")}: ${tx("Bottom edge of the demand zone")}.`}
+          aria-label={`${tx("Range")}. ${tx("Range high")}: ${tx("HTF supply zone proximal line")}. ${tx("Range low")}: ${tx("HTF demand zone proximal line")}. ${tx("Range high")}: ${tx(highLabel)}. ${tx("Range low")}: ${tx(lowLabel)}. ${tx(RANGE_GUIDANCE)} ${tx("Supply")} ${tx("distal")}: ${tx("Top edge of the supply zone")}. ${tx("Supply")} ${tx("proximal")}: ${tx("Bottom edge of the supply zone")}. ${tx("Demand")} ${tx("proximal")}: ${tx("Top edge of the demand zone")}. ${tx("Demand")} ${tx("distal")}: ${tx("Bottom edge of the demand zone")}.`}
         >
           <text x="60" y="52" textAnchor="end" fontSize="11" className="fill-muted-foreground">{tx(highLabel)}</text>
           <text x="60" y="276" textAnchor="end" fontSize="11" className="fill-muted-foreground">{tx(lowLabel)}</text>
@@ -103,17 +103,6 @@ export function ChartTutorial({
             <text x="272" y="293" fontSize="12.5" className="fill-foreground">{tx("Demand zone")}</text>
           </g>
         </svg>
-      </div>
-
-      <div className="grid grid-cols-2 gap-1 rounded-lg border bg-muted/30 px-2 py-2 text-xs sm:px-3 sm:text-sm">
-        <div>
-          <span className="text-muted-foreground">{tx("Range high")}</span>
-          <div className="font-mono tabular-nums">${tx(highLabel)}</div>
-        </div>
-        <div>
-          <span className="text-muted-foreground">{tx("Range low")}</span>
-          <div className="font-mono tabular-nums">${tx(lowLabel)}</div>
-        </div>
       </div>
 
       <p className="text-xs text-muted-foreground">{tx(RANGE_GUIDANCE)}</p>

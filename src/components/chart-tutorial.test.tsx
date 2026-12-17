@@ -109,16 +109,18 @@ describe("given ChartTutorial", () => {
     expect(diagram).toHaveAccessibleName(new RegExp(translateText(language, "HTF demand zone proximal line")));
   });
 
-  test("displays the entered range values without a range factor", () => {
-    const { container, getByText } = render(
-      <ChartTutorial
-        curveHigh="338.19"
-        curveLow="286.73"
-      />,
+  test.each(["en", "es", "ar", "he"] as const)("shows entered range values only in the %s illustration and its accessible name", (language) => {
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    const { container } = render(
+      <LanguageProvider><ChartTutorial curveHigh="338.19" curveLow="286.73" /></LanguageProvider>,
     );
-
-    expect(getByText("$338.19")).toBeInTheDocument();
-    expect(getByText("$286.73")).toBeInTheDocument();
+    const diagram = screen.getByRole("img");
+    expect(diagram).toHaveTextContent("338.19");
+    expect(diagram).toHaveTextContent("286.73");
+    expect(diagram).toHaveAccessibleName(new RegExp(`${translateText(language, "Range high")}: 338\\.19`));
+    expect(diagram).toHaveAccessibleName(new RegExp(`${translateText(language, "Range low")}: 286\\.73`));
+    expect(screen.getAllByText(translateText(language, "Range high"))).toHaveLength(1);
+    expect(screen.getAllByText(translateText(language, "Range low"))).toHaveLength(1);
     expect(container).not.toHaveTextContent("Range factor");
     expect(container).not.toHaveTextContent("$12.87");
     expect(container.querySelector('text')?.textContent).toBe("338.19");
@@ -140,6 +142,8 @@ describe("given ChartTutorial", () => {
   test("shows the same quarter boundaries for the example and explains inclusivity", () => {
     const { getByRole, container } = render(<ChartTutorial />);
     const label = getByRole("img").getAttribute("aria-label") ?? "";
+    expect(label).toContain("Range high: 130.00.");
+    expect(label).toContain("Range low: 100.00.");
     expect(label).toContain("Wholesale: 25% or below");
     expect(label).toContain("above 25% and below 75%");
     expect(label).toContain("Retail: 75% or above");
