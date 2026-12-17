@@ -62,8 +62,8 @@ for (const [name, Reference, scores] of [
 }
 
 test.each([
-  ["trend", "Trend", 2], ["trend", "Trend", 1], ["trend", "Trend", 0],
-  ["profitZone", "Profit zone", 2], ["profitZone", "Profit zone", 1], ["profitZone", "Profit zone", 0],
+  ["trend", "Trend", 4], ["trend", "Trend", 2], ["trend", "Trend", 0],
+  ["profitZone", "Profit zone", 4], ["profitZone", "Profit zone", 2], ["profitZone", "Profit zone", 0],
   ["total", "Total score", 10], ["total", "Total score", 7.5], ["total", "Total score", 6],
   ["totalSupply", "Total score", 10], ["totalSupply", "Total score", 7.5], ["totalSupply", "Total score", 6],
 ] as const)("Spanish %s (%s) preserves demand and supply image and selection coordinates at score %s", async (enhancer: ComputedEnhancer, label, score) => {
@@ -74,7 +74,11 @@ test.each([
     const englishDialog = screen.getByRole("dialog");
     const src = englishDialog.querySelector("img")!.getAttribute("src");
     const marker = geometry(englishDialog.querySelector("svg[data-selected-option]")!);
-    expect(englishDialog.querySelector("[data-illustration-language]")).toBeNull();
+    if (enhancer === "trend" || enhancer === "profitZone") {
+      expect(englishDialog.querySelector("[data-illustration-language='en']")).toBeInTheDocument();
+    } else {
+      expect(englishDialog.querySelector("[data-illustration-language]")).toBeNull();
+    }
     english.unmount();
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, "es");
     const spanish = render(<LanguageProvider><ComputedEnhancerReference enhancer={enhancer} direction={direction} score={score} /></LanguageProvider>);
@@ -115,7 +119,7 @@ test("every English screenshot has a Spanish text map with valid original-pixel 
   }
 });
 
-test("Spanish Time retains the English popup width and saves fractional scores through the scorecard", async () => {
+test("Spanish Time retains the English popup width and saves scores through the scorecard", async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   let englishWidth = "";
@@ -128,8 +132,8 @@ test("Spanish Time retains the English popup width and saves fractional scores t
     if (language === "en") englishWidth = width;
     else expect(width).toBe(englishWidth);
     expect(width).toContain("min(34rem,calc(100vw-2.5rem))");
-    await user.click(screen.getByRole("button", { name: translateText(language, "{0} time, {1} points", [translateText(language, "Good"), "0.5"]) }));
-    expect(onChange).toHaveBeenLastCalledWith({ time: "0.5" });
+    await user.click(screen.getByRole("button", { name: translateText(language, "{0} time, {1} points", [translateText(language, "Good"), "1"]) }));
+    expect(onChange).toHaveBeenLastCalledWith({ time: "1" });
     expect(screen.queryByText(">6 velas de base")).not.toBeInTheDocument();
     card.unmount();
   }

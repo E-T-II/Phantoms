@@ -87,7 +87,7 @@ Changing languages translates application labels, instructions, dialogs, validat
 
 The app name in the shared header, splash screen, and trade-plan report follows the selected language. German decision-matrix cells use **Kaufposition** and **Verkaufsposition** for long and short positions; the underlying trading directions remain unchanged.
 
-The main interface catalogs are machine-generated using a locally run NLLB translation model. Additional odds-enhancer illustration translations are bundled locally; neither has been reviewed by native speakers. No application text or trade data is sent to a translation service, and translation does not require a network connection. All supported languages translate odds-enhancer illustration text while preserving the English candle, panel, and selection coordinates, including text overlays on all eight Demand / Supply screenshots. Translated wording is fitted within the original text bounds; Arabic and Hebrew use right-to-left text without mirroring charts. The included strategy PDF remains English. YouTube content and browser-owned file/print controls depend on their own language support.
+The main interface catalogs were initially machine-generated using a locally run NLLB translation model and include subsequent manual updates. Additional odds-enhancer illustration translations are bundled locally; neither has been reviewed by native speakers. No application text or trade data is sent to a translation service, and translation does not require a network connection. All supported languages translate odds-enhancer illustration text while preserving the English candle, panel, and selection coordinates, including text overlays on all eight Demand / Supply screenshots. Translated wording is fitted within the original text bounds; Arabic and Hebrew use right-to-left text without mirroring charts. The included strategy PDF remains English. YouTube content and browser-owned file/print controls depend on their own language support.
 
 When adding interface copy, use `useLanguage().text(...)` and update the English source catalog and every translated catalog in [src/lib/locales](./src/lib/locales). Keep interpolation placeholders such as `{0}` and numeric trading rules unchanged. Localization tests check catalog completeness, placeholders, numeric thresholds, real translated forms, and right-to-left switching.
 
@@ -115,13 +115,13 @@ Step 4 of 5 (O.E. Scorecard) keeps the entry-zone odds enhancer scorecard on the
 
 For XLT setups, Step 4 provides a scenario-specific checklist button that opens a popup of chart observations the scorecard cannot assess. Checklist progress is preserved when the popup is closed and reopened. All items must be checked before viewing the trade. Step 3 (Zones) does not require this checklist. Changing curve, trend, direction, or zone prices clears the checks.
 
-The circled **i** beside Trend, Range, and Profit zone on both Step 4 scorecards opens a reference showing the Best, Good, and Poor scoring criteria. The Range reference is a localized vector diagram with 25% / 50% / 25% band heights, not the older equal-thirds screenshot. Its markers show demand or supply in the appropriate bands, and its selection follows the calculated range score: 2, 1, or 0. Both scorecards also have a circled **i** beside Total score, showing the proximal, confirmation, and no-trade entry examples. The other references retain their Demand / Buy / Long or Supply / Sell / Short photos matching the card's zone. These cards are informational only: they do not accept selections or change scores. Close them with the close button, Escape, or by clicking outside the card.
+The circled **i** beside Trend, Range, and Profit zone on both Step 4 scorecards opens a reference showing the Best, Good, and Poor scoring criteria. Trend and Profit zone show 4, 2, or 0 points; Range shows 2, 1, or 0. Each highlights the calculated score. The Range reference is a localized vector diagram with 25% / 50% / 25% band heights, not the older equal-thirds screenshot. Its markers show demand or supply in the appropriate bands. Both scorecards also have a circled **i** beside Total score, showing the proximal, confirmation, and no-trade entry examples. The other references retain their Demand / Buy / Long or Supply / Sell / Short photos matching the card's zone. These cards are informational only: they do not accept selections or change scores. Close them with the close button, Escape, or by clicking outside the card.
 
 The scorecard's translated Score and Max headings extend left as needed to stay on one line without moving the number boxes or score columns. On very narrow screens, the Odds Enhancer heading uses smaller text.
 
 The Profit zone row also shows the calculated reward-to-zone ratio (for example, `Ratio 6.00:1`, rounded down to two decimals) once the curve and zone prices are valid. The Total score row shows the resulting entry type (Proximal, Confirmation, or No Trade) once Strength, Time, and Freshness are all rated. Both update as the inputs change.
 
-If the entry zone's total is below 7 out of 10 (70%), Step 4 shows an **Unqualified Entry Zone** alert and the **See my trade** button stays disabled until the zones are re-scored at 7 or above. The target zone's score is for comparison only and never blocks continuing.
+If the entry zone's total is below 14 out of 20 (70%), Step 4 shows an **Unqualified Entry Zone** alert and the **See my trade** button stays disabled until the entry zone is re-scored at 14 or above. The target zone's score is for comparison only and never blocks continuing.
 
 The direction-switch button on Step 4 swaps Entry and Target roles and their Strength, Time, and Freshness ratings, including unanswered ratings, without changing supply or demand prices. Card colors and automatic scores follow the new direction, which also updates Step 3. Trade outputs continue to use the Entry scorecard. Switching clears XLT verification; if the new entry ratings are unanswered, they must be completed before viewing the trade. Switching again restores the previous direction and ratings.
 
@@ -177,9 +177,9 @@ Six-Step Process Flowchart: trade builder takes basic input the user identifies 
      r) a demand zone low on the curve in an uptrend = Buy Long.
      ******
 
-     XLT cells add only a profit zone requirement (3:1 or 5:1) and chart criteria. They never change the entry type: the odds enhancer score is taken at face value (8.5+ proximal, 7 to 8 confirmation, below 7 no trade), and the stop always uses the daily ATR buffer. Curve and trend are fixed by the cell, so the Scenario 1 cells (c and p) score at most 8 and can only be confirmation entries; the Scenario 2 cells (f and m) score at most 9.
+     XLT cells add scorecard requirements, a profit zone requirement (3:1 or 5:1), and chart criteria. They never change the entry type: the odds enhancer score is taken at face value (17 or more proximal, 14 to below 17 confirmation, below 14 no trade), and the stop always uses the daily ATR buffer. Range and trend are fixed by the cell, so the Scenario 1 cells (c and p) score at most 16 and can only be confirmation entries; the Scenario 2 cells (f and m) score at most 18.
 
-     The Trade Builder automatically checks the entry scorecard requirements: strength = 2, freshness = 2, time at least 0.5, the scenario's minimum profit-zone ratio, and a total entry score of at least 7. It reports unmet scores directly. The opposing target zone's quality and intervening structures are judged by the trader; the app does not use a target-zone score to qualify or block the setup. The XLT checklist is only for chart observations the scorecard cannot assess.
+     The Trade Builder automatically checks the entry scorecard requirements: strength = 4, purity = 4, time = 2, the scenario's minimum profit-zone ratio, and a total entry score of at least 14. It reports unmet scores directly. The opposing target zone's quality and intervening structures are judged by the trader; the app does not use a target-zone score to qualify or block the setup. The XLT checklist is only for chart observations the scorecard cannot assess; it asks the trader to confirm that intervening opposing structures score below 14.
 
       XLT Criteria - Scenario 1 (counter-trend reversal) | Scenario 2 (aggressive trend continuation)
 
@@ -189,7 +189,7 @@ Six-Step Process Flowchart: trade builder takes basic input the user identifies 
 
                2) Strength: a rapid, explosive move away from the base origin of at least 2:1 with breakout (3:1 is optimal) - full marks on the strength odds enhancer (move out AND breakout). A move out only or a breakout only disqualifies the setup.
 
-               3) Time: a clean, tight base of no more than 3 to 4 tightly packed candles (1 to 2 is optimal). Score time as normal (1-3 candles = 1 point, 4-6 candles = 0.5), but a base of 5 or more candles disqualifies the setup.
+               3) Time: a clean, tight base (1 to 2 candles is optimal). The scorecard awards 2 points for 1-3 candles and 1 point for 4-6 candles; XLT requires the full 2 points. The chart checklist also disqualifies a base of 5 or more candles.
 
                4) Freshness: the zone must be completely fresh and untested (full marks on the freshness enhancer). A retested zone invalidates the setup, potentially dissolving unfilled orders.
 
@@ -204,50 +204,50 @@ Six-Step Process Flowchart: trade builder takes basic input the user identifies 
          XLT Rule Variant: Short Trade - Scenario 1 (counter-trend reversal)
             LTF Zone: Supply | HTF Curve: Retail | ITF Trend: Uptrend
 
-               1) Profit Zone Validation: the target area - the nearest opposing LTF demand zone you judge to be quality - must allow a move of at least 3:1 (profit zone enhancer earns at least 1 point). Because the ITF trend is up, assess minor pivots built on the way up to the supply zone and confirm they are weak. The app does not determine target-zone quality from its score.
+               1) Profit Zone Validation: the target area - the nearest opposing LTF demand zone you judge to be quality - must allow a move of at least 3:1 (profit zone enhancer earns at least 2 points). Because the ITF trend is up, assess minor pivots built on the way up to the supply zone and confirm they are weak. The app does not determine target-zone quality from its score.
 
                2) HTF Overlap: the curve is set from HTF zones, which is where the current trend is expected to end. Identify the LTF supply zone within (overlapping) a HTF zone. Under these circumstances scoring zero for trend is not much of an impact, but still respect the scorecard and wait for confirmation of a reversal.
 
-               3) Execution Trigger: shorting in an uptrend in the retail range grants at most 8 points on the scorecard, so this can only be a confirmation trade of 7 to 8 points: a sell order 10 cents below the proximal line with the protective buy stop above the distal line per the ATR buffer.
+               3) Execution Trigger: shorting in an uptrend in the retail range grants at most 16 points on the scorecard, so this can only be a confirmation trade at 14 to below 17 points: a sell order 10 cents below the proximal line with the protective buy stop above the distal line per the ATR buffer.
 
          XLT Rule Variant: Short Trade - Scenario 2 (aggressive trend continuation)
             LTF Zone: Supply | HTF Curve: Wholesale | ITF Trend: Downtrend
 
                1) The market looks deeply bearish on the ITF chart but sits in the wholesale curve range, where proximity to actual HTF demand must be checked. Shorting a minor supply rally here risks an adverse reversal as price approaches or enters HTF demand.
 
-               2) Profit Zone Validation: the available profit zone, measured zone to zone, must reach at least 5:1 (the profit zone enhancer must earn its full 2 points). If the first demand zone you judge to be quality is reached before 5:1 is available, the setup is ineligible per the Decision Matrix. Target-zone quality is the trader's judgment, not an app calculation.
+               2) Profit Zone Validation: the available profit zone, measured zone to zone, must reach at least 5:1 (the profit zone enhancer must earn its full 4 points). If the first demand zone you judge to be quality is reached before 5:1 is available, the setup is ineligible per the Decision Matrix. Target-zone quality is the trader's judgment, not an app calculation.
 
                3) HTF Proximal Check: back out to the higher timeframe (per income objective and duration) and verify the HTF demand zone's proximal line location to ensure the 5:1 profit zone completes before price reaches it. If the HTF curve was set from a prominent high/low with no clean zone formation (no proximal line to check), pass and locate another opportunity with a valid HTF zone structure.
 
                4) Entry Location: the entry and the LTF zone's proximal line must be located in the wholesale curve range. A zone that straddles the boundary still counts as an XLT entry as long as the proximal line is within the wholesale range.
 
-               5) Execution Trigger: entry type follows the odds enhancer score at face value (max 9): 8.5 to 9 proximal, 7 to 8 confirmation, below 7 no trade. On arrival, verify the return to the zone is not building fresh intervening demand zones that shrink the profit zone below 5:1; any structures it builds must score below 7.
+               5) Execution Trigger: entry type follows the odds enhancer score at face value (max 18): 17 or more proximal, 14 to below 17 confirmation, below 14 no trade. On arrival, verify the return to the zone is not building fresh intervening demand zones that shrink the profit zone below 5:1; assess any structures it builds as weak.
 
          XLT Rule Variant: Long Trade - Scenario 1 (counter-trend reversal)
             LTF Zone: Demand | HTF Curve: Wholesale | ITF Trend: Downtrend
 
-               Mirror of Short Trade Scenario 1. Profit zone of at least 3:1 to the nearest LTF supply zone you judge to be quality, all intervening pivots assessed as weak, and the LTF demand zone overlapping a HTF zone where the downtrend is expected to end. The app does not determine target-zone quality from its score. Buying in a downtrend in the wholesale range grants at most 8 points, so this can only be a confirmation trade of 7 to 8 points: a buy order 10 cents above the proximal line with the protective stop below the distal line per the ATR buffer.
+               Mirror of Short Trade Scenario 1. Profit zone of at least 3:1 to the nearest LTF supply zone you judge to be quality, all intervening pivots assessed as weak, and the LTF demand zone overlapping a HTF zone where the downtrend is expected to end. The app does not determine target-zone quality from its score. Buying in a downtrend in the wholesale range grants at most 16 points, so this can only be a confirmation trade at 14 to below 17 points: a buy order 10 cents above the proximal line with the protective stop below the distal line per the ATR buffer.
 
          XLT Rule Variant: Long Trade - Scenario 2 (aggressive trend continuation)
             LTF Zone: Demand | HTF Curve: Retail | ITF Trend: Uptrend
 
-               Mirror of Short Trade Scenario 2. You are opposite a Scenario 1 short seller at the same end of the curve: the ITF is bullish but the asset has expanded deep into HTF supply, so buying a minor demand pullback here risks an adverse reversal as price approaches or enters HTF supply. The profit zone must reach at least 5:1 before the first supply zone you judge to be quality; verify the HTF supply zone's proximal line leaves room for the 5:1 (no clean HTF proximal line = pass); the entry and proximal line must be located in the retail curve range. Entry type follows the scorecard at face value (max 9). The app does not use the target zone's score to qualify or block the setup.
+               Mirror of Short Trade Scenario 2. You are opposite a Scenario 1 short seller at the same end of the curve: the ITF is bullish but the asset has expanded deep into HTF supply, so buying a minor demand pullback here risks an adverse reversal as price approaches or enters HTF supply. The profit zone must reach at least 5:1 before the first supply zone you judge to be quality; verify the HTF supply zone's proximal line leaves room for the 5:1 (no clean HTF proximal line = pass); the entry and proximal line must be located in the retail curve range. Entry type follows the scorecard at face value (max 18). The app does not use the target zone's score to qualify or block the setup.
 
   4) Score the Trade using the Odds Enhancers: present the odds enhancer scorecard
 
-     a) Strength 	2, 1, or 0 	points	(how did price leave the zone? user must determine from chart).
+     a) Strength 	4, 2, or 0 	points	(how did price leave the zone? user must determine from chart).
 
-     b) Time		1, 0.5, or 0 points	(how much time did price spend at the zone? user must determine from chart).
+     b) Time		2, 1, or 0 points	(how much time did price spend at the zone? user must determine from chart).
 
      c) Purity	4, 2, or 0	points	(has price returned to the zone? user must determine from chart).
 
-     d) Trend		2, 1, or 0 	points	(scored automatically based on identified trend and trade objective. buying long in an uptrend, 2 points. buying long in a sideways trend, 1 point. buying long in a downtrend, 0 points. reverse for selling short).
+     d) Trend		4, 2, or 0 	points	(scored automatically based on identified trend and trade objective. buying long in an uptrend, 4 points. buying long in consolidation, 2 points. buying long in a downtrend, 0 points. reverse for selling short).
      
-     e) Curve		1, 0.5, or 0	points	(how high or low is the zone located on the curve? if buying long in wholesale, 1 point. if buying long in equalibrium .5 points. if buying long in retail, 0 points. reverse for selling short).
+     e) Range		2, 1, or 0	points	(how high or low is the zone located in the range? if buying long in wholesale, 2 points. if buying long in equilibrium, 1 point. if buying long in retail, 0 points. reverse for selling short).
 
-     f) Profit Zone	2, 1, or 0 points	(how far is the opposing fresh zone? evaluates the height of the entry zone and measures how many times the entry zone divides into the distance between the entry zone proximal and the target zone proximal to establish the profit zone score. a profit zone score equal to or greater than 5:1 is 2 points. a score of greater than or equal to 3:1 is 1 point. less than 3:1 is 0 points).
+     f) Profit Zone	4, 2, or 0 points	(how far is the opposing fresh zone? evaluates the height of the entry zone and measures how many times the entry zone divides into the distance between the entry zone proximal and the target zone proximal to establish the profit zone score. a profit zone ratio equal to or greater than 5:1 is 4 points. a ratio of greater than or equal to 3:1 is 2 points. less than 3:1 is 0 points).
 
-     trade builder totals the score of the odds enhancers and presents the entry type; Proximal Entry = 8.5 to 10 points (very strong), Confirmation Entry = 7 to 8 points (strong), less than 7 points = No trade (weak)
+     trade builder totals the score of the odds enhancers out of 20 and presents the entry type; Proximal Entry = 17 or more points (very strong), Confirmation Entry = 14 to below 17 points (strong), below 14 points = No trade (weak).
      
   5) S.E.T.S. the Trade; trade builder presents the Stop, Entry, Target & Size of position
 

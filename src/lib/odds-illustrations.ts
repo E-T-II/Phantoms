@@ -36,7 +36,7 @@ function zone(short: boolean, scale: number, x: number, y: number, width: number
   ];
 }
 
-const rated: OddsIllustration["headings"] = [["Best = 2"], ["Good = 1"], ["Poor = 0"]];
+const rated: OddsIllustration["headings"] = [["Best = 4"], ["Good = 2"], ["Poor = 0"]];
 const total: OddsIllustration["headings"] = [
   ["> 8 out of 10", "Proximal"], ["7–8 out of 10", "Confirmation"], ["< 7 out of 10"],
 ];

@@ -27,6 +27,7 @@ import { useLanguage } from "@/components/language-provider";
 import { OddsIllustrationOverlay } from "@/components/odds-illustration-overlay";
 import { IllustrationText } from "@/components/illustration-text";
 import { RANGE_GUIDANCE } from "@/lib/copy";
+import { translateIllustration } from "@/lib/odds-illustration-translations";
 
 export type ComputedEnhancer = "trend" | "curve" | "profitZone" | "total" | "totalSupply";
 
@@ -121,7 +122,7 @@ const references: Record<ComputedEnhancer, {
   profitZone: {
     label: "Profit zone",
     options: ["Best = 4", "Good = 2", "Poor = 0"],
-    summary: "Best = 4 for a reward-to-risk ratio of 5:1 or more, Good = 2 for 3:1 up to 5:1, Poor = 0 below 3:1.",
+    summary: "Profit zone ratio {0}",
     description: "How much room price has between this zone and the opposing zone.",
     photo: photos.profitZone,
   },
@@ -149,7 +150,7 @@ export function selectedOptionIndex(enhancer: ComputedEnhancer, score: number | 
   if (enhancer === "total" || enhancer === "totalSupply") {
     return { proximal: 0, confirmation: 1, "no-trade": 2 }[entryType(score)];
   }
-  const best = 2;
+  const best = enhancer === "curve" ? 2 : 4;
   if (score >= best) return 0;
   return score > 0 ? 1 : 2;
 }
@@ -170,6 +171,12 @@ export function ComputedEnhancerReference({
   const long = direction === "long";
   const zone = long ? "Demand Buy Setup (Long)" : "Supply Sell Setup (Short)";
   const selected = selectedOptionIndex(enhancer, score);
+  const updatedPhotoHeadings = enhancer === "trend" || enhancer === "profitZone";
+  const translatedSummary = enhancer === "profitZone"
+    ? tx(summary, [
+        `${translateIllustration(language, "Best = 4")}: ≥ 5:1; ${translateIllustration(language, "Good = 2")}: ≥ 3:1, < 5:1; ${translateIllustration(language, "Poor = 0")}: < 3:1`,
+      ])
+    : tx(summary);
 
   return (
     <Dialog.Root>
@@ -202,7 +209,7 @@ export function ComputedEnhancerReference({
             {enhancer === "curve" ? (
               <>
                 <RangeReference direction={direction} selected={selected}
-                  label={tx("{0} reference for a {1}: {2}", [tx(label), tx(zone), tx(summary)])} />
+                  label={tx("{0} reference for a {1}: {2}", [tx(label), tx(zone), translatedSummary])} />
                 <figcaption className="mt-3 text-xs text-muted-foreground">{tx(RANGE_GUIDANCE)}</figcaption>
               </>
             ) : (
@@ -211,13 +218,16 @@ export function ComputedEnhancerReference({
                 src={image.src}
                 width={image.width}
                 height={image.height}
-                alt={tx("{0} reference for a {1}: {2}", [tx(label), tx(zone), tx(summary)])}
+                alt={tx("{0} reference for a {1}: {2}", [tx(label), tx(zone), translatedSummary])}
                 unoptimized
                 className="block h-auto w-full rounded-lg"
               />
-              {language !== "en" ? <OddsIllustrationOverlay {...image} selected={selected} /> : null}
+              {language !== "en" || updatedPhotoHeadings
+                ? <OddsIllustrationOverlay {...image} selected={selected} headingsOnly={language === "en"} />
+                : null}
               {selected !== null && (
-                <SelectionOverlay photo={image} index={selected} option={options[selected]} recolorHeading={language === "en"} />
+                <SelectionOverlay photo={image} index={selected} option={options[selected]}
+                  recolorHeading={language === "en" && !updatedPhotoHeadings} />
               )}
             </div>
             )}

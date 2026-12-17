@@ -57,7 +57,7 @@ export function xltScenario(
     } formation.`,
     "Base duration: the base has no more than 3–4 tightly packed candles (1–2 optimal). A base of 5 or more candles disqualifies.",
     `Price arrival: price is returning to the ${zoneType} zone impulsively with long-legged candles, not slow, grinding, or choppy consolidation.`,
-    `Opposing path: every intervening opposing structure between the zone and the target scores below 7 on the odds enhancers.`,
+    `Opposing path: every intervening opposing structure between the zone and the target scores below 14 on the odds enhancers.`,
   ];
 
   return scenario1
@@ -65,8 +65,8 @@ export function xltScenario(
         scenario: 1,
         title: `XLT ${short ? "Short" : "Long"} Scenario 1 - counter-trend reversal`,
         description: short
-          ? "Shorting supply at the retail extreme against the ITF uptrend. Confirmation entry only. The scorecard must show strength 2/2, purity 4/4, time at least 0.5, and profit zone at least 3:1."
-          : "Buying demand at the wholesale extreme against the ITF downtrend. Confirmation entry only. The scorecard must show strength 2/2, purity 4/4, time at least 0.5, and profit zone at least 3:1.",
+          ? "Shorting supply at the retail extreme against the ITF uptrend. Confirmation entry only. The scorecard must show strength 4/4, purity 4/4, time at least 2/2, and profit zone at least 3:1."
+          : "Buying demand at the wholesale extreme against the ITF downtrend. Confirmation entry only. The scorecard must show strength 4/4, purity 4/4, time at least 2/2, and profit zone at least 3:1.",
         requiredProfitZoneRatio: 3,
         items: [
           ...shared,
@@ -79,8 +79,8 @@ export function xltScenario(
         scenario: 2,
         title: `XLT ${short ? "Short" : "Long"} Scenario 2 - aggressive trend continuation`,
         description: short
-          ? "Shorting with the ITF downtrend, but deep in the wholesale range near HTF demand. The scorecard must show strength 2/2, purity 4/4, time at least 0.5, and profit zone at least 5:1."
-          : "Buying with the ITF uptrend, but deep in the retail range near HTF supply. The scorecard must show strength 2/2, purity 4/4, time at least 0.5, and profit zone at least 5:1.",
+          ? "Shorting with the ITF downtrend, but deep in the wholesale range near HTF demand. The scorecard must show strength 4/4, purity 4/4, time at least 2/2, and profit zone at least 5:1."
+          : "Buying with the ITF uptrend, but deep in the retail range near HTF supply. The scorecard must show strength 4/4, purity 4/4, time at least 2/2, and profit zone at least 5:1.",
         requiredProfitZoneRatio: 5,
         items: [
           ...shared,

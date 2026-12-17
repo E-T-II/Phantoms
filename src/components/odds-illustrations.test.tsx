@@ -13,6 +13,7 @@ import { oddsIllustrationTranslations, translateIllustration } from "@/lib/odds-
 import { translateText } from "@/lib/translations";
 import { IllustrationText } from "@/components/illustration-text";
 import { RANGE_GUIDANCE } from "@/lib/copy";
+import { curveScore, profitZoneScore, trendScore } from "@/lib/trade-builder";
 
 afterEach(() => window.localStorage.clear());
 
@@ -22,6 +23,35 @@ function coordinates(svg: SVGSVGElement) {
     [...element.attributes].filter(({ name }) => name !== "aria-label").map(({ name, value }) => [name, value]),
   ]);
 }
+
+test.each(LANGUAGES)("$name announces the current Strength and Time scores for both setups", ({ code }) => {
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+  for (const [Reference, message] of [
+    [StrengthReference, "Strength reference for a {0}: Best equals 4 for move out and breakout, Good equals 2 for move out only or breakout only, and Poor equals 0 for neither."],
+    [TimeReference, "Time reference for a {0}: Best equals 2 for one to three basing candles, Good equals 1 for four to six basing candles, and Poor equals 0 for more than six basing candles."],
+  ] as const) {
+    for (const [direction, setup] of [
+      ["long", "Demand Buy Setup (Long)"],
+      ["short", "Supply Sell Setup (Short)"],
+    ] as const) {
+      const { unmount } = render(<LanguageProvider><Reference direction={direction} /></LanguageProvider>);
+      const name = translateText(code, message, [translateText(code, setup)]);
+      expect(screen.getByRole("img")).toHaveAccessibleName(name);
+      expect(name).toContain(translateText(code, setup));
+      expect(name).not.toContain("{0}");
+      if (code !== "en") expect(name).not.toContain(message.split("{0}")[0]);
+      unmount();
+    }
+  }
+});
+
+test("Spanish Strength description distinguishes departure and breakout scores", () => {
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, "es");
+  render(<LanguageProvider><StrengthReference direction="short" /></LanguageProvider>);
+  expect(screen.getByRole("img")).toHaveAccessibleName(
+    "Referencia de fuerza para Venta en zona de oferta (corto): Mejor equivale a 4 por salida de la zona y ruptura, Bueno equivale a 2 solo por salida o solo por ruptura, y Débil equivale a 0 si no ocurre ninguna.",
+  );
+});
 
 test.each(LANGUAGES)("$name has every illustration message with unchanged thresholds and placeholders", ({ code }) => {
   const source = oddsIllustrationTranslations.en;
@@ -49,7 +79,7 @@ test.each(LANGUAGES)("$name has every illustration message with unchanged thresh
 test.each(LANGUAGES.filter(({ code }) => code !== "en"))("$name preserves all judged candle and selection coordinates and numeric choices", async ({ code }) => {
   const user = userEvent.setup();
   for (const Reference of [StrengthReference, TimeReference, FreshnessReference]) {
-    const scores = Reference === TimeReference ? [1, 0.5, 0] : [2, 1, 0];
+    const scores = Reference === TimeReference ? [2, 1, 0] : [4, 2, 0];
     for (const direction of ["long", "short"] as const) {
       for (const selected of scores) {
         window.localStorage.setItem(LANGUAGE_STORAGE_KEY, "en");
@@ -143,6 +173,51 @@ test.each([2, 1, 0])("the range reference highlights the %s-point panel", async 
   const svg = screen.getByRole("dialog").querySelector("svg[data-range-reference]")!;
   expect(svg).toHaveAttribute("data-selected-option", score === 2 ? "Best = 2" : score === 1 ? "Good = 1" : "Poor = 0");
   expect(svg.querySelectorAll('rect[stroke="#fb744c"]')).toHaveLength(1);
+});
+
+test.each(LANGUAGES)("$name shows and highlights the current computed scores in both setups", async ({ code }) => {
+  const user = userEvent.setup();
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+  for (const direction of ["long", "short"] as const) {
+    const trend = direction === "long" ? ["uptrend", "sideways", "downtrend"] as const : ["downtrend", "sideways", "uptrend"] as const;
+    const range = direction === "long" ? ["wholesale", "equilibrium", "retail"] as const : ["retail", "equilibrium", "wholesale"] as const;
+    for (const [enhancer, scores, headings] of [
+      ["trend", trend.map((value) => trendScore(value, direction)), ["Best = 4", "Good = 2", "Poor = 0"]],
+      ["curve", range.map((value) => curveScore(value, direction)), ["Best = 2", "Good = 1", "Poor = 0"]],
+      ["profitZone", [5, 3, 2].map(profitZoneScore), ["Best = 4", "Good = 2", "Poor = 0"]],
+    ] as const) {
+      for (const [index, score] of scores.entries()) {
+        const reference = render(<LanguageProvider><ComputedEnhancerReference enhancer={enhancer} direction={direction} score={score} /></LanguageProvider>);
+        await user.click(screen.getByRole("button"));
+        const dialog = screen.getByRole("dialog");
+        const selection = dialog.querySelector("svg[data-selected-option]")!;
+        expect(selection).toHaveAttribute("data-selected-option", headings[index]);
+        const graphic = enhancer === "curve" ? selection : dialog.querySelector("svg[data-illustration-language]")!;
+        for (const heading of headings) {
+          expect(graphic).toHaveTextContent(enhancer === "curve" ? translateText(code, heading) : translateIllustration(code, heading));
+        }
+        const selectedHeading = enhancer === "curve"
+          ? translateText(code, headings[index])
+          : translateIllustration(code, headings[index]);
+        const highlightedText = [...graphic.querySelectorAll("text")].find((text) => text.textContent?.includes(selectedHeading));
+        expect(highlightedText).toHaveAttribute("fill", "#fb744c");
+        const image = dialog.querySelector('[role="img"], img')!;
+        const accessibleName = image.getAttribute("aria-label") ?? image.getAttribute("alt");
+        expect(accessibleName).toContain(translateText(code, direction === "long" ? "Demand Buy Setup (Long)" : "Supply Sell Setup (Short)"));
+        if (enhancer === "trend") {
+          const summary = "Best = 4 when the zone is with the trend, Good = 2 when price is moving sideways, Poor = 0 when the zone is against the trend.";
+          expect(accessibleName).toContain(translateText(code, summary));
+          if (code !== "en") expect(translateText(code, summary)).not.toBe(summary);
+        }
+        if (enhancer === "profitZone") {
+          expect(accessibleName).toContain("≥ 5:1");
+          expect(accessibleName).toContain("< 5:1");
+          expect(accessibleName).toContain("< 3:1");
+        }
+        reference.unmount();
+      }
+    }
+  }
 });
 
 test("English vector text keeps its original attributes without translated fitting or direction overrides", () => {

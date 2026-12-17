@@ -7,10 +7,29 @@ import source from "@/lib/locales/en.json";
 import catalogs from "@/lib/locales";
 import { hasInterfaceTranslation, translate, translateText } from "@/lib/translations";
 import { DISCLAIMER, RANGE_GUIDANCE } from "@/lib/copy";
+import { xltScenario } from "@/lib/xlt-criteria";
 
 const placeholders = (message: string) => [...message.matchAll(/\{\d+\}/g)].map(([value]) => value).sort();
 const numbers = (message: string) => message.replace(/\{\d+\}/g, "").match(/\d+(?:\.\d+)?/g) ?? [];
 const allCatalogs: Record<string, Record<string, string>> = { en: source, ...catalogs };
+
+test.each(LANGUAGES)("$name translates the current XLT scoring guidance", ({ code }) => {
+  for (const [zone, range, trend] of [
+    ["supply", "retail", "uptrend"],
+    ["demand", "wholesale", "downtrend"],
+    ["supply", "wholesale", "downtrend"],
+    ["demand", "retail", "uptrend"],
+  ] as const) {
+    const scenario = xltScenario(zone, range, trend);
+    if (!scenario) throw new Error(`Missing XLT scenario for ${zone}, ${range}, ${trend}`);
+    for (const message of [scenario.description, scenario.items[3]]) {
+      expect(Object.hasOwn(allCatalogs[code], message)).toBe(true);
+      const translated = translateText(code, message);
+      expect(numbers(translated)).toEqual(numbers(message));
+      if (code !== "en") expect(translated).not.toBe(message);
+    }
+  }
+});
 
 test.each(LANGUAGES)("$name translates the education-only disclaimer", ({ code }) => {
   expect(Object.hasOwn(allCatalogs[code], DISCLAIMER)).toBe(true);

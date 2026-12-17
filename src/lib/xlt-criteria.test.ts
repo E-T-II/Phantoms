@@ -60,6 +60,19 @@ describe("given the four XLT matrix cells", () => {
     );
   });
 
+  test.each([
+    ["supply", "retail", "uptrend", 3],
+    ["demand", "wholesale", "downtrend", 3],
+    ["supply", "wholesale", "downtrend", 5],
+    ["demand", "retail", "uptrend", 5],
+  ] as const)("uses the current score requirements for %s in %s with %s", (zone, range, trend, ratio) => {
+    const scenario = xltScenario(zone, range, trend);
+    expect(scenario?.description).toContain(
+      `strength 4/4, purity 4/4, time at least 2/2, and profit zone at least ${ratio}:1`,
+    );
+    expect(scenario?.items[3]).toContain("scores below 14");
+  });
+
   test("should return null for every non-XLT cell", () => {
     expect(xltScenario("demand", "equilibrium", "uptrend")).toBeNull();
     expect(xltScenario("supply", "retail", "downtrend")).toBeNull();

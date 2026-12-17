@@ -9,10 +9,12 @@ import { TradeBackupControls } from "@/components/trade-backup-controls";
 import { TradeLogExport } from "@/components/trade-log-export";
 import { PnlCalendar } from "@/components/pnl-calendar";
 import { DecisionMatrix } from "@/components/decision-matrix";
+import { XltChecklistDialog } from "@/components/xlt-checklist-dialog";
 import { Disclaimer, DISCLAIMER } from "@/lib/copy";
 import type { FormState } from "@/components/trade-builder-app";
 import { LANGUAGES, LANGUAGE_STORAGE_KEY } from "@/lib/languages";
 import { translate, translateText } from "@/lib/translations";
+import { xltScenario } from "@/lib/xlt-criteria";
 
 const initialState: FormState = {
   ticker: "", accountBalance: "", riskTolerance: "2", targetBuffer: "75",
@@ -28,6 +30,18 @@ afterEach(() => {
   document.documentElement.lang = "en";
   document.documentElement.dir = "ltr";
   vi.restoreAllMocks();
+});
+
+test.each(["en", "es", "ar", "he"] as const)("%s displays updated XLT guidance in the checklist", async (code) => {
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+  const scenario = xltScenario("supply", "retail", "uptrend");
+  if (!scenario) throw new Error("Missing XLT scenario");
+  const user = userEvent.setup();
+  render(<LanguageProvider><XltChecklistDialog scenario={scenario} checked={new Set()} onToggle={vi.fn()} /></LanguageProvider>);
+  await user.click(screen.getByRole("button"));
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByText(translateText(code, scenario.description))).toBeInTheDocument();
+  expect(within(dialog).getByText(translateText(code, scenario.items[3]))).toBeInTheDocument();
 });
 
 test("German decision matrix translates buy and sell positions while preserving highlighted scenarios", () => {
